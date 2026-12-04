@@ -6,6 +6,15 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-04
+
+- SITE_RULES: AI Assessment page live
+- AI Assessment: Alan asks the questions in conversation, with clickable suggested answers or typed replies
+- Assistant widget: reset the input hint after the assessment
+- AI Assessment: guided conversation with suggested replies and a snapshot button
+- AI Assessment: snapshot button always available once there is enough
+- Add Estate and Lettings Agent AI Operating System page and explorer (noindex, unlisted); link it from Business AIOS sector picker
+
 ## 2026-11-24
 
 - Website assistant: send utm_campaign so tagged LinkedIn posts can be tracked
