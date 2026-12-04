@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-04
 
+- Estate agent AIOS: own social sharing image
+
+## 2026-12-04
+
 - SITE_RULES: AI Assessment page live
 - AI Assessment: Alan asks the questions in conversation, with clickable suggested answers or typed replies
 - Assistant widget: reset the input hint after the assessment
