@@ -977,6 +977,14 @@
         @media (max-width: 1000px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 1100px) { .role-grid, .sys-grid, .four-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .hero-video { max-width: 560px; } }
+        /* Hero without video */
+        .page-header:has(.hero-solo) { padding: 52px 0 48px; }
+        .hero-solo { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+        .hero-solo h1 { max-width: 20ch; }
+        .hero-photo { display: block; margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,12,24,0.35); }
+        .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; }
+        @media (max-width: 960px) { .hero-solo { grid-template-columns: 1fr; gap: 32px; } .hero-photo { max-width: 560px; } }
+        .hero-solo .hero-pills { margin-top: 20px; }
         @media (max-width: 860px) { .page-guide { top: 72px; } }
         @media (max-width: 760px) {
             .role-grid, .sys-grid, .four-grid, .stat-row { grid-template-columns: 1fr; }
@@ -1084,7 +1092,7 @@
         <main>
         <!-- Hero -->
         <section class="page-header">
-            <div class="container hero-grid">
+            <div class="container hero-grid hero-solo">
                 <div>
                     <div class="eyebrow">Dental AI Operating System</div>
                     <h1>More patients in the chair, with the team you already have</h1>
@@ -1100,13 +1108,10 @@
                         <a href="#get-yours" class="btn btn-ghost">Book a conversation</a>
                     </div>
                 </div>
-                <article class="vcard hero-video">
-                    <div class="vframe" data-title="What a Dental AI Operating System does for your practice"><div class="vsoon"><i></i>Video coming soon</div></div>
-                    <div class="vbody">
-                        <div class="eyebrow">Watch &middot; a few minutes</div>
-                        <h3>A practice&rsquo;s day, with and without it</h3>
-                    </div>
-                </article>
+                <picture class="ph hero-photo">
+                    <source type="image/webp" srcset="/images/photo/dental-practice-reception-640.webp 640w, /images/photo/dental-practice-reception-1024.webp 1024w, /images/photo/dental-practice-reception-1536.webp 1536w" sizes="(max-width: 960px) 100vw, 560px">
+                    <img src="/images/photo/dental-practice-reception-1024.jpg" alt="A practice manager and a dental nurse talking over a printout at the reception desk of a dental practice" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async">
+                </picture>
             </div>
         </section>
         <!-- Page guide -->
@@ -1347,7 +1352,7 @@
                 <div class="pair-grid">
                     <div class="pair-card reveal">
                         <div class="founder">
-                            <div class="initials" aria-hidden="true">NB</div>
+                            <img src="/images/headshots/neel-barchha-round.jpg" alt="Dr Neel Barchha" width="96" height="96">
                             <div>
                                 <strong>Dr Neel Barchha</strong>
                                 <span>Dentist and practice founder</span>
@@ -1410,21 +1415,6 @@
                         </div>
                         <p class="how-more">We measure as we go: missed calls, enquiries answered, plans followed up and the time the team gets back.</p>
                     </div>
-                </div>
-            </div>
-        </section>
-        <!-- Videos -->
-        <section class="ov soft" id="videos">
-            <div class="container">
-                <div class="ov-head center">
-                    <div class="eyebrow">Watch</div>
-                    <h2>Three short videos</h2>
-                    <p class="ov-lead">What it does for your practice, what it is, and how you get one, presented by Neel and Mike.</p>
-                </div>
-                <div class="vgrid three">
-                    <article class="vcard"><div class="vframe" data-title="What a Dental AI Operating System does for your practice"><div class="vsoon"><i></i>Video coming soon</div></div><div class="vbody"><div class="eyebrow">Video 1</div><h3>What it does for your practice</h3><p>A practice manager&rsquo;s day, with and without it.</p></div></article>
-                    <article class="vcard"><div class="vframe" data-title="What a Dental AI Operating System is"><div class="vsoon"><i></i>Video coming soon</div></div><div class="vbody"><div class="eyebrow">Video 2</div><h3>What it is</h3><p>The knowledge, skills, reports and connections behind it.</p></div></article>
-                    <article class="vcard"><div class="vframe" data-title="How a practice gets a Dental AI Operating System"><div class="vsoon"><i></i>Video coming soon</div></div><div class="vbody"><div class="eyebrow">Video 3</div><h3>How you get one</h3><p>Reports first, then messages, then the phone.</p></div></article>
                 </div>
             </div>
         </section>
