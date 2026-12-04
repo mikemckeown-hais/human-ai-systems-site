@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-04
 
+- AIOS sector pages: own social sharing images (law firm, dental, care home, sales)
+
+## 2026-12-04
+
 - Estate agent AIOS: own social sharing image
 
 ## 2026-12-04
