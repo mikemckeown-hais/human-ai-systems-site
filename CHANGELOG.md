@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-04
 
+- Dental AIOS: hero photo in place of video placeholders, remove videos section, add Neel's headshot
+
+## 2026-12-04
+
 - AIOS sector pages: own social sharing images (law firm, dental, care home, sales)
 
 ## 2026-12-04
