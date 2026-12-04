@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <script>document.documentElement.className+=' js';</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estate and Lettings Agent AI Operating System: more time with clients | Human–AI Systems</title>
+    <meta name="description" content="An Estate and Lettings Agent AI Operating System gives agents one safe way to use AI: valuation write-ups, compliant listings, sales progression, lettings compliance and out-of-hours calls, alongside your CRM.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://human-ai-systems.com/estate-agent-aios/">
+    <link rel="icon" type="image/svg+xml" href="/images/Logo%20Mark.svg">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_GB">
+    <meta property="og:site_name" content="Human–AI Systems">
+    <meta property="og:title" content="Estate and Lettings Agent AI Operating System: more time with clients | Human–AI Systems">
+    <meta property="og:description" content="An Estate and Lettings Agent AI Operating System gives agents one safe way to use AI: valuation write-ups, compliant listings, sales progression, lettings compliance and out-of-hours calls, alongside your CRM.">
+    <meta property="og:url" content="https://human-ai-systems.com/estate-agent-aios/">
+    <meta property="og:image" content="https://human-ai-systems.com/images/og/og-default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Estate and Lettings Agent AI Operating System: more time with clients | Human–AI Systems">
+    <meta name="twitter:description" content="An Estate and Lettings Agent AI Operating System gives agents one safe way to use AI: valuation write-ups, compliant listings, sales progression, lettings compliance and out-of-hours calls, alongside your CRM.">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Estate and Lettings Agent AI Operating System",
+        "url": "https://human-ai-systems.com/estate-agent-aios/",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Human–AI Systems",
+            "url": "https://human-ai-systems.com/"
+        }
+    }
+    </script>
+
+    <style>
+        :root {
+            --blue: #1F3A5F;
+            --teal: #2A6F74;
+            --aqua: #3EC1C9;
+            --graphite: #2B2B2B;
+            --steel: #6B7C8F;
+            --soft: #F3F5F7;
+            --white: #FFFFFF;
+            --max: 1200px;
+            --radius: 14px;
+            --shadow: 0 10px 30px rgba(31, 58, 95, 0.08);
+            --border: 1px solid rgba(31, 58, 95, 0.10);
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+            color: var(--graphite);
+            background: var(--white);
+            line-height: 1.45;
+        }
+
+        body.menu-open { overflow: hidden; }
+        a { color: inherit; text-decoration: none; }
+
+        .container {
+            width: min(var(--max), calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        /* ── Header ── */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: #36527A;
+            border-bottom: 1px solid rgba(255,255,255,0.10);
+            box-shadow: 0 10px 28px rgba(16, 28, 46, 0.18);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 10px 0;
+            min-height: 84px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            padding-top: 6px;
+            flex: 0 0 auto;
+        }
+
+        .brand-mark { width: 274px; height: auto; display: block; }
+        .brand-mark.footer-mark { width: min(360px, 100%); }
+
+        .brand-text-fallback {
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+        .brand-text-fallback .aqua { color: var(--aqua); }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+            flex: 1 1 auto;
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .nav a:not(.nav-cta) {
+            color: #ffffff !important;
+            opacity: 0.98;
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 2px;
+        }
+
+        .nav a.active { opacity: 1; border-bottom: 2px solid var(--aqua); padding-bottom: 2px; }
+        .nav a:not(.nav-cta):hover { opacity: 1; }
+
+        .nav-cta {
+            padding: 12px 20px;
+            border-radius: 999px;
+            background: var(--white);
+            color: var(--blue);
+            font-weight: 600;
+            box-shadow: 0 10px 26px rgba(15, 25, 40, 0.18);
+            margin-left: 6px;
+        }
+
+        .menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.18);
+            background: rgba(255,255,255,0.08);
+            color: var(--white);
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .menu-toggle:hover { background: rgba(255,255,255,0.14); }
+
+        .menu-toggle-line {
+            width: 20px; height: 2px;
+            background: currentColor;
+            border-radius: 999px;
+            position: relative;
+            transition: transform 220ms ease, opacity 220ms ease;
+        }
+
+        .menu-toggle-line::before,
+        .menu-toggle-line::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 20px; height: 2px;
+            background: currentColor;
+            border-radius: 999px;
+            transition: transform 220ms ease, top 220ms ease, bottom 220ms ease;
+        }
+
+        .menu-toggle-line::before { top: -6px; }
+        .menu-toggle-line::after { bottom: -6px; }
+        .menu-toggle[aria-expanded="true"] .menu-toggle-line { background: transparent; }
+        .menu-toggle[aria-expanded="true"] .menu-toggle-line::before { top: 0; transform: rotate(45deg); }
+        .menu-toggle[aria-expanded="true"] .menu-toggle-line::after { bottom: 0; transform: rotate(-45deg); }
+
+        .mobile-menu { display: none; }
+
+        /* ── Page header ── */
+        .page-header {
+            background: linear-gradient(160deg, #1F3A5F 0%, #2A4468 60%, #2A6F74 100%);
+            padding: 72px 0 84px;
+            color: white;
+        }
+
+        .page-header .eyebrow {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--aqua);
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .page-header h1 {
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            max-width: 16ch;
+            color: white;
+            line-height: 1.1;
+            margin: 0 0 22px;
+        }
+
+        .page-header .lead {
+            font-size: 1.18rem;
+            color: rgba(255,255,255,0.82);
+            max-width: 38rem;
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* ── General ── */
+        section { padding: 88px 0; position: relative; }
+        .soft { background: var(--soft); }
+
+        .eyebrow {
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--teal);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        h2, h3 { margin: 0 0 16px; line-height: 1.1; color: var(--blue); font-weight: 600; }
+        h2 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+        h3 { font-size: 1.3rem; color: var(--graphite); }
+
+        p.lead {
+            font-size: 1.18rem;
+            color: var(--steel);
+            margin: 0 0 24px;
+            line-height: 1.55;
+        }
+
+        p { margin: 0 0 16px; font-size: 1.05rem; }
+
+        /* ── About layout ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 72px;
+            align-items: start;
+        }
+
+        .portrait {
+            position: sticky;
+            top: 112px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: var(--border);
+            background: #dbe4ee;
+            aspect-ratio: 3/4;
+        }
+
+        .portrait img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portrait::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(31,58,95,0.04), rgba(31,58,95,0.14));
+            pointer-events: none;
+        }
+
+        /* ── Story sections ── */
+        .story-block {
+            margin-bottom: 48px;
+            padding-bottom: 48px;
+            border-bottom: var(--border);
+        }
+
+        .story-block:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .story-block .eyebrow { margin-bottom: 12px; }
+
+        /* ── Evidence cards ── */
+        .evidence-card {
+            background: var(--soft);
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin: 24px 0;
+            border-left: 4px solid var(--teal);
+        }
+
+        .evidence-card h4 {
+            color: var(--blue);
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 0 0 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .evidence-card p { margin: 0; font-size: 0.98rem; color: var(--graphite); }
+
+        .evidence-stat {
+            display: inline-block;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--blue);
+            margin-right: 8px;
+            line-height: 1;
+        }
+
+        /* ── Pull quote ── */
+        .pull-quote {
+            border-left: 4px solid var(--aqua);
+            padding: 18px 24px;
+            margin: 28px 0;
+            background: var(--soft);
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .pull-quote p {
+            font-size: 1.14rem;
+            color: var(--blue);
+            font-style: italic;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ── Story cards ── */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .story-card {
+            background: var(--white);
+            border: var(--border);
+            border-radius: 20px;
+            padding: 32px 28px 28px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            min-height: 340px;
+            transition: transform 240ms ease, box-shadow 240ms ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 48px rgba(31,58,95,0.12);
+        }
+
+        .story-sector {
+            display: inline-block;
+            width: fit-content;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: rgba(42,111,116,0.08);
+            color: var(--teal);
+            margin-bottom: 16px;
+        }
+
+        .story-card h3 {
+            font-size: 1.18rem;
+            line-height: 1.3;
+            color: var(--blue);
+            margin: 0 0 14px;
+            font-weight: 600;
+        }
+
+        .story-card p {
+            font-size: 0.98rem;
+            line-height: 1.55;
+            color: var(--steel);
+            margin: 0 0 12px;
+        }
+
+        .story-result {
+            margin-top: auto !important;
+            padding-top: 14px;
+            border-top: 1px solid rgba(31,58,95,0.07);
+            font-size: 0.95rem !important;
+            color: var(--graphite) !important;
+            font-weight: 500;
+        }
+
+        .story-close {
+            font-size: 0.92rem !important;
+            font-style: italic;
+            color: var(--teal) !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* ── Philosophy section ── */
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .philosophy-item {
+            background: var(--white);
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            box-shadow: var(--shadow);
+        }
+
+        .philosophy-item h3 {
+            font-size: 1.1rem;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        .philosophy-item p {
+            font-size: 0.98rem;
+            color: var(--steel);
+            margin: 0;
+        }
+
+        /* ── Training & Speaking ── */
+        .training-speaking-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .ts-card {
+            padding: 32px;
+            border-radius: var(--radius);
+            border: var(--border);
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .ts-card .eyebrow { margin-bottom: 8px; }
+
+        .ts-card h3 {
+            color: var(--blue);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .ts-card p {
+            color: var(--steel);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .ts-card p:last-of-type { margin-bottom: 20px; }
+
+        .btn-teal {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            background: var(--teal);
+            color: var(--white);
+            transition: transform 200ms, background 200ms;
+        }
+
+        .btn-teal:hover { transform: translateY(-1px); background: #24616a; }
+
+        @media (max-width: 700px) {
+            .training-speaking-grid { grid-template-columns: 1fr; }
+        }
+
+        /* ── CTA band ── */
+        .cta-band {
+            background: linear-gradient(135deg, var(--blue), #23466f 52%, var(--teal));
+            color: var(--white);
+            overflow: hidden;
+        }
+
+        .cta-band h2, .cta-band p { color: var(--white); text-align: center; }
+
+        .cta-inner {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .cta-inner h2 { font-size: clamp(1.8rem, 2.5vw, 2.4rem); margin-bottom: 16px; }
+        .cta-inner .lead { color: rgba(255,255,255,0.82); }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 220ms ease, background 220ms ease;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover { transform: translateY(-1px); }
+
+        .btn-primary { background: var(--white); color: var(--blue); box-shadow: var(--shadow); }
+        .btn-primary:hover { background: var(--soft); }
+
+        .btn-secondary {
+            background: transparent;
+            color: rgba(255,255,255,0.9);
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+
+        /* ── One example, any team ── */
+        .fit-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: start; }
+        .fit-copy h2 { margin-bottom: 18px; }
+        .fit-copy p { margin-bottom: 14px; }
+        .fit-copy a { color: var(--teal); font-weight: 600; }
+        .fit-panels { display: grid; gap: 16px; }
+        .fit-panel { background: var(--soft); border-radius: 16px; padding: 20px 22px; }
+        .fit-panel h3 { font-size: 1rem; margin-bottom: 10px; color: var(--blue); }
+        .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+        .chips li { background: var(--white); border: 1px solid rgba(31,58,95,0.14); border-radius: 999px; padding: 6px 14px; font-size: 0.92rem; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.45); }
+        .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+        .fit-panel p { margin: 0; font-size: 0.97rem; line-height: 1.5; }
+        .how-more { text-align: center; margin-top: 32px; }
+        .how-more a { color: var(--teal); font-weight: 600; }
+        @media (max-width: 860px) { .fit-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+        /* ── CTA routes ── */
+        .routes { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 36px auto 0; }
+        .route { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.22); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+        .route .route-tag { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9fe3e7; margin-bottom: 8px; }
+        .route h3 { color: var(--white); font-size: 1.3rem; margin-bottom: 10px; }
+        .cta-band .route p { text-align: left; color: rgba(255,255,255,0.85); margin-bottom: 22px; flex: 1; }
+        .routes-note { text-align: center; color: rgba(255,255,255,0.82); margin-top: 28px; }
+        .routes-note a { color: var(--white); text-decoration: underline; }
+        @media (max-width: 760px) { .routes { grid-template-columns: 1fr; } }
+
+        /* ── Footer ── */
+        .site-footer {
+            padding: 36px 0 48px;
+            background: #1c2632;
+            color: rgba(255,255,255,0.82);
+        }
+
+        .footer-grid {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-nav { display: flex; gap: 18px; flex-wrap: wrap; color: rgba(255,255,255,0.72); }
+        .footer-nav a { color: rgba(255,255,255,0.72); }
+        .footer-nav a:hover { color: #ffffff; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 600ms ease, transform 600ms ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ── Responsive ── */
+        @media (max-width: 860px) {
+            .nav { display: none; }
+            .menu-toggle { display: inline-flex; }
+
+            .mobile-menu {
+                display: block;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 260ms ease;
+                border-top: 1px solid rgba(255,255,255,0.10);
+            }
+
+            .mobile-menu.is-open { max-height: 480px; }
+
+            .mobile-menu-inner {
+                padding: 14px 0 18px;
+                display: grid;
+                gap: 10px;
+            }
+
+            .mobile-menu a {
+                color: #ffffff;
+                padding: 10px 0;
+                font-size: 1rem;
+                font-weight: 500;
+            }
+
+            .mobile-menu .mobile-start {
+                margin-top: 6px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: fit-content;
+                padding: 12px 18px;
+                border-radius: 999px;
+                background: var(--white);
+                color: var(--blue);
+                font-weight: 600;
+            }
+
+            .mobile-contact-row {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                padding-top: 8px;
+                color: rgba(255,255,255,0.82);
+                font-size: 0.92rem;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .container { width: min(var(--max), calc(100% - 28px)); }
+            section { padding: 64px 0; }
+
+            .about-grid { grid-template-columns: 1fr; gap: 40px; }
+            .portrait { position: static; aspect-ratio: 4/3; order: -1; }
+            .philosophy-grid { grid-template-columns: 1fr; }
+            .stories-grid { grid-template-columns: 1fr; }
+
+            .brand-mark { width: 220px; }
+            .brand-mark.footer-mark { width: min(290px, 100%); }
+        }
+    
+        /* ── Business AIOS page ── */
+        .xband { background: #0A0F1A; color: #C7D2E4; padding: 64px 0 72px; }
+        .xband h2 { color: #EEF3FA; }
+        .xband .eyebrow { color: var(--aqua); }
+        .xband .intro { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+        .xband .intro p { color: #C7D2E4; font-size: 1.1rem; margin: 0; }
+        .xframe { width: min(1400px, calc(100% - 28px)); margin: 0 auto; height: min(860px, calc(100vh - 120px)); min-height: 560px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14); background: #0A0F1A; }
+        .xframe iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .xactions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 22px 0 0; }
+        .xbtn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px; font: 600 1rem "Source Sans 3", "Segoe UI", Arial, sans-serif; border: 1px solid rgba(255,255,255,0.3); background: transparent; color: #EEF3FA; cursor: pointer; text-decoration: none; }
+        .xbtn:hover { background: rgba(255,255,255,0.08); }
+        .xbtn.primary { background: var(--aqua); border-color: var(--aqua); color: #08131c; }
+        .xbtn.primary:hover { background: #72D0D5; }
+        .xbtn .tri { width: 0; height: 0; border-left: 9px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+        .xnote { text-align: center; color: #93A7C6; font-size: 0.95rem; margin: 14px auto 0; max-width: 680px; }
+        .xnote strong { color: #EEF3FA; }
+        .xphone { display: none; }
+        .xmobile { display: none; width: calc(100% - 28px); margin: 0 auto; border-radius: 16px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(160deg, #131B2B 0%, #1F3A5F 70%, #2A6F74 100%); padding: 28px 22px; text-align: center; }
+        .xmobile h3 { color: #EEF3FA; font-size: 1.25rem; margin: 0 0 10px; }
+        .xmobile p { color: #C7D2E4; margin: 0 0 18px; }
+        .vgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 40px; max-width: 1080px; margin-left: auto; margin-right: auto; }
+        .vgrid .vcard { grid-column: span 2; }
+        .vgrid .vcard:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+        .vplay { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; cursor: pointer; background: #0A0F1A center / cover no-repeat; }
+        .vplay::after { content: ""; position: absolute; inset: 0; background: rgba(10,15,26,0); transition: background-color 200ms ease; }
+        .vplay:hover::after { background: rgba(10,15,26,0.12); }
+        .vplay:focus-visible { outline: 3px solid var(--aqua); outline-offset: -3px; }
+        .vplay span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+        .vframe .vhost { position: absolute; inset: 0; }
+        .vcard { background: var(--white); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+        .vframe { position: relative; aspect-ratio: 16 / 9; background: linear-gradient(160deg, #1F3A5F 0%, #2A4468 60%, #2A6F74 100%); display: grid; place-items: center; }
+        .vframe iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .vframe video { position: absolute; inset: 0; width: 100%; height: 100%; background: #0A0F1A; }
+        .vsoon { color: rgba(255,255,255,0.85); font-weight: 600; font-size: 0.95rem; display: grid; justify-items: center; gap: 10px; }
+        .vsoon i { width: 52px; height: 52px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); display: grid; place-items: center; }
+        .vsoon i::after { content: ""; border-left: 14px solid rgba(255,255,255,0.85); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+        .vbody { padding: 22px 24px 26px; }
+        .vbody .eyebrow { margin-bottom: 6px; font-size: 0.9rem; }
+        .vbody h3 { color: var(--blue); font-size: 1.2rem; margin-bottom: 8px; }
+        .vbody p { color: var(--steel); margin: 0; font-size: 0.98rem; }
+        @media (max-width: 860px) {
+            .vgrid { grid-template-columns: 1fr; }
+            .vgrid .vcard, .vgrid .vcard:last-child:nth-child(odd) { grid-column: auto; }
+            .xframe, .xactions { display: none; }
+            .xmobile { display: block; }
+        }
+
+        /* ── Sales AIOS page ── */
+        .page-header h1 { max-width: 18ch; }
+        .hero-pills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 24px 0 0; }
+        .hero-pills li { border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 6px 14px; font-size: 0.95rem; color: #fff; background: rgba(255,255,255,0.08); }
+        .hero-pills li::before { content: "\2713\00a0"; color: var(--aqua); font-weight: 700; }
+
+        .steps-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; margin-top: 40px; }
+        .faq { margin-top: 32px; display: grid; gap: 12px; }
+        .faq details { background: var(--white); border: var(--border); border-radius: var(--radius); padding: 18px 22px; }
+        .faq summary { cursor: pointer; font-weight: 600; color: var(--blue); font-size: 1.08rem; list-style: none; position: relative; padding-right: 28px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; position: absolute; right: 0; top: -2px; font-size: 1.4rem; color: var(--teal); }
+        .faq details[open] summary::after { content: "\2013"; }
+        .faq details p { margin: 14px 0 0; color: var(--graphite); }
+        .fit-copy p a, #video .fit-copy a { color: var(--teal); font-weight: 600; }
+
+        /* Clickable day cards */
+        .day-card { font: inherit; text-align: left; cursor: pointer; width: 100%; color: inherit; display: flex; flex-direction: column; transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
+        .day-card:hover, .day-card:focus-visible { transform: translateY(-3px); border-color: var(--teal); box-shadow: 0 18px 40px rgba(31,58,95,0.12); outline: none; }
+        .day-card h3 { margin-bottom: 10px; }
+        .day-time { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+        .day-card .more { margin-top: auto; padding-top: 14px; color: var(--teal); font-weight: 600; font-size: 0.95rem; }
+        .whole-note { display: flex; gap: 14px; align-items: center; max-width: 900px; margin: 32px auto 0; background: var(--white); border: var(--border); border-left: 4px solid var(--aqua); border-radius: 12px; padding: 16px 20px; }
+        .whole-note p { margin: 0; font-size: 1rem; }
+        .whole-note svg { flex: none; }
+
+        /* Clickable role chips */
+        .chip-buttons li { padding: 0; border: 0; background: none; }
+        .chip-buttons button { font: inherit; font-size: 0.92rem; text-align: left; background: var(--white); border: 1px solid rgba(31,58,95,0.18); border-radius: 16px; padding: 6px 14px; cursor: pointer; color: var(--graphite); transition: background 160ms ease, color 160ms ease, border-color 160ms ease; }
+        .chip-buttons button::after { content: "\00a0+"; color: var(--teal); font-weight: 700; }
+        .chip-buttons button:hover, .chip-buttons button:focus-visible { background: var(--teal); border-color: var(--teal); color: #fff; outline: none; }
+        .chip-buttons button:hover::after, .chip-buttons button:focus-visible::after { color: #fff; }
+        .tap-hint { color: var(--teal); font-weight: 600; }
+
+        /* Example mock-up gallery */
+        .mock-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+        .mock-card { font: inherit; color: inherit; text-align: left; padding: 0; cursor: pointer; background: var(--white); border: var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform 200ms ease, box-shadow 200ms ease; }
+        .mock-card:hover, .mock-card:focus-visible { transform: translateY(-3px); box-shadow: 0 20px 48px rgba(31,58,95,0.14); outline: none; }
+        .mock-thumb { display: block; height: 250px; overflow: hidden; position: relative; background: #E6ECF3; border-bottom: var(--border); }
+        .thumb-inner { position: absolute; top: 14px; left: 14px; width: 900px; transform-origin: top left; pointer-events: none; }
+        .mock-label { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px 22px; }
+        .mock-text { display: block; }
+        .open-btn { flex: none; background: var(--blue); color: #fff !important; font-size: 0.9rem !important; font-weight: 600; padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+        .mock-card:hover .open-btn { background: var(--teal); }
+        .mock-label strong { display: block; color: var(--blue); font-size: 1.15rem; margin-bottom: 4px; }
+        .mock-label span { color: var(--steel); font-size: 0.97rem; }
+
+        /* Platform advantage */
+        .hub { max-width: 520px; width: 100%; margin: 0 auto; }
+        .hub svg { width: 100%; height: auto; display: block; }
+        .prompt-box { max-width: 900px; margin: 48px auto 8px; background: #0F1C2E; color: #E6EEF8; border-radius: 18px; padding: 26px 30px; }
+        .prompt-label { color: var(--aqua); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; }
+        .prompt-text { font-size: 1.22rem; line-height: 1.5; margin: 0 0 18px; color: #fff; }
+        .prompt-link { background: var(--aqua); color: #08131c; border: 0; border-radius: 999px; padding: 10px 20px; font: 600 1rem "Source Sans 3", "Segoe UI", Arial, sans-serif; cursor: pointer; }
+        .prompt-link:hover { background: #72D0D5; }
+        #platform .philosophy-grid { margin-top: 32px; }
+        .own-example { max-width: 900px; margin: 32px auto 0; background: var(--soft); border-radius: 16px; padding: 22px 26px; border-left: 4px solid var(--teal); }
+        .own-example p { margin: 0; }
+        .own-example a { color: var(--teal); font-weight: 600; }
+
+        /* Proof and founder */
+        .proof-grid { grid-template-columns: 1fr 1fr; gap: 56px; }
+        .founder { display: flex; gap: 16px; align-items: center; margin-top: 26px; padding-top: 22px; border-top: var(--border); }
+        .founder img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); flex: none; }
+        .founder strong { display: block; color: var(--blue); font-size: 1.1rem; }
+        .founder span { display: block; color: var(--steel); font-size: 0.95rem; margin-bottom: 2px; }
+        .founder a { color: var(--teal); font-weight: 600; font-size: 0.95rem; }
+
+        /* Library: pop-up content, listed in full only without JavaScript */
+        .lib { display: none; }
+
+        /* Pop-up */
+        .detail-dialog { width: min(980px, calc(100% - 24px)); max-height: calc(100vh - 40px); border: 0; border-radius: 18px; padding: 0; box-shadow: 0 30px 80px rgba(10,20,35,0.35); overflow: auto; }
+        .detail-dialog.is-entry { width: min(760px, calc(100% - 24px)); }
+        .detail-dialog::backdrop { background: rgba(12,22,36,0.62); }
+        .dlg-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 18px 12px 26px; background: var(--white); border-bottom: 1px solid #E6ECF2; }
+        .dlg-tag { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); }
+        .dlg-close { font-size: 26px; line-height: 1; border: 0; background: var(--soft); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--blue); flex: none; }
+        .dlg-close:hover { background: #E3E9F0; }
+        .dlg-body { padding: 22px 26px 28px; container-type: inline-size; container-name: dlg; }
+        .dlg-body > h3, .dlg-body .entry h3 { font-size: 1.6rem; color: var(--blue); margin: 0 0 6px; }
+        .dlg-body h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal); margin: 20px 0 6px; }
+        .dlg-body .entry p { margin: 0; }
+        .dlg-body .entry ul:not(.connects) { margin: 0; padding-left: 20px; }
+        .dlg-body .entry ul:not(.connects) li { margin: 4px 0; }
+        .connects { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 4px 0 0; }
+        .connects li { background: #E8F1F8; color: var(--blue); border-radius: 999px; padding: 5px 12px; font-size: 0.9rem; font-weight: 600; }
+        .dlg-whole { margin-top: 22px; background: var(--soft); border-left: 4px solid var(--aqua); border-radius: 10px; padding: 12px 16px; font-size: 0.97rem; }
+        .dlg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+        .dlg-actions button { border: 0; cursor: pointer; font-family: inherit; }
+        .dlg-body .mock-src > .mk { box-shadow: 0 6px 24px rgba(31,58,95,0.10); }
+
+        /* Mock-ups */
+        .mk { background: #fff; border-radius: 12px; padding: 22px; font-size: 15px; line-height: 1.4; text-align: left; color: #2B2B2B; border: 1px solid #E1E7EE; }
+        .mk-dash { background: #F6F8FB; }
+        .mk-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-end; margin-bottom: 16px; flex-wrap: wrap; }
+        .mk-kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #2A6F74; font-weight: 700; }
+        .mk-h { font-size: 26px; font-weight: 700; color: #1F3A5F; margin: 4px 0; line-height: 1.15; }
+        .mk-sub { color: #6B7C8F; font-size: 14px; }
+        .mk-kpis { display: flex; gap: 10px; }
+        .mk-kpis div { background: #1F3A5F; color: #fff; border-radius: 10px; padding: 10px 14px; min-width: 112px; }
+        .mk-kpis b { display: block; font-size: 20px; }
+        .mk-kpis span { font-size: 12px; opacity: 0.8; }
+        .mk-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .mk-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .mk-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0; }
+        .mk-card { background: #fff; border: 1px solid #E1E7EE; border-radius: 10px; padding: 14px 16px; }
+        .mk-card h5 { margin: 0 0 10px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: #1F3A5F; }
+        .mk-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid #EEF2F6; font-size: 14px; }
+        .mk-card h5 + .mk-row { border-top: 0; padding-top: 0; }
+        .mk-row > span:not(.mk-time):not(.mk-pill) { flex: 1; }
+        .mk-row small { color: #6B7C8F; font-size: 12.5px; }
+        .mk-time { font-weight: 700; color: #1F3A5F; width: 44px; flex: none; }
+        .mk-pill { flex: none; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #E8F1F8; color: #1F3A5F; white-space: nowrap; }
+        .mk-pill.ok { background: #DDF3EF; color: #1E6B5C; }
+        .mk-muted { color: #6B7C8F; }
+        .mk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+        .mk-table th { text-align: left; color: #6B7C8F; font-weight: 600; padding: 4px 6px; border-bottom: 1px solid #E1E7EE; }
+        .mk-table td { padding: 6px; border-bottom: 1px solid #F0F3F6; vertical-align: top; }
+        .mk-table .warn { color: #B4532A; font-weight: 600; }
+        .mk-task { display: flex; gap: 10px; align-items: center; padding: 6px 0; font-size: 14px; }
+        .mk-task i { width: 14px; height: 14px; border: 2px solid #9DB3C9; border-radius: 4px; flex: none; }
+        .mk-task.done { color: #6B7C8F; text-decoration: line-through; }
+        .mk-task.done i { background: #2A6F74; border-color: #2A6F74; }
+        .mk-foot { margin-top: 14px; font-size: 12.5px; color: #6B7C8F; text-align: right; }
+        .mk-instr { background: #0F1C2E; color: #E6EEF8; border-radius: 10px; padding: 14px 16px; margin-bottom: 18px; font-size: 15px; font-style: italic; }
+        .mk-instr span { display: block; font-style: normal; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: #3EC1C9; margin-bottom: 6px; font-weight: 700; }
+        .mk-p { font-size: 15px; margin: 10px 0 14px; }
+        .mk-dl { display: grid; grid-template-columns: 96px 1fr; gap: 6px 10px; margin: 0; font-size: 14px; }
+        .mk-dl dt { font-weight: 700; color: #1F3A5F; }
+        .mk-dl dd { margin: 0; }
+        .mk-done { font-size: 14px; padding: 4px 0 4px 24px; position: relative; }
+        .mk-done::before { content: "\2713"; position: absolute; left: 0; color: #2A6F74; font-weight: 700; }
+        .mk-email p { font-size: 14px; color: #3a4654; margin: 0; }
+        .mk-web { padding: 0; overflow: hidden; }
+        .mk-browser { display: flex; gap: 6px; align-items: center; background: #EEF2F6; padding: 10px 14px; }
+        .mk-browser i { width: 10px; height: 10px; border-radius: 50%; background: #C9D3DE; }
+        .mk-browser span { margin-left: 10px; background: #fff; border-radius: 6px; padding: 3px 12px; font-size: 12.5px; color: #6B7C8F; }
+        .mk-hero { background: linear-gradient(135deg, #1F3A5F, #2A6F74); padding: 26px 22px; }
+        .mk-audio { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: #D6F2F3; font-size: 13px; }
+        .mk-play { width: 30px; height: 30px; border-radius: 50%; background: #3EC1C9; position: relative; flex: none; display: inline-block; }
+        .mk-play::after { content: ""; position: absolute; left: 11px; top: 8px; border-left: 11px solid #0F1C2E; border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
+        .mk-play.big { width: 58px; height: 58px; position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); background: rgba(255,255,255,0.92); }
+        .mk-play.big::after { left: 22px; top: 17px; border-left-width: 18px; border-top-width: 12px; border-bottom-width: 12px; border-left-color: #1F3A5F; }
+        .mk-wave { display: flex; gap: 3px; align-items: center; }
+        .mk-wave i { width: 3px; height: 8px; background: #9fe3e7; border-radius: 2px; }
+        .mk-wave i:nth-child(3n) { height: 18px; } .mk-wave i:nth-child(4n+1) { height: 12px; } .mk-wave i:nth-child(5n) { height: 22px; }
+        .mk-ol { margin: 0; padding-left: 20px; font-size: 14px; }
+        .mk-ol li { margin: 6px 0; }
+        .mk-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; }
+        .mk-flow span { border: 1px solid #C9D6E3; border-radius: 8px; padding: 6px 10px; background: #F6F8FB; }
+        .mk-flow span.hl { background: #DDF3EF; border-color: #2A6F74; color: #1E6B5C; font-weight: 700; }
+        .mk-flow b { width: 18px; height: 2px; background: #9DB3C9; }
+        .mk-tile { background: #F3F5F7; border-radius: 10px; padding: 12px 14px; }
+        .mk-tile b { display: block; font-size: 22px; color: #1F3A5F; }
+        .mk-tile span { font-size: 12.5px; color: #6B7C8F; }
+        .mk-cta { padding: 0 18px 20px; }
+        .mk-bars div { display: grid; grid-template-columns: 96px 1fr 44px; align-items: center; gap: 8px; font-size: 13px; margin: 9px 0; }
+        .mk-bars em { background: #EEF2F6; height: 12px; border-radius: 6px; overflow: hidden; display: block; }
+        .mk-bars i { display: block; height: 100%; background: #2A6F74; border-radius: 6px; }
+        .mk-bars b { text-align: right; color: #1F3A5F; }
+        .mk-ul { margin: 0; padding-left: 18px; font-size: 14px; }
+        .mk-ul li { margin: 5px 0; }
+
+        /* ── v3: page structure ── */
+        .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
+        .hero-video { box-shadow: 0 24px 60px rgba(5,12,24,0.35); border: 0; }
+        .hero-video .vbody { padding: 16px 20px 18px; }
+        .hero-video h3 { margin: 0; font-size: 1.1rem; }
+        .page-guide { position: sticky; top: 84px; z-index: 50; background: rgba(255,255,255,0.96); border-bottom: var(--border); backdrop-filter: blur(6px); }
+        .page-guide .container { display: flex; gap: 6px 22px; overflow-x: auto; padding: 12px 0; white-space: nowrap; scrollbar-width: none; }
+        .page-guide a { color: var(--blue); font-weight: 600; font-size: 0.95rem; opacity: 0.85; }
+        .page-guide a:hover { color: var(--teal); opacity: 1; }
+        section.ov { padding: 72px 0; scroll-margin-top: 140px; }
+        .xband, #questions, #get-yours { scroll-margin-top: 140px; }
+        .ov-head { max-width: 760px; margin-bottom: 32px; }
+        .ov-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+        .ov-head h2 { margin-bottom: 12px; }
+        .ov-lead { font-size: 1.15rem; color: var(--steel); line-height: 1.55; margin: 0; }
+        .ov-lead a, .more-inner a { color: var(--teal); font-weight: 600; }
+        .ov-foot { text-align: center; color: var(--steel); margin: 24px auto 0; max-width: 720px; }
+        .philosophy-grid.tight { margin-top: 0; }
+        .philosophy-grid.tight .philosophy-item { padding: 22px 24px; }
+        .day-grid { margin-top: 0; }
+        .more-wrap { text-align: center; margin-top: 28px; }
+        .more-btn { font: 600 1rem "Source Sans 3", "Segoe UI", Arial, sans-serif; color: var(--teal); background: transparent; border: 1.5px solid rgba(42,111,116,0.45); border-radius: 999px; padding: 10px 22px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; }
+        .more-btn::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform 200ms ease; }
+        .more-btn[aria-expanded="true"]::after { transform: rotate(-135deg) translateY(-2px); }
+        .more-btn:hover { background: rgba(42,111,116,0.08); }
+        .js .sec-more { display: none; }
+        .js .sec-more.open { display: block; animation: secIn 260ms ease; }
+        @keyframes secIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+        .more-inner { margin-top: 28px; }
+        .more-inner.narrow, .narrow { max-width: 780px; margin-left: auto; margin-right: auto; }
+        .more-inner .philosophy-grid { margin-top: 20px; }
+        .role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .role-card { background: var(--white); border: var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); }
+        .role-card h3 { font-size: 1.05rem; color: var(--blue); margin-bottom: 14px; }
+        .sys-grid { list-style: none; padding: 0; margin: 0 auto; max-width: 1000px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .sys-grid li { background: var(--white); border: var(--border); border-radius: 12px; padding: 14px 16px; font-weight: 600; color: var(--blue); display: flex; align-items: center; gap: 10px; }
+        .sys-grid li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--aqua); box-shadow: 0 0 0 4px rgba(62,193,201,0.18); flex: none; }
+        .sys-table { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: 0.97rem; }
+        .sys-table th { text-align: left; background: var(--blue); color: #fff; padding: 12px 16px; font-weight: 600; }
+        .sys-table td { padding: 11px 16px; border-top: 1px solid #E6ECF2; vertical-align: top; }
+        .sys-table td:first-child { font-weight: 600; color: var(--blue); white-space: nowrap; }
+        .sys-note { max-width: 1000px; margin: 16px auto 0; color: var(--steel); }
+        .four-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+        .four-grid .philosophy-item { padding: 22px; }
+        .proof-top { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; max-width: 1000px; margin: 0 auto 28px; }
+        .proof-top .founder { flex-direction: column; text-align: center; border: 0; margin: 0; padding: 0; gap: 10px; }
+        .proof-top .founder img { width: 120px; height: 120px; }
+        .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1000px; margin: 0 auto; }
+        .stat-row .evidence-card { margin: 0; }
+        .timeline { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); counter-reset: step; }
+        .timeline li { counter-increment: step; text-align: center; padding: 56px 10px 0; position: relative; }
+        .timeline li::before { content: counter(step); position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: grid; place-items: center; z-index: 1; }
+        .timeline li::after { content: ""; position: absolute; top: 19px; left: 50%; width: 100%; height: 2px; background: rgba(42,111,116,0.3); }
+        .timeline li:last-child::after { display: none; }
+        .timeline b { display: block; color: var(--blue); font-size: 1.1rem; margin-bottom: 4px; }
+        .timeline span { color: var(--steel); font-size: 0.97rem; }
+        .faq details p + p { margin-top: 10px; }
+
+        /* ── v3: proposal mock ── */
+        .mk-hero-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
+        .mk-hero-row .mk-audio { margin-top: 0; }
+        .mk-dl-btn { background: #fff; color: #1F3A5F; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 8px 16px; }
+        .mk-video { position: relative; border-radius: 10px; overflow: hidden; background: #1F3A5F; min-height: 200px; }
+        .mk-video img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+        .mk-vplay { position: absolute; left: 14px; top: 14px; display: inline-flex; align-items: center; gap: 8px; background: rgba(10,15,26,0.62); color: #fff; font-size: 13px; font-weight: 600; border-radius: 999px; padding: 5px 12px 5px 5px; }
+        .mk-vplay .mk-play { width: 28px; height: 28px; background: #3EC1C9; }
+        .mk-vplay .mk-play::after { left: 10px; top: 7px; }
+        .mk-cap { position: absolute; left: 14px; bottom: 12px; color: #fff; font-size: 12.5px; background: rgba(10,15,26,0.62); padding: 6px 10px; border-radius: 8px; line-height: 1.3; }
+        .mk-cap b { display: block; font-size: 14px; }
+        .mk-note { font-size: 13px; color: #6B7C8F; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid #EEF2F6; }
+        .mk-xp { margin: 0 18px; border-radius: 12px; overflow: hidden; background: #0A0F1A; border: 1px solid #1E2B42; }
+        .mk-xp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid #1E2B42; flex-wrap: wrap; }
+        .mk-xp-title { color: #EEF3FA; font-weight: 700; font-size: 14px; }
+        .mk-tabs { display: inline-flex; background: #131D2E; border-radius: 999px; padding: 3px; gap: 2px; }
+        .mk-tabs span { color: #93A7C6; font-size: 12.5px; padding: 4px 12px; border-radius: 999px; }
+        .mk-tabs span.on { background: #2A4468; color: #fff; font-weight: 600; }
+        .mk-xp-body { display: grid; grid-template-columns: 1fr 230px; }
+        .mk-xp-map { position: relative; }
+        .mk-xsvg { display: block; width: 100%; height: auto; }
+        .mk-xp-hint { position: absolute; left: 10px; top: 10px; font-size: 11.5px; color: #93A7C6; background: #131D2E; border-radius: 999px; padding: 3px 10px; }
+        .mk-xp-panel { background: #111A2B; border-left: 1px solid #1E2B42; padding: 16px; color: #C7D2E4; font-size: 13px; }
+        .mk-xp-big { font-size: 34px; font-weight: 700; color: #fff; margin: 6px 0 10px; line-height: 1; }
+        .mk-xp-big span { display: block; font-size: 12.5px; font-weight: 400; color: #93A7C6; margin-top: 4px; }
+        .mk-xp-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-top: 1px solid #1E2B42; }
+        .mk-xp-row b { color: #fff; }
+        .mk-xp-row b.amber { color: #F6D79A; }
+        .mk-xp-btn { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; background: #2A4468; color: #fff; font-weight: 600; border-radius: 999px; padding: 5px 14px 5px 5px; }
+        .mk-xp-btn .mk-play { width: 24px; height: 24px; }
+        .mk-xp-btn .mk-play::after { left: 9px; top: 6px; border-left-width: 9px; border-top-width: 6px; border-bottom-width: 6px; }
+        .mk-cta { padding: 0 18px 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .mk-cta span { display: inline-block; background: #2A6F74; color: #fff; font-weight: 700; border-radius: 999px; padding: 10px 20px; font-size: 14px; }
+        .mk-cta span.ghost { background: #fff; color: #1F3A5F; border: 1.5px solid #C9D6E3; }
+        @container dlg (max-width: 640px) {
+            .mk-xp-body { grid-template-columns: 1fr; }
+            .mk-xp-panel { border-left: 0; border-top: 1px solid #1E2B42; }
+            .mk { padding: 16px; }
+            .mk-grid2, .mk-grid3 { grid-template-columns: 1fr; }
+            .mk-grid4 { grid-template-columns: 1fr 1fr; }
+            .mk-top { flex-direction: column; align-items: flex-start; }
+            .mk-kpis { flex-wrap: wrap; }
+            .mk-h { font-size: 22px; }
+        }
+
+        @media (max-width: 1000px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 1100px) { .role-grid, .sys-grid, .four-grid { grid-template-columns: repeat(2, 1fr); } }
+        /* Hero without video, explorer straight after */
+        .page-header:has(.hero-solo) { padding: 52px 0 48px; }
+        .hero-solo { grid-template-columns: 1.1fr 0.9fr; gap: 48px; }
+        .hero-solo h1 { max-width: 20ch; }
+        .hero-photo { display: block; margin: 0; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(5,12,24,0.35); }
+        .hero-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; }
+        @media (max-width: 960px) { .hero-solo { grid-template-columns: 1fr; gap: 32px; } .hero-photo { max-width: 560px; } }
+        .hero-solo .hero-pills { margin-top: 20px; }
+        .hero-solo .hero-actions { margin-top: 24px; }
+        .xband { padding: 44px 0 56px; }
+        .xband .intro { margin-bottom: 22px; }
+        .xbar { width: min(1400px, calc(100% - 28px)); margin: 0 auto 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .xbtn .fs { width: 14px; height: 14px; background:
+            linear-gradient(currentColor,currentColor) 0 0/5px 2px, linear-gradient(currentColor,currentColor) 0 0/2px 5px,
+            linear-gradient(currentColor,currentColor) 100% 0/5px 2px, linear-gradient(currentColor,currentColor) 100% 0/2px 5px,
+            linear-gradient(currentColor,currentColor) 0 100%/5px 2px, linear-gradient(currentColor,currentColor) 0 100%/2px 5px,
+            linear-gradient(currentColor,currentColor) 100% 100%/5px 2px, linear-gradient(currentColor,currentColor) 100% 100%/2px 5px; background-repeat: no-repeat; }
+        @media (max-width: 860px) { .xbar { display: none; } .page-header:has(.hero-solo) { padding: 40px 0 36px; } }
+        @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } .hero-video { max-width: 560px; } }
+        @media (max-width: 860px) { .page-guide { top: 72px; } }
+        @media (max-width: 760px) {
+            .role-grid, .sys-grid, .four-grid, .stat-row { grid-template-columns: 1fr; }
+            .timeline { grid-template-columns: 1fr; }
+            .timeline li { text-align: left; padding: 0 0 18px 56px; }
+            .timeline li::before { left: 0; transform: none; }
+            .timeline li::after { top: 40px; left: 19px; width: 2px; height: calc(100% - 40px); }
+            .proof-top { grid-template-columns: 1fr; text-align: center; }
+            .sys-table { font-size: 0.92rem; }
+            .sys-table thead { display: none; }
+            .sys-table tr { display: block; padding: 12px 14px; border-top: 1px solid #E6ECF2; }
+            .sys-table td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+            .mock-label { flex-direction: column; align-items: flex-start; }
+            section.ov { padding: 56px 0; }
+        }
+
+        @media (max-width: 760px) {
+            .steps-grid, .mock-grid { grid-template-columns: 1fr; }
+            .proof-grid { grid-template-columns: 1fr; gap: 32px; }
+            .mock-thumb { height: 200px; }
+            .prompt-box { padding: 22px; }
+            .prompt-text { font-size: 1.08rem; }
+            .dlg-body { padding: 18px 18px 24px; }
+        }
+        .timeline.six { grid-template-columns: repeat(6, 1fr); }
+        .timeline li.opt::before { background: var(--white); color: var(--teal); border: 2px dashed var(--teal); }
+        .opt-tag { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--teal); background: rgba(42,111,116,0.1); border-radius: 999px; padding: 2px 8px; vertical-align: middle; margin-left: 4px; }
+        .kickoff-note { max-width: 820px; margin: 32px auto 0; background: var(--soft); border-left: 4px solid var(--aqua); border-radius: 12px; padding: 16px 20px; font-size: 1rem; }
+        .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        @media (max-width: 1000px) { .stage-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 760px) { .stage-grid, .timeline.six { grid-template-columns: 1fr; } }
+    </style>
+    <noscript><style>.lib { display: block; padding: 40px 0; } .lib .entry, .lib .mock-src { margin-bottom: 32px; } .mock-grid, .chip-buttons button::after, .day-card .more, .more-wrap { display: none; }</style></noscript>
+</head>
+<body>
+  <div class="fpa-banner"><a href="/from-prompt-to-autopilot/" style="display:block;background:#2A6F74;color:#ffffff;text-align:center;padding:9px 18px;font-size:0.95rem;font-weight:600;line-height:1.4;">Your own Business AI Operating System: From Prompt to Autopilot &rarr;</a></div>
+    <header class="site-header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="brand">
+                    <a href="/" aria-label="Human–AI Systems – home">
+                        <svg class="brand-mark" viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Human–AI Systems logo">
+          <g transform="translate(40,30)">
+            <line x1="36" y1="92" x2="95" y2="22" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+            <line x1="95" y1="22" x2="148" y2="104" stroke="#3EC1C9" stroke-width="10" stroke-linecap="round"/>
+            <line x1="36" y1="92" x2="148" y2="104" stroke="#72D0D5" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="95" cy="22" r="24" fill="#FFFFFF"/>
+            <circle cx="36" cy="92" r="24" fill="#72D0D5"/>
+            <circle cx="148" cy="104" r="24" fill="#3EC1C9"/>
+            <g transform="translate(175,0)">
+              <text x="0" y="70" font-family="Source Sans 3, Source Sans Pro, Arial, sans-serif" font-size="42" font-weight="600" fill="#FFFFFF">Human–AI</text>
+              <text x="38" y="108" font-family="Source Sans 3, Source Sans Pro, Arial, sans-serif" font-size="34" font-weight="400" fill="rgba(255,255,255,0.80)">Systems</text>
+            </g>
+          </g>
+        </svg>
+                    </a>
+                </div>
+
+                <nav class="nav">
+                    <a href="/business-aios/">Business AIOS</a>
+                    <a href="/services/">Services</a>
+                    <a href="/approach/">Approach</a>
+                    <a href="/sectors/">Sectors</a>
+                    <a href="/insights/">Insights</a>
+                    <a href="/about/">About</a>
+                    <a href="/start/" class="nav-cta">Start</a>
+                </nav>
+
+                <button class="menu-toggle" aria-expanded="false" aria-label="Open menu">
+                    <span class="menu-toggle-line"></span>
+                </button>
+            </div>
+
+            <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
+                <div class="mobile-menu-inner">
+                    <a href="/business-aios/">Business AIOS</a>
+                    <a href="/services/">Services</a>
+                    <a href="/approach/">Approach</a>
+                    <a href="/sectors/">Sectors</a>
+                    <a href="/insights/">Insights</a>
+                    <a href="/about/">About</a>
+                    <div class="mobile-contact-row">
+                        <a href="mailto:mike.mckeown@human-ai-systems.com">Email</a>
+                        <a href="https://www.linkedin.com/in/mikesmckeown/">LinkedIn</a>
+                        <a href="https://wa.me/447785362573">WhatsApp</a>
+                    </div>
+                    <a href="/start/" class="mobile-start">Start</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="page-header">
+            <div class="container hero-grid hero-solo">
+                <div>
+                    <div class="eyebrow">Estate and Lettings Agent AI Operating System</div>
+                    <h1>Give your agents back a day a week</h1>
+                    <p class="lead">Most agents have tried AI for a property description or a social post. An Agency AI Operating System takes it into the rest of the week: valuations written up the same day, listings that meet the material information rules, chains that keep moving and lettings that stay compliant, all done the way your agency does them.</p>
+                    <p class="lead" style="margin-top: 14px;">There&rsquo;s no new CRM to learn. It runs on an AI platform such as Microsoft Copilot, Claude or ChatGPT, works with Microsoft 365 or Google Workspace, and sits alongside Alto, Reapit, Street or whichever CRM you use. A person checks everything that goes to a vendor, buyer, landlord or tenant.</p>
+                    <ul class="hero-pills">
+                        <li>Sits alongside your CRM</li>
+                        <li>Built on your fees and processes</li>
+                        <li>Enquiries answered out of hours</li>
+                    </ul>
+                    <div class="hero-actions">
+                        <a href="#a-day" class="btn btn-primary">See what it does</a>
+                        <a href="#get-yours" class="btn btn-ghost">Book a conversation</a>
+                    </div>
+                </div>
+                <picture class="ph hero-photo">
+                    <source type="image/webp" srcset="/images/photo/estate-agent-valuation-640.webp 640w, /images/photo/estate-agent-valuation-1024.webp 1024w, /images/photo/estate-agent-valuation-1536.webp 1536w" sizes="(max-width: 960px) 100vw, 560px">
+                    <img src="/images/photo/estate-agent-valuation-1024.jpg" alt="An estate agent holding a clipboard with a floorplan while the homeowner points out the bay window during a valuation in a Victorian terraced house" width="1536" height="1024" loading="eager" fetchpriority="high" decoding="async">
+                </picture>
+            </div>
+        </section>
+
+        <!-- Interactive explorer -->
+        <section class="xband" id="explorer">
+            <div class="container intro">
+                <div class="eyebrow">Interactive explorer</div>
+                <h2>Explore it for yourself</h2>
+                <p>Follow a branch manager&rsquo;s day, open up the parts, and see how it is built with you. Press play for a guided tour with captions, or click anything to explore.</p>
+            </div>
+            <div class="xbar">
+                <button class="xbtn primary" type="button" id="playTour"><span class="tri" aria-hidden="true"></span>Play the tour</button>
+                <a class="xbtn" id="fullTour" href="/estate-agent-aios/explorer/" target="_blank" rel="noopener"><span class="fs" aria-hidden="true"></span>Open full screen</a>
+            </div>
+            <div class="xframe">
+                <iframe id="explorerFrame" src="/estate-agent-aios/explorer/?embed=1" title="Estate and Lettings Agent AI Operating System interactive explorer" allow="autoplay; fullscreen"></iframe>
+            </div>
+            <div class="xmobile">
+                <h3>Best opened full screen on a phone</h3>
+                <p>Follow a branch manager&rsquo;s day, open up the parts, and see how it is built. With captions.</p>
+                <a class="xbtn primary" href="/estate-agent-aios/explorer/"><span class="tri" aria-hidden="true"></span>Open the explorer</a>
+            </div>
+            <noscript><p class="xnote">The explorer needs JavaScript. The sections below cover the same ground.</p></noscript>
+            <p class="xnote">This explorer was made by our own Business AI Operating System.</p>
+        </section>
+
+        <!-- Page guide -->
+        <nav class="page-guide" aria-label="On this page">
+            <div class="container">
+                <a href="#explorer">Explorer</a>
+                <a href="#a-day">What it does</a>
+                <a href="#examples">Examples</a>
+                <a href="#roles">By team</a>
+                <a href="#safe">Safe by design</a>
+                <a href="#connections">Connections</a>
+                <a href="#how">How you get one</a>
+                <a href="#questions">Questions</a>
+            </div>
+        </nav>
+
+        <!-- The problem -->
+        <section class="ov" id="problem">
+            <div class="container">
+                <div class="ov-head">
+                    <div class="eyebrow">Sound familiar?</div>
+                    <h2>Busy all day, and still behind on the admin</h2>
+                    <p class="ov-lead">Most agents plan to use AI, and many have tried it. Few agencies have built it into how they run, so the admin between valuation and completion is still done by hand.</p>
+                </div>
+                <div class="philosophy-grid tight">
+                    <div class="philosophy-item reveal"><h3>Enquiries after five</h3><p>Portal leads and calls arrive in the evening and at weekends, and the first agent to reply usually wins the valuation.</p></div>
+                    <div class="philosophy-item reveal"><h3>More rules on every file</h3><p>Material information on listings, AML checks on every sale, and new lettings law in England and Wales.</p></div>
+                    <div class="philosophy-item reveal"><h3>Hours on the phone chasing</h3><p>Solicitors, brokers and buyers chased one call at a time, while the sale you didn&rsquo;t chase falls through.</p></div>
+                </div>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-problem">More on the problem</button></div>
+                <div class="sec-more" id="more-problem">
+                    <div class="more-inner narrow">
+                        <p>Agents want to use AI. In Alto&rsquo;s 2026 Agency Trends Report, 52% of agents said they planned to adopt it for listings, leads and marketing within a year, and 66% expected to use automation for compliance and AML. So far most use is property descriptions written in ChatGPT, photo tools, and the AI features CRM suppliers have started to add. Larger groups are moving faster than independents.</p>
+                        <p>The load is growing at the same time. The Renters&rsquo; Rights Act changed lettings in England from 1 May 2026, with periodic tenancies, one rent increase a year and no more Section 21. In Wales, agents work under the Renting Homes (Wales) Act and Rent Smart Wales licensing. Trading Standards guidance expects material information on every listing from the day it goes live. And enquiries keep coming in after the office shuts: a study of agency phone lines by InStep in August 2026 found 94% of evening calls went unanswered.</p>
+                        <p>An Agency AI Operating System closes that gap. It gives everyone the same safe way of using AI, set up with your fees, processes and compliance checklists, so the work between the first call and completion gets done the same way every time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A day -->
+        <section class="ov soft" id="a-day">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">What it does</div>
+                    <h2>A branch&rsquo;s day, from the morning brief to the calls after six</h2>
+                    <p class="ov-lead">Less time on the admin around selling and letting, and every file kept the way your best negotiator keeps theirs. Click any step to see how it works.</p>
+                </div>
+                <div class="philosophy-grid day-grid">
+                    <button type="button" class="philosophy-item day-card reveal" data-open="brief"><span class="day-time">Before the branch opens</span><h3>The morning brief</h3><p>Overnight enquiries sorted, valuations prepared, the chain at risk flagged.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                    <button type="button" class="philosophy-item day-card reveal" data-open="valuation"><span class="day-time">Straight after the valuation</span><h3>Valuation write-ups</h3><p>From a voice note in the car to an appraisal letter the same day.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                    <button type="button" class="philosophy-item day-card reveal" data-open="listing"><span class="day-time">When the instruction comes in</span><h3>Listings, ready to go live</h3><p>Description, key features and material information, checked before it goes up.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                    <button type="button" class="philosophy-item day-card reveal" data-open="progression"><span class="day-time">To keep sales moving</span><h3>Sales progression</h3><p>Every chain in view, stalled sales flagged, chasers drafted.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                    <button type="button" class="philosophy-item day-card reveal" data-open="lettings"><span class="day-time">For lettings and property management</span><h3>Lettings compliance</h3><p>Certificates, deposits and rent reviews tracked against the rules.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                    <button type="button" class="philosophy-item day-card reveal" data-open="phone"><span class="day-time">After the office closes</span><h3>Out-of-hours enquiries</h3><p>Calls answered, viewings booked, a summary waiting in the morning.</p><span class="more">How it works <span aria-hidden="true">&rarr;</span></span></button>
+                </div>
+                <div class="whole-note reveal">
+                    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#2A6F74"/><circle cx="12" cy="12" r="9.5" fill="none" stroke="#3EC1C9" stroke-width="1.6" stroke-dasharray="3 3"/></svg>
+                    <p><strong>All one system, not separate tools.</strong> Every step draws on the same knowledge base of fees, processes and local market notes, and files its work back into it. The valuation write-up feeds the listing, the listing feeds applicant matching, and the chain review knows every sale the agency has agreed.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples -->
+        <section class="ov" id="examples">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">See what your agency would get</div>
+                    <h2>Four examples, as your team would see them</h2>
+                    <p class="ov-lead">The agency, people and properties are made up. The format is what an Agency AI Operating System produces.</p>
+                </div>
+                <div class="mock-grid">
+                    <button type="button" class="mock-card reveal" data-mock="brief"><span class="mock-thumb" data-thumb="brief"></span><span class="mock-label"><span class="mock-text"><strong>The morning brief</strong><span>Overnight enquiries, today&rsquo;s appointments and the chains to watch</span></span><span class="open-btn">Open full size</span></span></button>
+                    <button type="button" class="mock-card reveal" data-mock="valuation"><span class="mock-thumb" data-thumb="valuation"></span><span class="mock-label"><span class="mock-text"><strong>A valuation write-up</strong><span>One voice note after a valuation, and everything that comes back</span></span><span class="open-btn">Open full size</span></span></button>
+                    <button type="button" class="mock-card reveal" data-mock="chain"><span class="mock-thumb" data-thumb="chain"></span><span class="mock-label"><span class="mock-text"><strong>A weekly chain review</strong><span>Every sale agreed, the stalled ones flagged, the chasers drafted</span></span><span class="open-btn">Open full size</span></span></button>
+                    <button type="button" class="mock-card reveal" data-mock="lettings"><span class="mock-thumb" data-thumb="lettings"></span><span class="mock-label"><span class="mock-text"><strong>A lettings compliance check</strong><span>Certificates, rent reviews and repairs across the managed portfolio</span></span><span class="open-btn">Open full size</span></span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- By team -->
+        <section class="ov soft" id="roles">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">Set up for each team</div>
+                    <h2>One system, with the right skills for each part of the agency</h2>
+                    <p class="ov-lead">Everyone shares the same fees, processes and knowledge of the properties and the people. Each team gets the skills that fit its work. Click anything that interests you.</p>
+                </div>
+                <div class="role-grid">
+                    <div class="role-card reveal">
+                        <h3>Valuers and sales</h3>
+                        <ul class="chips chip-buttons">
+                            <li><button type="button" data-open="valuation">Valuation write-ups</button></li>
+                            <li><button type="button" data-open="listing">Listings and material information</button></li>
+                            <li><button type="button" data-open="matching">Applicant matching</button></li>
+                            <li><button type="button" data-open="feedback">Viewing feedback for vendors</button></li>
+                            <li><button type="button" data-open="progression">Sales progression</button></li>
+                        </ul>
+                    </div>
+                    <div class="role-card reveal">
+                        <h3>Lettings and property management</h3>
+                        <ul class="chips chip-buttons">
+                            <li><button type="button" data-open="lettings">Lettings compliance</button></li>
+                            <li><button type="button" data-open="tenancy">New tenancies and renewals</button></li>
+                            <li><button type="button" data-open="maintenance">Repairs and maintenance</button></li>
+                            <li><button type="button" data-open="landlord">Landlord updates</button></li>
+                        </ul>
+                    </div>
+                    <div class="role-card reveal">
+                        <h3>Front desk, marketing and compliance</h3>
+                        <ul class="chips chip-buttons">
+                            <li><button type="button" data-open="enquiries">Portal and website enquiries</button></li>
+                            <li><button type="button" data-open="phone">Out-of-hours calls</button></li>
+                            <li><button type="button" data-open="marketing">Area guides and market updates</button></li>
+                            <li><button type="button" data-open="aml">AML checks</button></li>
+                            <li><button type="button" data-open="policy">AI policy and guidance</button></li>
+                        </ul>
+                    </div>
+                    <div class="role-card reveal">
+                        <h3>Directors</h3>
+                        <ul class="chips chip-buttons">
+                            <li><button type="button" data-open="directors">The agency at a glance</button></li>
+                            <li><button type="button" data-open="pipeline">Pipeline and fee forecast</button></li>
+                            <li><button type="button" data-open="monthly">Monthly branch report</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="ov-foot">It suits independent agencies doing sales, lettings or both, from a single office to around twenty branches.</p>
+            </div>
+        </section>
+
+        <!-- Safe by design -->
+        <section class="ov" id="safe">
+            <div class="container">
+                <div class="fit-grid" style="align-items: center;">
+                    <div class="fit-copy">
+                        <div class="eyebrow">Safe by design</div>
+                        <h2>One safe way to use AI, connected to the systems you have</h2>
+                        <p class="ov-lead">Instead of each negotiator using their own AI tool, everyone works through one system the agency controls. It reads from the places work already happens, files back into them, and leaves the decisions with your people.</p>
+                    </div>
+                    <div class="hub reveal">
+                        <svg viewBox="0 0 520 440" role="img" aria-label="The Agency AI Operating System at the centre, connected to the agency CRM, email and calendar, documents, e-signature, AML and ID checks, the property portals, property management and the phone">
+                            <g stroke="#9DB3C9" stroke-width="2" stroke-dasharray="4 5">
+                                <line x1="260" y1="220" x2="260" y2="48"/><line x1="260" y1="220" x2="398" y2="94"/>
+                                <line x1="260" y1="220" x2="443" y2="220"/><line x1="260" y1="220" x2="398" y2="346"/>
+                                <line x1="260" y1="220" x2="260" y2="392"/><line x1="260" y1="220" x2="122" y2="346"/>
+                                <line x1="260" y1="220" x2="70" y2="220"/><line x1="260" y1="220" x2="122" y2="94"/>
+                            </g>
+                            <circle cx="260" cy="220" r="78" fill="#2A6F74"/>
+                            <circle cx="260" cy="220" r="90" fill="none" stroke="#3EC1C9" stroke-width="2"/>
+                            <text x="260" y="212" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="Source Sans 3, Arial, sans-serif">Agency AIOS</text>
+                            <text x="260" y="236" text-anchor="middle" fill="#D6F2F3" font-size="14" font-family="Source Sans 3, Arial, sans-serif">on the AI platform</text>
+                            <text x="260" y="254" text-anchor="middle" fill="#D6F2F3" font-size="14" font-family="Source Sans 3, Arial, sans-serif">you choose</text>
+                            <g font-family="Source Sans 3, Arial, sans-serif" font-size="13" font-weight="600" fill="#1F3A5F" text-anchor="middle">
+                                <rect x="180" y="26" width="160" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="260" y="53">Agency CRM</text>
+                                <rect x="324" y="72" width="148" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="398" y="99">Email and calendar</text>
+                                <rect x="370" y="198" width="146" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="443" y="225">Documents</text>
+                                <rect x="330" y="324" width="136" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="398" y="351">E-signature</text>
+                                <rect x="180" y="370" width="160" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="260" y="397">AML and ID checks</text>
+                                <rect x="48" y="324" width="148" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="122" y="351">Property portals</text>
+                                <rect x="4" y="198" width="132" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="70" y="225">Maintenance</text>
+                                <rect x="54" y="72" width="136" height="44" rx="22" fill="#fff" stroke="#C9D6E3"/><text x="122" y="99">Phone</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prompt-box reveal">
+                    <div class="prompt-label">One instruction after a valuation</div>
+                    <p class="prompt-text">&ldquo;Write up the valuation at 14 Elm Grove, draft the market appraisal letter to Mr and Mrs Shaw at &pound;425,000 to &pound;435,000 with our sole agency terms, update the CRM and book a follow-up call for later this week. They&rsquo;re looking for a four-bed locally too.&rdquo;</p>
+                    <button type="button" class="prompt-link" data-mock="valuation">See what comes back <span aria-hidden="true">&rarr;</span></button>
+                </div>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-safe">More on how it keeps the agency safe</button></div>
+                <div class="sec-more" id="more-safe">
+                    <div class="more-inner">
+                        <div class="philosophy-grid">
+                            <div class="philosophy-item"><h3>Personal data stays yours</h3><p>It runs on a business plan of your AI platform, with a data processing agreement and no training on your data. Vendor, buyer, landlord and tenant details stay in your CRM and your own storage. We agree with you what the AI may and may not see.</p></div>
+                            <div class="philosophy-item"><h3>Your people decide</h3><p>The system prepares, drafts, checks and flags. It doesn&rsquo;t set asking prices, accept offers or serve notices. Anything that goes to a client, a solicitor or a tenant is checked and sent by a person.</p></div>
+                            <div class="philosophy-item"><h3>Compliance you can see</h3><p>Material information gaps, AML checks and lettings deadlines sit on one dashboard, so a director can see where every branch stands before a question from Trading Standards, HMRC or a landlord.</p></div>
+                        </div>
+                        <div class="own-example">
+                            <div class="eyebrow" style="margin-bottom: 8px;">AI in your CRM</div>
+                            <p>CRM suppliers such as Reapit, Alto and Street are adding AI features to their own products, and they&rsquo;re worth using. An Agency AI Operating System works across all your tools at once: email, documents, the CRM, the portals and the phone. It also knows how your agency does things. Your CRM stays the record of properties, applicants, offers and client money.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Connections -->
+        <section class="ov soft" id="connections">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">Connecting your systems</div>
+                    <h2>Works with the systems your agency already uses</h2>
+                    <p class="ov-lead">Email, calendar and documents connect from day one. Most agency CRMs have an API, so a connection can be set up where no ready-made one exists. Where a system can&rsquo;t connect, the AI works from email and documents.</p>
+                </div>
+                <ul class="sys-grid">
+                    <li>Email and calendar</li><li>Documents and files</li><li>Agency CRM</li><li>Property portals</li>
+                    <li>Property management</li><li>AML and ID checks</li><li>Tenant referencing</li><li>E-signature</li>
+                    <li>Client accounts</li><li>Phone and reception</li><li>Website and social</li><li>Reporting</li>
+                </ul>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-connections">See common systems we connect</button></div>
+                <div class="sec-more" id="more-connections">
+                    <div class="more-inner">
+                        <table class="sys-table">
+                            <thead><tr><th>Type of system</th><th>Common examples</th><th>What the AI does with it</th></tr></thead>
+                            <tbody>
+                                <tr><td>AI platform</td><td>Microsoft Copilot, Claude, ChatGPT</td><td>The platform the Agency AI Operating System runs on</td></tr>
+                                <tr><td>Email, calendar and files</td><td>Microsoft 365 or Google Workspace</td><td>Morning brief, write-ups, drafting, filing and the knowledge base</td></tr>
+                                <tr><td>Agency CRM</td><td>Alto, Reapit, Street, Jupix, Expert Agent, Dezrez</td><td>Reads properties, applicants, offers and key dates where the CRM allows; otherwise works from email and documents</td></tr>
+                                <tr><td>Property portals</td><td>Rightmove, Zoopla, OnTheMarket</td><td>Portal enquiries summarised and replies drafted, usually through the lead emails or the CRM</td></tr>
+                                <tr><td>Property management</td><td>Fixflo, Arthur, or the CRM&rsquo;s own tools</td><td>Repair reports sorted, contractor jobs and tenant updates drafted</td></tr>
+                                <tr><td>AML and ID checks</td><td>Credas, Thirdfort, or your provider</td><td>Checks files for missing ID and risk assessments before a sale or let goes ahead</td></tr>
+                                <tr><td>Tenant referencing</td><td>Goodlord, HomeLet, or your provider</td><td>Referencing progress tracked, with tenants and landlords kept informed</td></tr>
+                                <tr><td>E-signature</td><td>DocuSign, or the CRM&rsquo;s own e-signing</td><td>Sends terms of business and tenancy agreements once a person approves them</td></tr>
+                                <tr><td>Client accounts</td><td>Client accounting in your CRM, Xero</td><td>Fees due, landlord statements and arrears reporting</td></tr>
+                                <tr><td>Phone and reception</td><td>Your phone system, plus an AI voice agent through our partner</td><td>Out-of-hours calls answered and viewings booked</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="sys-note">Connections are added one at a time, as the agency approves them. Each person&rsquo;s AI uses their own access, so it can only see what they already can. It is useful from day one with email, calendar and documents alone.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's in it -->
+        <section class="ov" id="what-it-is">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">What&rsquo;s in it</div>
+                    <h2>Your fees, your processes and your local market, built in</h2>
+                    <p class="ov-lead">An Agency AI Operating System is a <a href="/business-aios/">Business AI Operating System</a> set up for an estate and letting agency, installed once for everyone.</p>
+                </div>
+                <div class="four-grid">
+                    <div class="philosophy-item reveal"><h3>Agency knowledge</h3><p>Fees, terms of business, processes, compliance checklists and notes on your local market.</p></div>
+                    <div class="philosophy-item reveal"><h3>Agency skills</h3><p>Valuation write-ups, listings, sales progression and lettings checks, written the way your agency works.</p></div>
+                    <div class="philosophy-item reveal"><h3>Routines and dashboards</h3><p>Morning briefs, chain reviews and compliance checks that run on a schedule.</p></div>
+                    <div class="philosophy-item reveal"><h3>Connections</h3><p>Email, documents, your CRM and the phone, added as they&rsquo;re approved.</p></div>
+                </div>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-what">More on what&rsquo;s in it</button></div>
+                <div class="sec-more" id="more-what">
+                    <div class="more-inner narrow">
+                        <p><strong>Agency knowledge.</strong> Your fee scales, terms of business, letter templates, sales and lettings processes, compliance checklists, brand tone and what you know about the streets you cover, in one place the AI draws on. Most agencies have this spread across shared drives, the CRM and people&rsquo;s heads. Gathering it is part of the set-up, and the AI does much of that work.</p>
+                        <p><strong>Agency skills.</strong> Each skill is a written set of instructions for one job: how your agency writes up a valuation, what goes in a listing, how you chase a stalled sale, which checks a new tenancy needs in England or in Wales. Your best people&rsquo;s way of working becomes everyone&rsquo;s.</p>
+                        <p><strong>Routines and dashboards.</strong> The morning brief, the weekly chain review and the lettings compliance check run on a schedule, with the results on dashboards for each branch and for the directors.</p>
+                        <p><strong>Connections.</strong> Email, calendar and documents from day one, then your CRM, portal leads, AML checks and property management as they&rsquo;re approved. Personal data stays in your own systems, and your people stay in charge of anything that goes out.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof -->
+        <section class="ov soft" id="proof">
+            <div class="container">
+                <div class="proof-top">
+                    <div class="founder">
+                        <img src="/images/headshots/mike-mckeown-round.jpg" alt="Mike McKeown" width="96" height="96">
+                        <div>
+                            <strong>Mike McKeown</strong>
+                            <span>Founder and Managing Director, Human&#8209;AI&nbsp;Systems</span>
+                            <a href="https://www.linkedin.com/in/mikesmckeown/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="eyebrow">Why Human&#8209;AI&nbsp;Systems</div>
+                        <h2>AI adoption, done with governance from the start</h2>
+                        <p class="ov-lead" style="margin: 0;">Our founder led enterprise-wide AI adoption at Verimatrix, a global software business, under board-approved responsible AI governance. We now build AI operating systems for smaller organisations, where people stay in charge of every decision.</p>
+                    </div>
+                </div>
+                <div class="stat-row">
+                    <div class="evidence-card reveal"><h4>Governance first</h4><p><span class="evidence-stat">Board</span>approved responsible AI governance at Verimatrix.</p></div>
+                    <div class="evidence-card reveal"><h4>Time back</h4><p><span class="evidence-stat">~1 hour</span>a day saved per engineer at Verimatrix.</p></div>
+                    <div class="evidence-card reveal"><h4>Drafting</h4><p><span class="evidence-stat">50&ndash;60%</span>less workload and turnaround on proposals.</p></div>
+                </div>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-proof">More on why us</button></div>
+                <div class="sec-more" id="more-proof">
+                    <div class="more-inner narrow">
+                        <p>Setting AI up well in an agency means knowing where the risk sits as well as where the time goes: personal data, AML and the rules on listings and lettings. Our approach starts with a safe set-up and a clear rule that people decide, then builds the time savings on top. In regulated work, such as recruitment for a care provider, our systems prepare everything and leave every decision with a named person.</p>
+                        <p>We also run Human&#8209;AI&nbsp;Systems on our own AI operating system every day, from the morning brief to proposals. <a href="/how-has-runs/">See how we run on ours</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How you get one -->
+        <section class="ov" id="how">
+            <div class="container">
+                <div class="ov-head center">
+                    <div class="eyebrow">How you get one</div>
+                    <h2>Built with your agency in a few weeks</h2>
+                    <p class="ov-lead">The same six stages we use for any Business AI Operating System, adapted for an estate and letting agency. We usually start with one branch and roll out from there.</p>
+                </div>
+                <ol class="timeline six">
+                    <li><b>Discovery</b><span>How your agency works, and how AI is used today</span></li>
+                    <li><b>Build</b><span>Your fees, processes and agency skills</span></li>
+                    <li><b>Implement</b><span>Switched on in one branch first</span></li>
+                    <li><b>Train</b><span>Your team learns on live properties</span></li>
+                    <li class="opt"><b>Extend</b><span>Optional, when you&rsquo;re ready</span></li>
+                    <li><b>Support</b><span>It supports itself and your team</span></li>
+                </ol>
+                <div class="kickoff-note reveal">
+                    <strong>Want to start small?</strong> Many agencies begin with a safe AI set-up plus one workflow, such as valuation write-ups or sales progression, and measure the result before going further.
+                </div>
+                <div class="more-wrap"><button type="button" class="more-btn" aria-expanded="false" aria-controls="more-how">More on each stage</button></div>
+                <div class="sec-more" id="more-how">
+                    <div class="more-inner">
+                        <div class="stage-grid">
+                            <div class="philosophy-item"><h3>1 &middot; Discovery</h3><p>We learn how your agency works: branches, sales and lettings processes, your CRM and other systems, and where the admin time goes. We also look at how people are using AI today and where the risks are. We time two or three everyday tasks, such as a valuation write-up or a round of chasing, so there is a baseline to measure against.</p></div>
+                            <div class="philosophy-item"><h3>2 &middot; Build</h3><p>We build your Agency AI Operating System: the knowledge base from your fees, processes and templates, the agency skills written for your way of working, the morning brief and dashboards, and an AI policy and staff guidance for you to adopt. Your team reviews drafts and tries the skills on live properties.</p></div>
+                            <div class="philosophy-item"><h3>3 &middot; Implement</h3><p>We set up your AI platform for the agency and connect it to Microsoft 365 or Google Workspace. The agency&rsquo;s set-up is installed for one branch first, which uses it on live work for a week or two while we refine it. Then the schedules go on and the other branches follow.</p></div>
+                            <div class="philosophy-item"><h3>4 &middot; Train</h3><p>Your team learns by doing, on their own properties and applicants, in short sessions once a week for a few weeks, in the branch or online. Training covers what is safe as well as what is possible: what the AI may see, what a person must check, and what never goes out without approval.</p></div>
+                            <div class="philosophy-item"><h3>5 &middot; Extend <span class="opt-tag">Optional</span></h3><p>When you&rsquo;re ready, we take it further: your CRM connected where it allows, portal leads routed into the brief, AML checks, an AI voice agent for out-of-hours calls, and more branches on the same foundation.</p></div>
+                            <div class="philosophy-item"><h3>6 &middot; Support</h3><p>When the programme ends, the system supports itself and your team. It has its own support skill and knowledge, so it helps people use it, brings new negotiators up to speed quickly, and helps fix issues after a platform update. Optional support packages are there if you want us on hand.</p></div>
+                        </div>
+                        <p class="how-more">We measure as we go: the same everyday tasks timed again after launch, alongside how many people use it each week.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQs -->
+        <section class="soft" id="questions">
+            <div class="container" style="max-width: 880px;">
+                <div style="text-align: center;">
+                    <div class="eyebrow">Common questions</div>
+                    <h2>What agency owners usually ask</h2>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary>Does it replace our CRM?</summary>
+                        <p>No. Your CRM stays the record of properties, applicants, offers, tenancies and client money. The AI reads from it where the CRM allows, and works across everything else around it: email, documents, the portals and the phone. You don&rsquo;t have to change CRM to use it.</p>
+                    </details>
+                    <details>
+                        <summary>What about personal data and GDPR?</summary>
+                        <p>The system runs on a business plan of your AI platform, such as Microsoft Copilot, Claude or ChatGPT, with a data processing agreement and no training on your inputs or outputs. Vendor, buyer, landlord and tenant details stay in your CRM and your own storage, and reach the AI only through approved connections when someone runs a task. That is very different from staff pasting client details into a free AI tool.</p>
+                        <p>Each person&rsquo;s AI works with that person&rsquo;s own access, so it sees only what they can already see. In discovery we agree what the AI may and may not see, and write that into your AI policy.</p>
+                    </details>
+                    <details>
+                        <summary>Will it set asking prices or accept offers?</summary>
+                        <p>No. It writes up the valuation from the valuer&rsquo;s notes and the comparables they choose, drafts the appraisal letter and flags anything missing. The valuer sets the figures. Offers, price changes and notices are always decided and sent by a person. Where the system isn&rsquo;t sure of something, it is set up to flag it rather than guess.</p>
+                    </details>
+                    <details>
+                        <summary>How does it help with lettings compliance in England and Wales?</summary>
+                        <p>It keeps track of certificates, deposits, rent reviews and tenancy dates across the managed portfolio, checks them against your procedures for England or for Wales, and drafts the landlord and tenant emails in good time. Your procedures can reflect the Renters&rsquo; Rights Act in England and the Renting Homes (Wales) Act and Rent Smart Wales in Wales.</p>
+                        <p>This is practical support for your team, not legal advice. Your lettings manager stays responsible for compliance, and the system makes it much harder for a date to be missed.</p>
+                    </details>
+                    <details>
+                        <summary>Which AI platform does it run on?</summary>
+                        <p>Microsoft Copilot, Claude or ChatGPT, on a business plan. Many independent agencies don&rsquo;t have one yet, and we&rsquo;ll recommend the one that suits your systems and budget. The design is the same on each, and it works with Microsoft 365 or Google Workspace, so your team keeps working in the tools they know.</p>
+                    </details>
+                    <details>
+                        <summary>Our CRM is adding AI. Why add this?</summary>
+                        <p>Use it. CRM features work inside one product. An Agency AI Operating System works across the agency: email, documents, the CRM, the portals and the phone, and it knows your fees, your processes and your tone. The two sit well together.</p>
+                    </details>
+                    <details>
+                        <summary>Can it answer the phone when the office is closed?</summary>
+                        <p>Yes, as an optional extra. Through our voice partner, an AI agent answers calls out of hours, takes details, books viewings and valuation appointments into the diary, and logs repairs for managed properties. It never agrees prices or gives advice. A summary of every call is waiting in the morning brief for a person to pick up.</p>
+                    </details>
+                    <details>
+                        <summary>We&rsquo;re a small agency. Is this for us?</summary>
+                        <p>Yes. A smaller start works well: a safe set-up and AI policy, plus one workflow such as valuation write-ups or chasing. Small teams often feel the gain most, because the same few people cover valuations, viewings, progression and the phone. You see the result before deciding on more.</p>
+                    </details>
+                    <details>
+                        <summary>Do we need our processes written down first?</summary>
+                        <p>No. Most agencies have them in templates, the CRM and people&rsquo;s heads. The set-up includes gathering them into one place, and the AI does much of that work. It also helps when staff move on, because the know-how stays with the agency.</p>
+                    </details>
+                    <details>
+                        <summary>Could we build it ourselves?</summary>
+                        <p>Yes. Doing it well takes well over 100 hours, plus the know-how to make it complete, safe and easy to keep working. We have a proven, repeatable method, so your team spends its time on the knowledge only it has, and the agency gets the benefit in weeks.</p>
+                    </details>
+                    <details>
+                        <summary>How will we know it has worked?</summary>
+                        <p>Before launch we time two or three tasks your team does often, such as a valuation write-up or a round of chasing. We time them again a few weeks after launch. Alongside that you can see how many people use it each week and, over time, how fast you respond to enquiries and how many sales fall through.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-band" id="get-yours">
+            <div class="container">
+                <div class="cta-inner">
+                    <h2>See whether it would work for your agency</h2>
+                    <p class="lead">A 30-minute conversation is usually enough to see where the time goes, how AI is being used today and what a first version would include. No obligation.</p>
+                </div>
+                <div class="routes">
+                    <div class="route">
+                        <div class="route-tag">Talk it through</div>
+                        <h3>Book a conversation</h3>
+                        <p>Tell us about your agency, your branches and how your team uses AI now, and we&rsquo;ll tell you honestly whether this is worth doing and what it would take.</p>
+                        <a href="https://calendar.app.google/1QegoWKcVe8CkKUs7" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book a conversation</a>
+                    </div>
+                    <div class="route">
+                        <div class="route-tag">Start with safety</div>
+                        <h3>Ask about an AI readiness review</h3>
+                        <p>A short review of how AI is used across the agency today, where the personal data and compliance risks sit, and two or three places it would save the most time.</p>
+                        <a href="mailto:mike.mckeown@human-ai-systems.com?subject=Estate%20agency%20AI%20readiness%20review" class="btn btn-primary">Ask about a review</a>
+                    </div>
+                </div>
+                <p class="routes-note">For a small team that prefers a fixed price and scope, see <a href="https://www.prompt-autopilot.com/" target="_blank" rel="noopener noreferrer">From Prompt to Autopilot</a>.</p>
+            </div>
+        </section>
+
+        <!-- Detail library: shown in a pop-up when an item is clicked; listed in full when JavaScript is off -->
+        <section class="lib" id="lib" aria-label="How each part works">
+            <div class="container">
+                <article class="entry" id="d-brief" data-tag="Every branch, every morning" data-mock="brief">
+                    <h3>The morning brief</h3>
+                    <h4>What it is</h4>
+                    <p>A short briefing waiting for each person before the branch opens, put together overnight from their email, diary, the CRM and the out-of-hours calls.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>The day starts with the right calls, not with the inbox.</li>
+                        <li>Valuations and viewings are prepared before anyone arrives.</li>
+                        <li>The sale that has gone quiet is flagged while there&rsquo;s time to act.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>A scheduled task runs early each morning. It reads the inbox and the portal leads, the diary, the sales in progress and the calls taken overnight. It writes a short prep for each valuation and viewing, drafts replies to routine enquiries and lists the files that need a push. It uses the agency&rsquo;s own priorities to decide what goes first, and shows the result as a simple dashboard.</p>
+                    <ul class="connects"><li>Email</li><li>Calendar</li><li>Agency CRM, where connected</li><li>Out-of-hours call log</li><li>Knowledge base</li><li>Dashboard</li></ul>
+                </article>
+                <article class="entry" id="d-valuation" data-tag="Straight after the valuation" data-mock="valuation">
+                    <h3>Valuation write-ups</h3>
+                    <h4>What it is</h4>
+                    <p>A full write-up of every valuation from a voice note or rough notes, with the market appraisal letter drafted the same day.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Appraisal letters out the same day, often the difference in winning the instruction.</li>
+                        <li>Every valuation recorded the same way, whoever did it.</li>
+                        <li>Gaps for the material information spotted at the start, not the week the listing goes live.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The valuer records a two-minute voice note in the car, or types a few lines. The AI writes up the visit in the agency&rsquo;s format, drafts the appraisal letter with the valuer&rsquo;s figures, comparables and your terms of business, and prepares the CRM update. It also notes anything the vendors said about buying, so they become applicants too. The valuer sets the price and approves everything before it goes.</p>
+                    <ul class="connects"><li>Phone voice memos</li><li>Email</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-listing" data-tag="When the instruction comes in">
+                    <h3>Listings and material information</h3>
+                    <h4>What it is</h4>
+                    <p>A listing drafted from the valuation notes, photos and floorplan, in the agency&rsquo;s tone, with the material information checked before it goes live.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Listings out faster, in a consistent style.</li>
+                        <li>Missing material information flagged before the listing goes live.</li>
+                        <li>Social posts and email alerts drafted from the same listing.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI writes the description and key features from what the valuer recorded and the floorplan, following the agency&rsquo;s style guide. It checks the listing against the material information the Trading Standards guidance expects, such as tenure, council tax, costs, utilities, broadband and flood risk, and lists what is still missing and who to ask. A negotiator checks the listing and the vendor approves it before it goes on the portals.</p>
+                    <ul class="connects"><li>Valuation write-up</li><li>Documents and photos</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-progression" data-tag="To keep sales moving" data-mock="chain">
+                    <h3>Sales progression</h3>
+                    <h4>What it is</h4>
+                    <p>A current view of every sale agreed, with where each one stands, the stalled ones flagged and chasers and vendor updates drafted.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Fewer fall-throughs, because problems are spotted early.</li>
+                        <li>Chasing takes minutes, not an afternoon on the phone.</li>
+                        <li>Vendors and buyers kept informed without being asked.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>A scheduled task reads the sales progression notes in the CRM where it can, plus the emails on each sale, and works out what each one is waiting for: searches, a mortgage valuation, replies to enquiries, a management pack or a date. It drafts chasers to solicitors, brokers and managing agents, and short updates for vendors and buyers, in the agency&rsquo;s tone. The progressor checks and sends.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Email</li><li>Knowledge base</li><li>Dashboard</li></ul>
+                </article>
+                <article class="entry" id="d-lettings" data-tag="For lettings and property management" data-mock="lettings">
+                    <h3>Lettings compliance</h3>
+                    <h4>What it is</h4>
+                    <p>Every managed property checked against the rules for England or Wales: certificates, deposits, rent reviews and tenancy dates, with the actions drafted in good time.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>No certificate or deposit deadline missed.</li>
+                        <li>Rent reviews handled the right way under the new rules.</li>
+                        <li>Landlords told what&rsquo;s coming before it&rsquo;s urgent.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>A scheduled task checks the managed portfolio against the agency&rsquo;s lettings procedures, with separate rules for properties in England and in Wales. It lists gas safety certificates, electrical reports and EPCs coming due, deposits to protect, and tenancies where a rent review is possible, then drafts the landlord emails and contractor requests. The property manager checks every action and the landlord decides. It is practical support, not legal advice.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Property management, where connected</li><li>Email</li><li>Knowledge base</li><li>Dashboard</li></ul>
+                </article>
+                <article class="entry" id="d-phone" data-tag="After the office closes">
+                    <h3>Out-of-hours calls</h3>
+                    <h4>What it is</h4>
+                    <p>An AI voice agent that answers calls when the office is closed, books viewings and valuations, logs repairs and leaves a summary for the morning.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Fewer enquiries lost to voicemail.</li>
+                        <li>Valuation requests booked while the caller is still keen.</li>
+                        <li>Urgent repairs passed to the right person straight away.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>Through our voice partner, an AI agent answers calls out of hours in the agency&rsquo;s name. It takes the details, books viewings and valuation appointments into the diary, and logs repair reports for managed properties, passing emergencies to your out-of-hours contact. It never agrees a price or gives advice. A summary of every call lands in the morning brief for a person to follow up.</p>
+                    <ul class="connects"><li>Phone system</li><li>Calendar</li><li>Agency CRM, where connected</li><li>Morning brief</li></ul>
+                </article>
+                <article class="entry" id="d-matching" data-tag="When a property comes on">
+                    <h3>Applicant matching</h3>
+                    <h4>What it is</h4>
+                    <p>New listings matched against registered applicants, with personal emails drafted to the best matches.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>More applicants contacted for every new listing.</li>
+                        <li>Hot buyers called first.</li>
+                        <li>Applicants who have gone quiet brought back in.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>When a listing goes live, the AI checks it against the applicants in the CRM and the notes from their calls and viewings, not just their search criteria. It ranks the best matches, drafts a short personal email or call note for each, and reminds the negotiator who to ring first. The negotiator decides who to contact.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Email</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-feedback" data-tag="After every viewing">
+                    <h3>Viewing feedback for vendors</h3>
+                    <h4>What it is</h4>
+                    <p>Viewing feedback gathered, written up and sent to vendors in a weekly update, with what it means for the price or presentation.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Vendors kept informed without chasing the branch.</li>
+                        <li>Price conversations backed by what buyers said.</li>
+                        <li>Every viewing followed up the same day.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>After each viewing the negotiator records a quick note or the buyer&rsquo;s feedback by email. The AI files it to the property, drafts the follow-up to the buyer and builds a weekly vendor update with the viewings, the feedback and the portal activity. Where feedback points to the price, it flags it for the valuer to discuss with the vendor.</p>
+                    <ul class="connects"><li>Phone voice memos</li><li>Email</li><li>Agency CRM, where connected</li></ul>
+                </article>
+                <article class="entry" id="d-tenancy" data-tag="From let agreed to move-in">
+                    <h3>New tenancies and renewals</h3>
+                    <h4>What it is</h4>
+                    <p>Everything between let agreed and move-in tracked, with the tenancy paperwork and the right checks prepared for England or Wales.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Move-ins that happen on the day agreed.</li>
+                        <li>The right documents for the right country, every time.</li>
+                        <li>Tenants and landlords updated at each step.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI tracks referencing, right to rent checks, the deposit, the inventory and the certificates the tenant must receive, against the agency&rsquo;s checklist for England or for Wales. It drafts the tenancy agreement or occupation contract from your templates for a person to check, and keeps tenant and landlord informed as each step completes.</p>
+                    <ul class="connects"><li>Tenant referencing, where connected</li><li>E-signature</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-maintenance" data-tag="When a tenant reports a fault">
+                    <h3>Repairs and maintenance</h3>
+                    <h4>What it is</h4>
+                    <p>Repair reports sorted by urgency, matched to the property and landlord, with the contractor job and tenant update drafted.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Urgent repairs dealt with first.</li>
+                        <li>Tenants told what&rsquo;s happening without a chase.</li>
+                        <li>A clear record for each property and landlord.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>A tenant reports a fault by email, the portal or the out-of-hours line, often with photos. The AI identifies the property and tenancy, suggests how urgent it is using your procedures, and drafts the job for your usual contractor, the landlord approval request where needed, and the update to the tenant. A property manager approves the job before it goes.</p>
+                    <ul class="connects"><li>Property management, where connected</li><li>Email</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-landlord" data-tag="For the landlords you manage for">
+                    <h3>Landlord updates</h3>
+                    <h4>What it is</h4>
+                    <p>Regular updates and statements for landlords, with rent, repairs, compliance and the market in one clear note.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Landlords stay informed and stay with you.</li>
+                        <li>Fewer calls asking what&rsquo;s happening.</li>
+                        <li>A natural time to talk about the next property.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>Each month the AI pulls together rent received, repairs done, certificates due and any changes in the rules that affect the landlord, and drafts a short update in the agency&rsquo;s tone. Statements come from your client accounting system. A property manager checks it before it goes.</p>
+                    <ul class="connects"><li>Client accounts, where connected</li><li>Agency CRM, where connected</li><li>Email</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-enquiries" data-tag="As enquiries come in">
+                    <h3>Portal and website enquiries</h3>
+                    <h4>What it is</h4>
+                    <p>Portal, website and email enquiries summarised and answered quickly, with the right next step suggested for each.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Every enquiry answered promptly.</li>
+                        <li>Valuation leads picked out from the rest.</li>
+                        <li>Applicants registered with the right details.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI reads new enquiries from the portal lead emails, the website and the inbox, summarises each one, and drafts a reply that offers the right next step: a viewing, a valuation or a call back. Valuation leads go to the top of the brief. People check and send.</p>
+                    <ul class="connects"><li>Email</li><li>Portal lead emails</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-marketing" data-tag="For the agency's name">
+                    <h3>Area guides and market updates</h3>
+                    <h4>What it is</h4>
+                    <p>Local area guides, market updates and social posts drafted from your sales data and local knowledge, in the agency&rsquo;s voice.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>A steady flow of useful local content.</li>
+                        <li>Market updates backed by your own figures.</li>
+                        <li>Content written for buyers who search with AI as well as Google.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI draws on recent sales and lettings, what the team knows about each area, and the agency&rsquo;s style guide to draft area guides, monthly market updates and social posts. A person checks the facts and approves what goes out.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Knowledge base</li><li>Website and social</li></ul>
+                </article>
+                <article class="entry" id="d-aml" data-tag="Before a sale or let goes ahead">
+                    <h3>AML checks</h3>
+                    <h4>What it is</h4>
+                    <p>Files checked for missing ID, risk assessments and source of funds evidence, before an inspection finds the gaps.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Gaps found and fixed early.</li>
+                        <li>The same standard in every branch.</li>
+                        <li>Less worry before an HMRC visit.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>A scheduled task checks live sales and lets against the agency&rsquo;s AML procedure, using the documents on file and the ID checking system where connected. It lists what is missing and drafts the requests. Your nominated officer decides on anything that needs judgement.</p>
+                    <ul class="connects"><li>AML and ID checks, where connected</li><li>Agency CRM, where connected</li><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-policy" data-tag="For everyone in the agency">
+                    <h3>AI policy and guidance</h3>
+                    <h4>What it is</h4>
+                    <p>A clear AI policy and staff guidance for your agency: what AI may be used for, what it may see, and what a person must check.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Everyone knows the rules.</li>
+                        <li>Unofficial use of free AI tools replaced by a safe route.</li>
+                        <li>Something clear to show clients who ask.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>We draft the policy and guidance with you as part of the set-up, based on how the system is configured. It sits in the knowledge base, so the system can answer staff questions about it. A director owns it.</p>
+                    <ul class="connects"><li>Knowledge base</li></ul>
+                </article>
+                <article class="entry" id="d-directors" data-tag="For the directors">
+                    <h3>The agency at a glance</h3>
+                    <h4>What it is</h4>
+                    <p>A dashboard for the directors showing instructions, sales agreed, the pipeline, lettings compliance and how AI is being used, branch by branch.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Decisions based on this week&rsquo;s figures.</li>
+                        <li>Problems in a branch seen early.</li>
+                        <li>A clear view of adoption and the time it is saving.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The dashboard draws on the CRM and the accounts where connected, and on what the knowledge base records. Because the AI builds it, it can explain what has changed and suggest what to look at first.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Client accounts</li><li>Knowledge base</li><li>Dashboard</li></ul>
+                </article>
+                <article class="entry" id="d-pipeline" data-tag="For the directors">
+                    <h3>Pipeline and fee forecast</h3>
+                    <h4>What it is</h4>
+                    <p>Sales agreed and expected exchanges turned into a fee forecast, with the sales most at risk named.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>A forecast you can plan around.</li>
+                        <li>The sales that need attention picked out.</li>
+                        <li>Fewer surprises at month end.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI reads the sales in progress and their stage, applies the agency&rsquo;s own view of how likely each one is to complete, and drafts the forecast by branch and month. Directors own every number.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Client accounts</li><li>Dashboard</li></ul>
+                </article>
+                <article class="entry" id="d-monthly" data-tag="For the directors">
+                    <h3>Monthly branch report</h3>
+                    <h4>What it is</h4>
+                    <p>The month&rsquo;s figures and commentary for each branch drafted for the directors&rsquo; meeting, in your usual format.</p>
+                    <h4>What it does for you</h4>
+                    <ul>
+                        <li>Days of pulling numbers together become an hour of review.</li>
+                        <li>The same format each month, so trends are easy to see.</li>
+                        <li>Commentary based on what is happening in each branch.</li>
+                    </ul>
+                    <h4>How it works</h4>
+                    <p>The AI learns your report format, connects to the CRM and the accounts, and drafts the report with charts, risks and the decisions needed. Directors own every number.</p>
+                    <ul class="connects"><li>Agency CRM, where connected</li><li>Client accounts</li><li>Knowledge base</li><li>Dashboard</li></ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- Example mock-ups: opened in the pop-up and shown as thumbnails; listed in full when JavaScript is off -->
+        <section class="lib" aria-label="Examples">
+            <div class="container">
+            <div class="mock-src" id="m-brief" data-title="Example: the morning brief" data-tag="Illustrative example, fictional agency, people and properties">
+                <div class="mk mk-dash">
+                    <div class="mk-top">
+                        <div>
+                            <div class="mk-kicker">Morning brief &middot; 8 December</div>
+                            <div class="mk-h">Good morning, Sarah</div>
+                            <div class="mk-sub">1 valuation and 2 viewings prepared &middot; 6 enquiries sorted &middot; 2 sales need a push</div>
+                        </div>
+                        <div class="mk-kpis">
+                            <div><b>18</b><span>Sales in progress</span></div>
+                            <div><b>6</b><span>Enquiries overnight</span></div>
+                            <div><b>2</b><span>Calls after hours</span></div>
+                        </div>
+                    </div>
+                    <div class="mk-grid2">
+                        <div class="mk-card">
+                            <h5>Today&rsquo;s appointments</h5>
+                            <div class="mk-row"><span class="mk-time">10:00</span><span><b>14 Elm Grove</b> &middot; valuation<br><small>Mr and Mrs Shaw. Three-bed Victorian terrace, bought in 2011. Five similar sales nearby in six months.</small></span><span class="mk-pill ok">Prep ready</span></div>
+                            <div class="mk-row"><span class="mk-time">12:30</span><span><b>Flat 4, Riverside Court</b> &middot; second viewing<br><small>The Patels asked about the service charge. Answer from the management pack attached.</small></span><span class="mk-pill ok">Prep ready</span></div>
+                            <div class="mk-row"><span class="mk-time">16:00</span><span><b>Mrs J. Hale</b> &middot; landlord meeting<br><small>Three properties managed. Two gas certificates due in January.</small></span><span class="mk-pill ok">Prep ready</span></div>
+                        </div>
+                        <div class="mk-card">
+                            <h5>Overnight enquiries</h5>
+                            <div class="mk-row"><span><b>Rightmove, 22 Mill Street</b><br><small>Cash buyer, wants to view this week.</small></span><span class="mk-pill">Reply drafted</span></div>
+                            <div class="mk-row"><span><b>Website, valuation request</b><br><small>Four-bed detached on Ashton Road, moving in spring.</small></span><span class="mk-pill">Call first</span></div>
+                            <div class="mk-row"><span><b>Call at 19:40, 3 Brook Lane</b><br><small>Tenant reports the boiler is not working. Logged by the AI phone agent.</small></span><span class="mk-pill">Passed to lettings</span></div>
+                            <div class="mk-row mk-muted"><span>3 others filed to their properties. Nothing else urgent.</span></div>
+                        </div>
+                        <div class="mk-card">
+                            <h5>Sales to watch</h5>
+                            <table class="mk-table">
+                                <tr><th>Property</th><th>Stage</th><th>Why</th></tr>
+                                <tr><td>9 Church View</td><td>Searches</td><td class="warn">No word from the buyer&rsquo;s solicitor for 11 days</td></tr>
+                                <tr><td>Flat 2, Station Road</td><td>Mortgage</td><td class="warn">Lender&rsquo;s valuation not yet booked</td></tr>
+                                <tr><td>27 Orchard Way</td><td>Exchange</td><td>Exchange expected on 11 December</td></tr>
+                            </table>
+                        </div>
+                        <div class="mk-card">
+                            <h5>Tasks due</h5>
+                            <div class="mk-task"><i></i>Call back the Ashton Road valuation request</div>
+                            <div class="mk-task"><i></i>Approve the chasers on 9 Church View</div>
+                            <div class="mk-task"><i></i>Send viewing feedback to the vendor at 22 Mill Street</div>
+                            <div class="mk-task done"><i></i>Weekly vendor updates drafted overnight</div>
+                        </div>
+                    </div>
+                    <div class="mk-foot">Prepared overnight from email, the diary, the CRM and the out-of-hours call log</div>
+                </div>
+            </div>
+            <div class="mock-src" id="m-valuation" data-title="Example: a valuation write-up" data-tag="Illustrative example, fictional agency, people and properties">
+                <div class="mk mk-doc">
+                    <div class="mk-instr"><span>Sarah&rsquo;s instruction, by voice in the car after the valuation</span>&ldquo;Write up the valuation at 14 Elm Grove, draft the market appraisal letter to Mr and Mrs Shaw at &pound;425,000 to &pound;435,000 with our sole agency terms, update the CRM and book a follow-up call for later this week. They&rsquo;re looking for a four-bed locally too.&rdquo;</div>
+                    <div class="mk-kicker">Valuation write-up</div>
+                    <div class="mk-h">14 Elm Grove &middot; market appraisal</div>
+                    <div class="mk-sub">Valuation visit, 50 minutes &middot; Mr and Mrs Shaw, Sarah Mitchell (Branch manager)</div>
+                    <p class="mk-p">Three-bedroom Victorian mid-terrace, extended at the rear in 2019 with a kitchen-diner. Good order throughout. The Shaws want to move within six months and are looking for a four-bedroom house nearby, so they are buyers for the branch as well as sellers.</p>
+                    <div class="mk-grid2">
+                        <div class="mk-card">
+                            <h5>Valuation, against our checklist</h5>
+                            <dl class="mk-dl">
+                                <dt>Range</dt><dd>&pound;425,000 to &pound;435,000 (Sarah&rsquo;s figures)</dd>
+                                <dt>Comparables</dt><dd>Five sales within half a mile, last six months</dd>
+                                <dt>Tenure</dt><dd>Freehold</dd>
+                                <dt>Council tax</dt><dd>Band D</dd>
+                                <dt>To confirm</dt><dd class="warn">Building regulations sign-off for the 2019 extension</dd>
+                                <dt>To confirm</dt><dd class="warn">Broadband and mobile signal, for the material information</dd>
+                            </dl>
+                        </div>
+                        <div class="mk-card">
+                            <h5>Prepared for you</h5>
+                            <div class="mk-done">Write-up filed to the property in the CRM</div>
+                            <div class="mk-done">Appraisal letter drafted with our sole agency terms</div>
+                            <div class="mk-done">Two material information gaps flagged for the listing</div>
+                            <div class="mk-done">Follow-up call booked in the diary</div>
+                            <div class="mk-done">The Shaws registered as applicants for four-bed homes</div>
+                            <div class="mk-done">ID check request drafted for both vendors</div>
+                        </div>
+                    </div>
+                    <div class="mk-card" style="margin-top: 14px;">
+                        <h5>Actions</h5>
+                        <table class="mk-table">
+                            <tr><th>Action</th><th>Owner</th><th>Due</th></tr>
+                            <tr><td>Agree the asking price with the Shaws</td><td>Sarah</td><td>Follow-up call</td></tr>
+                            <tr><td>Find the building regulations certificate</td><td>The Shaws</td><td>Before the listing goes live</td></tr>
+                            <tr><td>Book photographs and a floorplan</td><td>Tom</td><td>On instruction</td></tr>
+                        </table>
+                    </div>
+                    <div class="mk-card mk-email" style="margin-top: 14px;">
+                        <h5>Appraisal letter draft</h5>
+                        <p>Dear Mr and Mrs Shaw, thank you for showing me round 14 Elm Grove today. Based on recent sales in the streets around you, we would expect the house to achieve between &pound;425,000 and &pound;435,000. The rear extension is a strong selling point, and buyers in this price range&hellip;</p>
+                    </div>
+                    <div class="mk-foot">From one voice note and the valuer&rsquo;s own comparables. The valuer sets the figures and checks every word before it goes.</div>
+                </div>
+            </div>
+            <div class="mock-src" id="m-chain" data-title="Example: a weekly chain review" data-tag="Illustrative example, fictional agency, people and properties">
+                <div class="mk mk-doc">
+                    <div class="mk-kicker">Sales progression &middot; weekly chain review &middot; 7 December</div>
+                    <div class="mk-h">18 sales in progress, 4 need a push</div>
+                    <div class="mk-grid4">
+                        <div class="mk-tile"><b>18</b><span>Sales in progress</span></div>
+                        <div class="mk-tile"><b>4</b><span>Stalled over 10 days</span></div>
+                        <div class="mk-tile"><b>5</b><span>Exchanges expected this month</span></div>
+                        <div class="mk-tile"><b>13</b><span>Chasers drafted</span></div>
+                    </div>
+                    <div class="mk-card">
+                        <h5>Sales needing action</h5>
+                        <table class="mk-table">
+                            <tr><th>Property</th><th>Waiting for</th><th>Since</th><th>Drafted</th></tr>
+                            <tr><td>9 Church View</td><td class="warn">Buyer&rsquo;s searches</td><td>11 days</td><td>Chaser to buyer&rsquo;s solicitor; update to vendor</td></tr>
+                            <tr><td>Flat 2, Station Road</td><td class="warn">Mortgage valuation</td><td>14 days</td><td>Chaser to broker; note to buyer</td></tr>
+                            <tr><td>5 Mill Cottages</td><td class="warn">Replies to enquiries</td><td>12 days</td><td>Chaser to vendor&rsquo;s solicitor</td></tr>
+                            <tr><td>Flat 7, The Maltings</td><td class="warn">Management pack</td><td>10 days</td><td>Chaser to managing agent; update to buyer</td></tr>
+                        </table>
+                    </div>
+                    <div class="mk-grid2" style="margin-top: 14px;">
+                        <div class="mk-card">
+                            <h5>Chains at risk</h5>
+                            <ul class="mk-ul">
+                                <li>9 Church View: the buyer is also selling, and their buyer hasn&rsquo;t instructed a solicitor yet</li>
+                                <li>Flat 2, Station Road: the lender&rsquo;s valuation is still not booked, two weeks after the application</li>
+                                <li>13 other sales on track</li>
+                            </ul>
+                        </div>
+                        <div class="mk-card mk-email">
+                            <h5>Vendor update draft</h5>
+                            <p>Dear Ms Taylor, a quick update on your sale. Your buyer&rsquo;s searches are taking longer than we&rsquo;d like, so I&rsquo;ve asked their solicitor today for an expected date. I&rsquo;ll let you know as soon as I hear&hellip;</p>
+                        </div>
+                    </div>
+                    <div class="mk-foot">Built from the CRM&rsquo;s progression notes and the emails on each sale. Every chaser is checked and sent by the progressor.</div>
+                </div>
+            </div>
+            <div class="mock-src" id="m-lettings" data-title="Example: a lettings compliance check" data-tag="Illustrative example, fictional agency, people and properties">
+                <div class="mk mk-doc">
+                    <div class="mk-kicker">Lettings compliance &middot; managed portfolio &middot; December</div>
+                    <div class="mk-h">126 managed properties, 9 actions due</div>
+                    <div class="mk-grid4">
+                        <div class="mk-tile"><b>126</b><span>Managed properties</span></div>
+                        <div class="mk-tile"><b>5</b><span>Certificates due in 60 days</span></div>
+                        <div class="mk-tile"><b>2</b><span>Rent reviews possible</span></div>
+                        <div class="mk-tile"><b>2</b><span>Repairs open</span></div>
+                    </div>
+                    <div class="mk-card">
+                        <h5>Certificates due in the next 60 days</h5>
+                        <table class="mk-table">
+                            <tr><th>Property</th><th>Item</th><th>Due</th><th>Drafted</th></tr>
+                            <tr><td>3 Brook Lane</td><td class="warn">Gas safety certificate</td><td>14 January</td><td>Landlord email; engineer booking request</td></tr>
+                            <tr><td>12 Bridge Street, Chepstow</td><td class="warn">Gas safety certificate</td><td>20 January</td><td>Landlord email</td></tr>
+                            <tr><td>Flat 5, Riverside Court</td><td>Gas safety certificate</td><td>28 January</td><td>Landlord email</td></tr>
+                            <tr><td>18 Queen Street</td><td>Electrical safety report</td><td>2 February</td><td>Landlord email with quote</td></tr>
+                        </table>
+                    </div>
+                    <div class="mk-grid2" style="margin-top: 14px;">
+                        <div class="mk-card">
+                            <h5>Rent reviews</h5>
+                            <ul class="mk-ul">
+                                <li>22 Station Road (England): a rent increase is possible from 1 February. Local evidence attached; notice ready to prepare if the landlord agrees</li>
+                                <li>12 Bridge Street (Wales): increase possible under the Renting Homes rules. Notice period and timing checked against our Wales procedure</li>
+                            </ul>
+                        </div>
+                        <div class="mk-card">
+                            <h5>Repairs this week</h5>
+                            <ul class="mk-ul">
+                                <li>3 Brook Lane: boiler fault logged out of hours; engineer job drafted, tenant updated</li>
+                                <li>Flat 5, Riverside Court: damp reported with photos; landlord asked to approve a survey</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="mk-card mk-email" style="margin-top: 14px;">
+                        <h5>Landlord email draft</h5>
+                        <p>Dear Mrs Hale, the gas safety certificate at 3 Brook Lane is due on 14 January. With your agreement we&rsquo;ll book our usual engineer for the first week of January and send the new certificate to the tenant&hellip;</p>
+                    </div>
+                    <div class="mk-foot">Prepared from the CRM and the certificate records, against our procedures for England and for Wales. A property manager checks each action and the landlord decides.</div>
+                </div>
+            </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="detail" class="detail-dialog" aria-labelledby="detail-title">
+        <div class="dlg-head">
+            <span class="dlg-tag" id="detail-tag"></span>
+            <button type="button" class="dlg-close" aria-label="Close">&times;</button>
+        </div>
+        <div class="dlg-body" id="detail-body"></div>
+    </dialog>
+
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <div class="brand" style="color:#fff; margin-bottom:8px; height:auto; padding-top:0;">
+                    <svg class="brand-mark footer-mark" viewBox="0 0 760 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Human–AI Systems logo">
+                        <g transform="translate(40,30)">
+                            <line x1="36" y1="92" x2="95" y2="22" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="95" y1="22" x2="148" y2="104" stroke="#3EC1C9" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="36" y1="92" x2="148" y2="104" stroke="#72D0D5" stroke-width="10" stroke-linecap="round"/>
+                            <circle cx="95" cy="22" r="24" fill="#FFFFFF"/>
+                            <circle cx="36" cy="92" r="24" fill="#72D0D5"/>
+                            <circle cx="148" cy="104" r="24" fill="#3EC1C9"/>
+                            <g transform="translate(175,0)">
+                                <text x="0" y="70" font-family="Source Sans 3, Source Sans Pro, Arial, sans-serif" font-size="42" font-weight="600" fill="#FFFFFF">Human–AI</text>
+                                <text x="38" y="108" font-family="Source Sans 3, Source Sans Pro, Arial, sans-serif" font-size="34" font-weight="400" fill="rgba(255,255,255,0.78)">Systems</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <div style="color:rgba(255,255,255,0.72); margin-bottom:14px;">Operational AI adoption for organisations</div>
+                <div class="footer-nav">
+                    <a href="mailto:mike.mckeown@human-ai-systems.com" aria-label="Email Mike" style="display:inline-flex;align-items:center;gap:7px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        Email
+                    </a>
+                    <a href="https://www.linkedin.com/in/mikesmckeown/" target="_blank" rel="noopener noreferrer" aria-label="Mike McKeown on LinkedIn" style="display:inline-flex;align-items:center;gap:7px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        LinkedIn
+                    </a>
+                    <a href="https://wa.me/447785362573" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Mike" style="display:inline-flex;align-items:center;gap:7px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+            <nav class="footer-nav">
+                <a href="/business-aios/">Business AIOS</a>
+                <a href="/approach/">Approach</a>
+                <a href="/services/">Services</a>
+                <a href="/training/">Training</a>
+                <a href="/from-prompt-to-autopilot/">From Prompt to Autopilot</a>
+                <a href="/sectors/">Sectors</a>
+                <a href="/insights/">Insights</a>
+                <a href="/about/">About</a>
+                <a href="/start/">Start</a>
+                <span style="color:rgba(255,255,255,0.3)">|</span>
+                <a href="/privacy/">Privacy &amp; Legal</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mobileMenu = document.querySelector('#mobile-menu');
+
+        function closeMobileMenu() {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open menu');
+            mobileMenu.classList.remove('is-open');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('menu-open');
+        }
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+            if (isOpen) {
+                closeMobileMenu();
+            } else {
+                menuToggle.setAttribute('aria-expanded', 'true');
+                menuToggle.setAttribute('aria-label', 'Close menu');
+                mobileMenu.classList.add('is-open');
+                mobileMenu.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('menu-open');
+            }
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 860) closeMobileMenu();
+        });
+    </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba48e49bd1aa46fd8ad64700c508b081"}'></script><!-- End Cloudflare Web Analytics -->
+    <script>
+        // Narrated tour: start the explorer's tour across all three views (same-origin frame).
+        (function () {
+            var frame = document.getElementById('explorerFrame'), btn = document.getElementById('playTour');
+            if (!frame || !btn) return;
+            btn.addEventListener('click', function () {
+                var hdr = document.querySelector('.site-header'), off = (hdr ? hdr.offsetHeight : 0) + 16;
+                window.scrollTo({ top: frame.getBoundingClientRect().top + window.pageYOffset - off, behavior: 'smooth' });
+                try { frame.contentWindow.postMessage({ aios: 'play', lens: 'benefits', chain: true }, location.origin); } catch (e) {}
+            });
+            var full = document.getElementById('fullTour');
+            if (full) full.addEventListener('click', function (e) {
+                var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+                if (!req) return; // fall back to opening the explorer in a new tab
+                e.preventDefault();
+                try { var r = req.call(frame); if (r && r.catch) r.catch(function () { window.open(full.href, '_blank', 'noopener'); }); }
+                catch (err) { window.open(full.href, '_blank', 'noopener'); }
+            });
+            // Videos: set data-youtube="VIDEO_ID" on a card to show it.
+            // Our own thumbnail and play button first (no YouTube title bar), then the player
+            // loads on click with captions off, as the videos have captions burnt in.
+            var ytQueue = [], ytLoading = false;
+            function withYT(fn) {
+                if (window.YT && YT.Player) return fn();
+                ytQueue.push(fn);
+                if (ytLoading) return;
+                ytLoading = true;
+                var prev = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = function () { if (prev) prev(); while (ytQueue.length) ytQueue.shift()(); };
+                var t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(t);
+            }
+            function noCaptions(p) { try { p.unloadModule('captions'); p.unloadModule('cc'); } catch (e) {} }
+            // Self-hosted videos (Cloudflare R2): data-video="MP4 URL", data-poster="image URL".
+            // Same thumbnail-and-play pattern; the plain <video> inside stays for no-JS visitors.
+            document.querySelectorAll('.vframe[data-video]').forEach(function (el) {
+                var src = el.getAttribute('data-video'), poster = el.getAttribute('data-poster') || '';
+                var title = el.getAttribute('data-title') || 'Video';
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'vplay';
+                if (poster) btn.style.backgroundImage = 'url(' + poster + ')';
+                btn.innerHTML = '<span>Play: ' + title + '</span>';
+                el.innerHTML = ''; el.appendChild(btn);
+                btn.addEventListener('click', function () {
+                    var v = document.createElement('video');
+                    v.controls = true; v.playsInline = true; v.preload = 'auto'; v.src = src;
+                    if (poster) v.poster = poster;
+                    v.setAttribute('aria-label', title);
+                    el.appendChild(v); btn.remove();
+                    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+                    v.focus();
+                });
+            });
+            document.querySelectorAll('.vframe[data-youtube]').forEach(function (el) {
+                var id = el.getAttribute('data-youtube');
+                if (!id) return;
+                var title = el.getAttribute('data-title') || 'Video';
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'vplay';
+                btn.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg)';
+                btn.innerHTML = '<span>Play: ' + title + '</span>';
+                el.innerHTML = ''; el.appendChild(btn);
+                btn.addEventListener('click', function () {
+                    var host = document.createElement('div'); host.className = 'vhost';
+                    el.appendChild(host);
+                    withYT(function () {
+                        new YT.Player(host, {
+                            host: 'https://www.youtube-nocookie.com',
+                            videoId: id,
+                            playerVars: { autoplay: 1, rel: 0, playsinline: 1, cc_load_policy: 0, iv_load_policy: 3, modestbranding: 1 },
+                            events: {
+                                onReady: function (e) {
+                                    var f = e.target.getIframe(); f.title = title; f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '');
+                                    noCaptions(e.target);
+                                    try { e.target.setPlaybackQualityRange('hd1080'); } catch (x) {}
+                                    e.target.playVideo();
+                                    btn.remove();
+                                },
+                                onApiChange: function (e) { noCaptions(e.target); },
+                                onStateChange: function (e) { if (e.data === 1) noCaptions(e.target); }
+                            }
+                        });
+                    });
+                });
+            });
+        })();
+    </script>
+    <script>
+        // Level 2: expand a section's detail.
+        document.querySelectorAll('.more-btn').forEach(function (b) {
+            var panel = document.getElementById(b.getAttribute('aria-controls'));
+            if (!panel) return;
+            var label = b.textContent;
+            b.addEventListener('click', function () {
+                var open = panel.classList.toggle('open');
+                b.setAttribute('aria-expanded', open ? 'true' : 'false');
+                b.textContent = open ? 'Show less' : label;
+            });
+        });
+        // Pop-ups for the clickable steps, role chips and example mock-ups.
+        (function () {
+            var dlg = document.getElementById('detail');
+            if (!dlg || typeof dlg.showModal !== 'function') return;
+            var body = document.getElementById('detail-body');
+            var tag = document.getElementById('detail-tag');
+            var lastFocus = null;
+
+            function show() {
+                if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); }
+                dlg.scrollTop = 0;
+            }
+
+            function openEntry(id) {
+                var src = document.getElementById('d-' + id);
+                if (!src) return;
+                var art = src.cloneNode(true);
+                art.removeAttribute('id');
+                var con = art.querySelector('.connects');
+                if (con) { var h = document.createElement('h4'); h.textContent = 'Connects to'; con.parentNode.insertBefore(h, con); }
+                body.innerHTML = '';
+                body.appendChild(art);
+                var note = document.createElement('p');
+                note.className = 'dlg-whole';
+                note.innerHTML = '<strong>Part of the whole.</strong> This draws on your shared knowledge base and connected systems, and updates them, so everything else in your Agency AI Operating System gets better too.';
+                body.appendChild(note);
+                var actions = document.createElement('div');
+                actions.className = 'dlg-actions';
+                var mock = src.getAttribute('data-mock');
+                if (mock) actions.innerHTML += '<button type="button" class="btn-teal" data-mock="' + mock + '">See an example &rarr;</button>';
+                actions.innerHTML += '<a class="btn-teal" style="background:var(--blue)" href="https://calendar.app.google/1QegoWKcVe8CkKUs7" target="_blank" rel="noopener noreferrer">Talk to us about this</a>';
+                body.appendChild(actions);
+                tag.textContent = src.getAttribute('data-tag') || '';
+                dlg.classList.add('is-entry');
+                dlg.setAttribute('aria-label', art.querySelector('h3').textContent);
+                show();
+            }
+
+            function openMock(id) {
+                var src = document.getElementById('m-' + id);
+                if (!src) return;
+                body.innerHTML = '';
+                var h = document.createElement('h3');
+                h.textContent = src.getAttribute('data-title');
+                h.style.marginBottom = '16px';
+                body.appendChild(h);
+                var wrap = document.createElement('div');
+                wrap.className = 'mock-src';
+                wrap.innerHTML = src.innerHTML;
+                body.appendChild(wrap);
+                tag.textContent = src.getAttribute('data-tag') || '';
+                dlg.classList.remove('is-entry');
+                dlg.setAttribute('aria-label', h.textContent);
+                show();
+            }
+
+            document.addEventListener('click', function (e) {
+                var b = e.target.closest('button[data-open], button[data-mock]');
+                if (!b) return;
+                if (b.hasAttribute('data-open')) openEntry(b.getAttribute('data-open'));
+                else openMock(b.getAttribute('data-mock'));
+            });
+            dlg.querySelector('.dlg-close').addEventListener('click', function () { dlg.close(); });
+            dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+            dlg.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
+
+            // Thumbnails: a scaled-down copy of each example.
+            var thumbs = document.querySelectorAll('[data-thumb]');
+            thumbs.forEach(function (t) {
+                var src = document.getElementById('m-' + t.getAttribute('data-thumb'));
+                if (!src) return;
+                var inner = document.createElement('span');
+                inner.className = 'thumb-inner';
+                inner.setAttribute('aria-hidden', 'true');
+                inner.innerHTML = src.innerHTML;
+                t.appendChild(inner);
+            });
+            function scaleThumbs() {
+                thumbs.forEach(function (t) {
+                    var inner = t.querySelector('.thumb-inner');
+                    if (inner) inner.style.transform = 'scale(' + ((t.clientWidth - 28) / 900) + ')';
+                });
+            }
+            scaleThumbs();
+            window.addEventListener('resize', scaleThumbs);
+        })();
+    </script>
+</body>
+</html>
