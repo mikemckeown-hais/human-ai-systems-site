@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-04
 
+- Add Accountancy Practice AI Operating System page and explorer (noindex, unlisted); new photo and social image; link from Business AIOS sector picker
+
+## 2026-12-04
+
 - Dental AIOS: hero photo in place of video placeholders, remove videos section, add Neel's headshot
 
 ## 2026-12-04
