@@ -8,6 +8,11 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-09
 
+- Release Field Notes issue 1: three insight articles indexed, new Insights home with a Latest field notes row, sitemap and llms.txt entries, footer wording now every two weeks; remove the preview page
+- Remove the Insights home preview page (now the Insights home)
+
+## 2026-12-09
+
 - Field Notes issue 1: three insight articles with interactive pieces and a new Insights home preview (all noindex, unlisted); newsletter email images
 
 ## 2026-12-04
