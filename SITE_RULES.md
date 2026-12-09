@@ -138,12 +138,11 @@ Env vars (Cloudflare Pages → Settings → Environment variables): `FORMS_WEBHO
 | `insights/local-government/` | `/insights/local-government/` |
 | `insights/running-a-business-on-ai/` | `/insights/running-a-business-on-ai/` |
 | `insights/what-is-a-business-ai-operating-system/` | `/insights/what-is-a-business-ai-operating-system/` |
-| `insights/when-ai-hits-a-limit/` | `/insights/when-ai-hits-a-limit/` (Field Notes issue 1; noindex and unlisted until Mike releases it) |
-| `insights/who-chose-the-ai-behind-your-copilot/` | `/insights/who-chose-the-ai-behind-your-copilot/` (Field Notes issue 1; noindex and unlisted until Mike releases it) |
-| `insights/decisions-that-did-not-need-me/` | `/insights/decisions-that-did-not-need-me/` (Field Notes issue 1; noindex and unlisted until Mike releases it) |
-| `insights/preview/` | `/insights/preview/` (the proposed new Insights home with a "Latest field notes" row; noindex. On release it replaces `insights/index.html` and this folder is removed) |
+| `insights/when-ai-hits-a-limit/` | `/insights/when-ai-hits-a-limit/` (Field Notes issue 1, released 9 Dec 2026) |
+| `insights/who-chose-the-ai-behind-your-copilot/` | `/insights/who-chose-the-ai-behind-your-copilot/` (Field Notes issue 1, released 9 Dec 2026) |
+| `insights/decisions-that-did-not-need-me/` | `/insights/decisions-that-did-not-need-me/` (Field Notes issue 1, released 9 Dec 2026) |
 
-**Field Notes articles (December 2026).** Each newsletter item has its own Insights page with one rich element (an interactive piece, an animation or a diagram) that must work without JavaScript. To release an article: change its `robots` meta to `index, follow`, add it to `insights/index.html` and `sitemap.xml`, and run the assistant loader injector. Email images for the newsletter live in `images/newsletter/`. Format and routine: `06 Marketing/Newsletter/2026-12-09-field-notes-format-and-workflow.md`.
+**Field Notes articles (December 2026).** Each newsletter item has its own Insights page with one rich element (an interactive piece, an animation or a diagram) that must work without JavaScript. A new article is built `noindex` and unlisted for Mike's review. To release it: change its `robots` meta to `index, follow`, add it to the "Latest field notes" row of `insights/index.html` (move the previous issue's cards down), to `sitemap.xml` and `llms.txt`, and run the assistant loader injector. Email images for the newsletter live in `images/newsletter/`. Format and routine: `06 Marketing/Newsletter/2026-12-09-field-notes-format-and-workflow.md`.
 
 ---
 

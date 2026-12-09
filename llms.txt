@@ -20,7 +20,10 @@ Sectors: local government, financial services, professional services, SaaS and t
 - [How Human-AI Systems runs](https://human-ai-systems.com/how-has-runs/): a real, one-person consultancy running on a Business AI Operating System, with a named AI team, around thirty scheduled routines, the dashboards, and written rules on what waits for a human
 - [Meet Lumen](https://human-ai-systems.com/from-prompt-to-autopilot/meet-lumen/): a synthetic reference company running entirely on a Business AI Operating System, with eleven role dashboards and a before-and-after working week for each leader
 - [Sectors](https://human-ai-systems.com/sectors/): sector-specific pages
-- [Insights](https://human-ai-systems.com/insights/): articles and frameworks
+- [Insights](https://human-ai-systems.com/insights/): articles, frameworks and Field Notes, new pieces every two weeks
+- [Decide what your AI does at its limit](https://human-ai-systems.com/insights/when-ai-hits-a-limit/): the three limits every AI tool reaches (money, a failed dependency, the need to stop it) and five questions to ask of each tool
+- [Who chose the AI behind your Copilot?](https://human-ai-systems.com/insights/who-chose-the-ai-behind-your-copilot/): Claude on by default in Microsoft 365 Copilot for UK tenants from 9 December 2026, a ten-minute admin check and an AI permission list
+- [Over a third of my open decisions did not need me](https://human-ai-systems.com/insights/decisions-that-did-not-need-me/): what moving 104 open decisions into one record showed, and how to try it
 - [About](https://human-ai-systems.com/about/): Mike McKeown's background
 - [AI Assessment](https://human-ai-systems.com/ai-assessment/): a five-minute, anonymous AI maturity snapshot
 - [Start](https://human-ai-systems.com/start/): book a conversation

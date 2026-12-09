@@ -268,6 +268,13 @@
         .tag-framework { background: rgba(42, 111, 116, 0.1); color: var(--teal); }
         .tag-guide { background: rgba(62, 193, 201, 0.12); color: #1d8a91; }
         .tag-sector { background: rgba(107, 124, 143, 0.1); color: var(--steel); }
+        .tag-work { background: rgba(62, 193, 201, 0.16); color: #1D5A5E; }
+        .tag-news { background: var(--blue); color: #fff; }
+        .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 28px; }
+        .section-head h2 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 1.9rem); color: var(--blue); }
+        .section-head p { margin: 0; color: var(--steel); font-size: 1rem; }
+        .insights-grid + .section-head { margin-top: 72px; }
+        .insight-date { display: block; margin: -8px 0 12px; font-size: 0.86rem; color: var(--steel); }
         .tag-story { background: rgba(31, 58, 95, 0.12); color: var(--blue); border: 1px solid rgba(31, 58, 95, 0.18); }
 
         .insight-card h3 {
@@ -602,7 +609,7 @@
             <div class="container">
                 <div class="eyebrow">Insights</div>
                 <h1>Practical thinking on AI adoption.</h1>
-                <p class="lead">Field notes, frameworks, and perspectives from working directly on AI transformation, in commercial settings, in local government, and at board level. Published when there's something worth saying.</p>
+                <p class="lead">Field notes, frameworks, and perspectives from working directly on AI transformation, in commercial settings, in local government, and at board level. New pieces every two weeks.</p>
             </div>
         </section>
 
@@ -611,7 +618,41 @@
         <section>
             <div class="container">
 
-                <h2 class="sr-only">Articles</h2>
+                <div class="section-head">
+                    <h2>Latest field notes</h2>
+                    <p>December 2026</p>
+                </div>
+                <div class="insights-grid">
+
+                    <div class="insight-card reveal">
+                        <img class="insight-art" src="/images/illustration/when-ai-hits-a-limit.svg" alt="" width="800" height="260" loading="lazy" decoding="async">
+                        <span class="insight-tag tag-work">From our own work</span>
+                        <h3>Decide what your AI does at its limit, before it gets there</h3>
+                        <p>One Sunday night the assistant on this website switched itself off, exactly as planned. The three limits every AI tool reaches, what a Bank of England group says about them, and five questions to ask of your own tools.</p>
+                        <a href="/insights/when-ai-hits-a-limit/" class="insight-link">Read the field note</a>
+                    </div>
+
+                    <div class="insight-card reveal">
+                        <img class="insight-art" src="/images/illustration/who-chose-the-ai-behind-your-copilot.svg" alt="" width="800" height="260" loading="lazy" decoding="async">
+                        <span class="insight-tag tag-news">In the news</span>
+                        <h3>Who chose the AI behind your Copilot?</h3>
+                        <p>Microsoft set 9 December as the day Claude turns on by default for UK Copilot customers. If nobody at your firm chose a setting, the default chose for you. A ten-minute check, and a permission list you can fill in and copy.</p>
+                        <a href="/insights/who-chose-the-ai-behind-your-copilot/" class="insight-link">Read what changed</a>
+                    </div>
+
+                    <div class="insight-card reveal">
+                        <img class="insight-art" src="/images/illustration/decisions-that-did-not-need-me.svg" alt="" width="800" height="260" loading="lazy" decoding="async">
+                        <span class="insight-tag tag-work">From our own work</span>
+                        <h3>Over a third of my open decisions did not need me</h3>
+                        <p>I moved 104 open decisions into one record. 37 had already been answered or overtaken by events. What that showed about how lists grow, what my morning looks like now, and how to try it on your own list.</p>
+                        <a href="/insights/decisions-that-did-not-need-me/" class="insight-link">Read the field note</a>
+                    </div>
+
+                </div>
+
+                <div class="section-head">
+                    <h2>Frameworks, guides and longer reads</h2>
+                </div>
 <div class="insights-grid">
 
                     <!-- Featured: Founder story -->
@@ -689,8 +730,8 @@
                 </div>
 
                 <div class="newsletter-note reveal">
-                    <h3>How this works</h3>
-                    <p>There's no newsletter cadence and no content calendar. Insights are published when there's a specific thing worth saying, drawn from client work, current conversations, or a pattern that keeps showing up across different organisations. If you want to know when something new is published, the best way is <a href="https://www.linkedin.com/in/mikesmckeown/" style="color: var(--teal); font-weight: 600;">LinkedIn</a>.</p>
+                    <h3>Field Notes, every two weeks</h3>
+                    <p>Three short pieces from live client work, from running a business on AI and from the news that affects how organisations use it. Each one links to a fuller article here. <a href="#field-notes" style="color: var(--teal); font-weight: 600;">Get it by email</a>, or follow along on <a href="https://www.linkedin.com/in/mikesmckeown/" style="color: var(--teal); font-weight: 600;">LinkedIn</a>.</p>
                 </div>
 
             </div>
@@ -745,11 +786,11 @@
     </main>
 
     
-    <section style="background:#F3F5F7;padding:56px 0;">
+    <section id="field-notes" style="background:#F3F5F7;padding:56px 0;">
       <div style="width:min(1200px,calc(100% - 48px));margin:0 auto;">
         <div style="max-width:640px;">
           <h2 style="color:#1F3A5F;margin:0 0 10px;font-size:1.6rem;font-weight:600;">Get the field notes</h2>
-          <p style="color:#5A6B7E;margin:0 0 18px;line-height:1.6;">Practical notes on AI adoption, drawn from live client work and from running a business on AI. Roughly monthly, no spam, unsubscribe any time. See our <a href="/privacy/" style="color:#2A6F74;font-weight:600;">privacy notice</a>.</p>
+          <p style="color:#5A6B7E;margin:0 0 18px;line-height:1.6;">Practical notes on AI adoption, drawn from live client work and from running a business on AI. Every two weeks, no spam, unsubscribe any time. See our <a href="/privacy/" style="color:#2A6F74;font-weight:600;">privacy notice</a>.</p>
           <form class="nl-form" style="display:flex;gap:10px;flex-wrap:wrap;" novalidate>
             <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" style="flex:1 1 240px;padding:12px 14px;border:1px solid rgba(31,58,95,0.4);border-radius:10px;font-family:inherit;font-size:1rem;color:#2B2B2B;">
             <button type="submit" style="font-family:inherit;font-size:1rem;font-weight:600;padding:12px 26px;border-radius:999px;cursor:pointer;border:none;background:#1F3A5F;color:#fff;">Subscribe</button>
