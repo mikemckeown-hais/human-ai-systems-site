@@ -6,6 +6,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-09
+
+- Field Notes issue 1: three insight articles with interactive pieces and a new Insights home preview (all noindex, unlisted); newsletter email images
+
 ## 2026-12-04
 
 - Add Accountancy Practice AI Operating System page and explorer (noindex, unlisted); new photo and social image; link from Business AIOS sector picker
