@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-11
 
+- SITE_RULES: author card is the article standard
+
+## 2026-12-11
+
 - SITE_RULES: author card styles stay inline; rollout paused for Mike's check
 - Insights: author byline photo and author card on every article, styles inline
 
