@@ -194,5 +194,6 @@ details.more.more-faq { margin-top: 10px; }
 .author-box h3{margin:0 0 6px!important;color:var(--blue)!important}
 .article-body .author-box p{margin:0 0 10px;font-size:1rem;line-height:1.6}
 .article-body .author-box p:last-child{margin-bottom:0}
-.author-box a{color:var(--teal);font-weight:600}
+.author-box a,.article-body .author-box a{color:var(--teal);font-weight:600;text-decoration:none}
+.article-body .author-box a:hover{text-decoration:underline}
 @media(max-width:760px){.author-box{flex-direction:column;align-items:flex-start;padding:22px 18px}.author-box picture,.author-box img{width:96px;height:96px}}
