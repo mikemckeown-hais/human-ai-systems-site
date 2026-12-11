@@ -39,7 +39,7 @@
     "url": "https://human-ai-systems.com/"
   },
   "datePublished": "2026-03-28",
-  "dateModified": "2026-07-06",
+  "dateModified": "2026-12-11",
   "url": "https://human-ai-systems.com/insights/running-a-business-on-ai/",
   "image": "https://human-ai-systems.com/images/og/insight-running-a-business-on-ai.jpg",
   "mainEntityOfPage": "https://human-ai-systems.com/insights/running-a-business-on-ai/"
@@ -155,6 +155,31 @@
       .article-header{padding:56px 0 64px}
       .article-body{padding:48px 16px}
     }
+    /* Byline, talk video and author box (Dec 2026) */
+    .byline{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,0.92);font-weight:600}
+    .byline img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,0.65);object-fit:cover}
+    .article-meta{align-items:center}
+    .talk{margin:44px 0;padding:28px 28px 24px;border-radius:var(--radius);background:var(--soft);border:var(--border)}
+    .article-body .talk h2{margin-top:0}
+    .talk-kicker{font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+    .article-body .talk p{font-size:1rem;margin-bottom:18px}
+    .talk .vframe{position:relative;aspect-ratio:16/9;background:#0A0F1A;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+    .talk .vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .talk .vplay{position:absolute;inset:0;display:block;background:#0A0F1A center / cover no-repeat;cursor:pointer}
+    .talk .vplay::before{content:"";position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(31,58,95,0.82);border:2px solid rgba(255,255,255,0.85);transition:background-color 200ms ease}
+    .talk .vplay::after{content:"";position:absolute;left:50%;top:50%;margin:-11px 0 0 -6px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+    .talk .vplay:hover::before{background:rgba(42,111,116,0.92)}
+    .talk .vplay:focus-visible{outline:3px solid var(--aqua);outline-offset:-3px}
+    .talk .vplay span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+    .article-body .talk .talk-note{margin:14px 0 0;font-size:0.95rem;color:var(--steel)}
+    .talk-note a{color:var(--teal);font-weight:600}
+    .author-box{display:flex;gap:24px;align-items:center;margin:48px 0 0;padding:26px 28px;border-radius:var(--radius);border:var(--border);box-shadow:var(--shadow);background:#fff}
+    .author-box picture,.author-box img{flex:0 0 auto;width:120px;height:120px;border-radius:50%;object-fit:cover;display:block}
+    .author-box h3{margin:0 0 6px!important;color:var(--blue)!important}
+    .article-body .author-box p{margin:0 0 10px;font-size:1rem;line-height:1.6}
+    .article-body .author-box p:last-child{margin-bottom:0}
+    .author-box a{color:var(--teal);font-weight:600}
+    @media(max-width:760px){.talk{padding:22px 16px 18px;margin:36px -4px}.author-box{flex-direction:column;align-items:flex-start;padding:22px 18px}.author-box picture,.author-box img{width:96px;height:96px}}
   </style>
   <link rel="stylesheet" href="/assets/site.css" />
   <script type="application/ld+json">
@@ -251,7 +276,7 @@
         <div class="article-eyebrow">Founder Story</div>
         <h1>What happens when you actually run a business on AI</h1>
         <div class="article-meta">
-          <span>Mike McKeown</span>
+          <span class="byline"><img src="/images/headshots/mike-mckeown-round.jpg" alt="" width="40" height="40" decoding="async">Mike McKeown</span>
           <span>March 2026</span>
           <span>8 min read</span>
         </div>
@@ -331,6 +356,16 @@
 
     <p>Early client engagements were the real test. Discovery preparation, structured meeting notes, follow-up communications, and invoicing, all managed through the AI workforce. Not perfectly. But it worked, and it improved with each iteration.</p>
 
+    <section class="talk" aria-labelledby="talk-h">
+      <div class="talk-kicker">Watch the talk</div>
+      <h2 id="talk-h">I run my company with a team of AI staff</h2>
+      <p>In October 2026 I gave a 30-minute talk at AI Week, the online festival run by Digital Leaders, on how Human&ndash;AI Systems runs with a team of AI staff: what works, what doesn&rsquo;t, and where it breaks. It picks up where this article leaves off, with demos of the system at work.</p>
+      <div class="vframe" id="talk-video" data-youtube="ImJxu_5umik" data-title="I Run My Company with a Team of AI Staff: What Works and What Doesn&rsquo;t">
+        <a class="vplay" href="https://youtu.be/ImJxu_5umik" target="_blank" rel="noopener noreferrer" style="background-image:url(https://i.ytimg.com/vi/ImJxu_5umik/maxresdefault.jpg);"><span>Play: I Run My Company with a Team of AI Staff, What Works and What Doesn&rsquo;t</span></a>
+      </div>
+      <p class="talk-note">Prefer YouTube? <a href="https://youtu.be/ImJxu_5umik" target="_blank" rel="noopener noreferrer">Watch it on the Human&ndash;AI Systems channel</a>.</p>
+    </section>
+
     <h2>What it actually feels like</h2>
 
     <p>My day starts with a briefing, what's outstanding, what's due, what happened yesterday. I'll review the pipeline, check content, sometimes have a story drafted for a prospect meeting or an article outlined for LinkedIn. If there's an invoice to raise, it gets handled.</p>
@@ -352,6 +387,18 @@
     <p>That's what most organisations are missing. They're experimenting with AI. Many are getting real value. But very few have redesigned how work actually happens to make AI part of the operating model. That's where the real shift is, and it's not a technology problem.</p>
 
     <p>I built this practice the way I believe organisations should adopt AI. Not by buying better tools, but by redesigning how the work gets done.</p>
+
+    <aside class="author-box" aria-label="About the author">
+      <picture>
+        <source type="image/webp" srcset="/images/headshots/480/mike-mckeown.webp">
+        <img src="/images/headshots/mike-mckeown-round.jpg" alt="Mike McKeown" width="120" height="120" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h3>Mike McKeown</h3>
+        <p>Founder of Human&ndash;AI Systems. Before that, he led enterprise AI transformation at Verimatrix and spent twenty-four years at Cisco, latterly running a &pound;430M EMEA business.</p>
+        <p><a href="/about/">More about Mike</a> &middot; <a href="/how-has-runs/">How Human&ndash;AI Systems runs today</a></p>
+      </div>
+    </aside>
 
   </div>
 
@@ -507,5 +554,20 @@
     });
     </script>
 
+<script>
+(function () {
+  var el = document.getElementById('talk-video'); if (!el) return;
+  var link = el.querySelector('.vplay'); if (!link) return;
+  link.addEventListener('click', function (e) {
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + el.getAttribute('data-youtube') + '?autoplay=1&rel=0&playsinline=1';
+    f.title = el.getAttribute('data-title');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    el.innerHTML = ''; el.appendChild(f);
+  });
+})();
+</script>
 <script src="/assets/assistant/assistant.js" async></script><!-- has-assistant --></body>
 </html>
