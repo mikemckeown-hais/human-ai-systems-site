@@ -8,6 +8,11 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-11
 
+- SITE_RULES: author card styles stay inline; rollout paused for Mike's check
+- Insights: author byline photo and author card on every article, styles inline
+
+## 2026-12-11
+
 - Insights: author card styles back inline on running-a-business-on-ai (site.css was cached in browsers); other articles back to their previous state until Mike checks
 
 ## 2026-12-11
