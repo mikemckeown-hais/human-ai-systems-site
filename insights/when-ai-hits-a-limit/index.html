@@ -210,6 +210,19 @@
       ol.flow li::after{display:none}
     }
 
+  
+    /* Byline and author box (Dec 2026). Kept inline so the card never depends on a cached site.css */
+    .byline{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,0.92);font-weight:600}
+    .byline img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,0.65);object-fit:cover}
+    .article-meta{align-items:center}
+    .author-box{display:flex;gap:24px;align-items:center;margin:48px 0 0;padding:26px 28px;border-radius:var(--radius);border:var(--border);box-shadow:var(--shadow);background:#fff}
+    .author-box picture,.author-box img{flex:0 0 auto;width:120px;height:120px;border-radius:50%;object-fit:cover;display:block}
+    .author-box h3{margin:0 0 6px!important;color:var(--blue)!important}
+    .article-body .author-box p{margin:0 0 10px;font-size:1rem;line-height:1.6}
+    .article-body .author-box p:last-child{margin-bottom:0}
+    .author-box a,.article-body .author-box a{color:var(--teal);font-weight:600;text-decoration:none}
+    .article-body .author-box a:hover{text-decoration:underline}
+    @media(max-width:760px){.author-box{flex-direction:column;align-items:flex-start;padding:22px 18px}.author-box picture,.author-box img{width:96px;height:96px}}
   </style>
   <link rel="stylesheet" href="/assets/site.css" />
   <script type="application/ld+json">
@@ -306,7 +319,7 @@
         <div class="article-eyebrow">From our own work</div>
         <h1>Decide what your AI does at its limit, before it gets there</h1>
         <div class="article-meta">
-          <span>Mike McKeown</span>
+          <span class="byline"><img src="/images/headshots/mike-mckeown-round.jpg" alt="" width="40" height="40" decoding="async">Mike McKeown</span>
           <span>December 2026</span>
           <span>5 min read</span>
         </div>
@@ -452,6 +465,17 @@
 
     <p class="closing-q">If one of your AI tools hit its spending limit today, do you know what it would do next?</p>
 
+      <aside class="author-box" aria-label="About the author">
+      <picture>
+        <source type="image/webp" srcset="/images/headshots/480/mike-mckeown.webp">
+        <img src="/images/headshots/mike-mckeown-round.jpg" alt="Mike McKeown" width="120" height="120" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h3>Mike McKeown</h3>
+        <p>Founder of Human&ndash;AI Systems. Before that, he led enterprise AI transformation at Verimatrix and spent twenty-four years at Cisco, latterly running a &pound;430M EMEA business.</p>
+        <p><a href="/about/">More about Mike</a> &middot; <a href="/how-has-runs/">How Human&ndash;AI Systems runs today</a></p>
+      </div>
+    </aside>
   </div>
 
   <!-- RELATED INSIGHTS -->

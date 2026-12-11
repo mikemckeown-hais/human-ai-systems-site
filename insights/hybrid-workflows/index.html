@@ -634,6 +634,19 @@
         font-size: clamp(1.5rem, 2vw, 2rem);
       }
     }
+  
+    /* Byline and author box (Dec 2026). Kept inline so the card never depends on a cached site.css */
+    .byline{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,0.92);font-weight:600}
+    .byline img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,0.65);object-fit:cover}
+    .article-meta{align-items:center}
+    .author-box{display:flex;gap:24px;align-items:center;margin:48px 0 0;padding:26px 28px;border-radius:var(--radius);border:var(--border);box-shadow:var(--shadow);background:#fff}
+    .author-box picture,.author-box img{flex:0 0 auto;width:120px;height:120px;border-radius:50%;object-fit:cover;display:block}
+    .author-box h3{margin:0 0 6px!important;color:var(--blue)!important}
+    .article-body .author-box p{margin:0 0 10px;font-size:1rem;line-height:1.6}
+    .article-body .author-box p:last-child{margin-bottom:0}
+    .author-box a,.article-body .author-box a{color:var(--teal);font-weight:600;text-decoration:none}
+    .article-body .author-box a:hover{text-decoration:underline}
+    @media(max-width:760px){.author-box{flex-direction:column;align-items:flex-start;padding:22px 18px}.author-box picture,.author-box img{width:96px;height:96px}}
   </style>
   <link rel="stylesheet" href="/assets/site.css" />
   <script type="application/ld+json">
@@ -727,7 +740,7 @@
         <div class="article-eyebrow">Guide</div>
         <h1>Designing hybrid human–AI workflows</h1>
         <div class="article-meta">
-          <span>Mike McKeown</span>
+          <span class="byline"><img src="/images/headshots/mike-mckeown-round.jpg" alt="" width="40" height="40" decoding="async">Mike McKeown</span>
           <span>March 2026</span>
           <span>6 min read</span>
         </div>
@@ -803,6 +816,17 @@
     <h2>The closing question</h2>
 
     <p>Hybrid workflows are not a compromise between full automation and full human judgement. They are the actual target. Full automation usually fails because it removes the human judgement layer when you actually need it. Full human judgement misses the actual gains you can get from AI. The design that works is the one that puts the right decision-maker at the right step, which is sometimes AI and sometimes human, and then builds the information flow and the accountability structure to support it. That's harder than it sounds. But it's where the real value lives.</p>
+      <aside class="author-box" aria-label="About the author">
+      <picture>
+        <source type="image/webp" srcset="/images/headshots/480/mike-mckeown.webp">
+        <img src="/images/headshots/mike-mckeown-round.jpg" alt="Mike McKeown" width="120" height="120" loading="lazy" decoding="async">
+      </picture>
+      <div>
+        <h3>Mike McKeown</h3>
+        <p>Founder of Human&ndash;AI Systems. Before that, he led enterprise AI transformation at Verimatrix and spent twenty-four years at Cisco, latterly running a &pound;430M EMEA business.</p>
+        <p><a href="/about/">More about Mike</a> &middot; <a href="/how-has-runs/">How Human&ndash;AI Systems runs today</a></p>
+      </div>
+    </aside>
   </div>
 
   <section class="related-section">
