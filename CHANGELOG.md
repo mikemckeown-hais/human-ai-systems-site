@@ -6,6 +6,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-11
+
+- Running a business on AI: embed the AI Week talk, add Mike's photo to the byline and an author box
+
 ## 2026-12-09
 
 - Release Field Notes issue 1: three insight articles indexed, new Insights home with a Latest field notes row, sitemap and llms.txt entries, footer wording now every two weeks; remove the preview page
