@@ -142,6 +142,27 @@ Env vars (Cloudflare Pages → Settings → Environment variables): `FORMS_WEBHO
 | `insights/who-chose-the-ai-behind-your-copilot/` | `/insights/who-chose-the-ai-behind-your-copilot/` (Field Notes issue 1, released 9 Dec 2026) |
 | `insights/decisions-that-did-not-need-me/` | `/insights/decisions-that-did-not-need-me/` (Field Notes issue 1, released 9 Dec 2026) |
 
+**Author byline and author box (every Insights article, from 11 Dec 2026, Mike's instruction).** Every article, existing and new, shows Mike's name and photo at the top and the bottom. Styles live in `site.css`; copy the markup exactly.
+
+- Top: in `.article-meta`, the first item is `<span class="byline"><img src="/images/headshots/mike-mckeown-round.jpg" alt="" width="40" height="40" decoding="async">Mike McKeown</span>`.
+- Bottom: the last element inside `.article-body` (after the closing paragraph or closing question) is the author box:
+
+```html
+<aside class="author-box" aria-label="About the author">
+  <picture>
+    <source type="image/webp" srcset="/images/headshots/480/mike-mckeown.webp">
+    <img src="/images/headshots/mike-mckeown-round.jpg" alt="Mike McKeown" width="120" height="120" loading="lazy" decoding="async">
+  </picture>
+  <div>
+    <h3>Mike McKeown</h3>
+    <p>Founder of Human&ndash;AI Systems. Before that, he led enterprise AI transformation at Verimatrix and spent twenty-four years at Cisco, latterly running a &pound;430M EMEA business.</p>
+    <p><a href="/about/">More about Mike</a> &middot; <a href="/how-has-runs/">How Human&ndash;AI Systems runs today</a></p>
+  </div>
+</aside>
+```
+
+If the bio changes, change it in every article at once so they stay the same.
+
 **Field Notes articles (December 2026).** Each newsletter item has its own Insights page with one rich element (an interactive piece, an animation or a diagram) that must work without JavaScript. A new article is built `noindex` and unlisted for Mike's review. To release it: change its `robots` meta to `index, follow`, add it to the "Latest field notes" row of `insights/index.html` (move the previous issue's cards down), to `sitemap.xml` and `llms.txt`, and run the assistant loader injector. Email images for the newsletter live in `images/newsletter/`. Format and routine: `06 Marketing/Newsletter/2026-12-09-field-notes-format-and-workflow.md`.
 
 ---

@@ -184,3 +184,15 @@ details.more.more-faq { margin-top: 10px; }
 
 /* Heading widths are set in em, not ch. A ch is the width of "0" in whichever font is showing, so a ch-based
    max-width changed when Source Sans 3 replaced the fallback font and shifted the whole page (CLS 0.68 on sector pages). */
+
+/* Insights articles: author byline and author box (Dec 2026). Every article carries both; see SITE_RULES.md */
+.byline{display:inline-flex;align-items:center;gap:10px;color:rgba(255,255,255,0.92);font-weight:600}
+.byline img{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,0.65);object-fit:cover}
+.article-meta{align-items:center}
+.author-box{display:flex;gap:24px;align-items:center;margin:48px 0 0;padding:26px 28px;border-radius:var(--radius);border:var(--border);box-shadow:var(--shadow);background:#fff}
+.author-box picture,.author-box img{flex:0 0 auto;width:120px;height:120px;border-radius:50%;object-fit:cover;display:block}
+.author-box h3{margin:0 0 6px!important;color:var(--blue)!important}
+.article-body .author-box p{margin:0 0 10px;font-size:1rem;line-height:1.6}
+.article-body .author-box p:last-child{margin-bottom:0}
+.author-box a{color:var(--teal);font-weight:600}
+@media(max-width:760px){.author-box{flex-direction:column;align-items:flex-start;padding:22px 18px}.author-box picture,.author-box img{width:96px;height:96px}}
