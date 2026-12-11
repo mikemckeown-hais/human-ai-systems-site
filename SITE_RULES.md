@@ -142,7 +142,7 @@ Env vars (Cloudflare Pages → Settings → Environment variables): `FORMS_WEBHO
 | `insights/who-chose-the-ai-behind-your-copilot/` | `/insights/who-chose-the-ai-behind-your-copilot/` (Field Notes issue 1, released 9 Dec 2026) |
 | `insights/decisions-that-did-not-need-me/` | `/insights/decisions-that-did-not-need-me/` (Field Notes issue 1, released 9 Dec 2026) |
 
-**Author byline and author box (Insights articles; agreed 11 Dec 2026, rollout paused until Mike checks the pilot on `running-a-business-on-ai/`).** Mike's name and photo at the top and the bottom of each article. Copy the markup exactly, and copy the styles from the `Byline and author box` block in that article's inline `<style>`. Keep them inline: `site.css` is cached in browsers for up to four hours, so a card styled only there shows as a bare square photo to returning visitors.
+**Author byline and author box (every Insights article, from 11 Dec 2026, Mike's instruction; the standard for all future articles).** Mike's name and photo at the top and the bottom of each article. Copy the markup exactly, and copy the styles from the `Byline and author box` block in that article's inline `<style>`. Keep them inline: `site.css` is cached in browsers for up to four hours, so a card styled only there shows as a bare square photo to returning visitors.
 
 - Top: in `.article-meta`, the first item is `<span class="byline"><img src="/images/headshots/mike-mckeown-round.jpg" alt="" width="40" height="40" decoding="async">Mike McKeown</span>`.
 - Bottom: the last element inside `.article-body` (after the closing paragraph or closing question) is the author box:
