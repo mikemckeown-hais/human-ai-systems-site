@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-11
 
+- Insights: author card styles back inline on running-a-business-on-ai (site.css was cached in browsers); other articles back to their previous state until Mike checks
+
+## 2026-12-11
+
 - Insights: Mike's photo and name in the byline and an author box at the end of every article; shared styles in site.css; SITE_RULES makes it the article standard
 - Author box links: same style on every article
 
