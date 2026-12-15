@@ -275,6 +275,72 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
 }
 .more-link { margin: -8px 0 28px; font-size: 1rem; color: var(--graphite); }
 .more-link a, .info-card p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Course page: "Before you start" across the top, modules full width (15 Dec 2026) ── */
+.btn-ghost-light { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.45); }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+section.before { padding: 36px 0 0; }
+.before-card { display: grid; grid-template-columns: 1.15fr 1.15fr 0.8fr; gap: 28px 40px; align-items: start; background: var(--soft); border: var(--border); border-radius: var(--radius); padding: 26px 30px; }
+.before-card h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--blue); }
+.before-card p, .before-card li { font-size: 1rem; color: var(--graphite); margin: 0 0 8px; }
+.before-card ul { margin: 0; padding-left: 20px; }
+.before-card .by { font-size: 0.95rem; color: var(--steel); margin: 0; padding-left: 22px; border-left: 3px solid var(--aqua); }
+section.modules { padding-top: 44px; }
+section.modules h2 { margin-bottom: 6px; }
+.items-intro { margin: 0 0 20px; color: var(--steel); }
+.course-items .item { grid-template-columns: 48px 1fr auto; }
+.course-items .item.soon { opacity: 0.86; }
+.assets { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.asset { display: inline-flex; align-items: center; gap: 10px; min-width: 132px; padding: 9px 16px 9px 12px; border-radius: 12px; border: 2px solid rgba(31, 58, 95, 0.16); background: var(--white); color: var(--blue); font-weight: 700; text-decoration: none; line-height: 1.15; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.asset svg { width: 26px; height: 26px; padding: 6px; box-sizing: border-box; border-radius: 50%; background: rgba(62, 193, 201, 0.18); color: var(--teal); flex: 0 0 auto; }
+.asset small { display: block; font-size: 0.82rem; font-weight: 600; color: var(--steel); }
+a.asset:hover, a.asset:focus-visible { border-color: var(--aqua); box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12); transform: translateY(-1px); }
+.asset.off { color: var(--steel); border-style: dashed; background: transparent; cursor: default; }
+.asset.off svg { background: rgba(107, 124, 143, 0.12); color: var(--steel); }
+
+/* ── Pop-up for a module's video and slides ── */
+.lm { width: min(1120px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 18px; background: var(--white); color: var(--graphite); box-shadow: 0 30px 80px rgba(10, 20, 35, 0.35); overflow: hidden; }
+.lm[open] { display: flex; flex-direction: column; }
+.lm::backdrop { background: rgba(14, 24, 38, 0.72); }
+.lm-head { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 16px 18px 16px 24px; border-bottom: var(--border); }
+.lm-eyebrow { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.lm-head h2 { margin: 2px 0 0; font-size: 1.35rem; color: var(--blue); }
+.lm-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 999px; border: var(--border); }
+.lm-tabs button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--steel); cursor: pointer; }
+.lm-tabs button svg { width: 18px; height: 18px; }
+.lm-tabs button[aria-selected="true"] { background: var(--white); color: var(--blue); box-shadow: 0 2px 8px rgba(31, 58, 95, 0.14); }
+.lm-tabs button[disabled] { opacity: 0.45; cursor: default; }
+.lm-close { width: 42px; height: 42px; border-radius: 50%; border: var(--border); background: var(--white); color: var(--blue); cursor: pointer; display: grid; place-items: center; }
+.lm-close svg { width: 20px; height: 20px; }
+.lm-body { overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; background: var(--soft); }
+.lm-pane[hidden] { display: none; }
+.lm-soon { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr; gap: 24px; align-items: center; }
+.lm-soon-text { display: grid; gap: 10px; justify-items: start; color: var(--graphite); }
+.lm-soon-text strong { font-size: 1.2rem; color: var(--blue); }
+.lm-none { margin: 40px 0; text-align: center; color: var(--steel); }
+.slide-list { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 18px; max-width: 1040px; }
+.slide-list li { position: relative; }
+.slide-list img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 22px rgba(31, 58, 95, 0.14); background: #fff; }
+.slide-list .sn { display: block; margin-top: 6px; text-align: right; font-size: 0.8rem; font-weight: 700; color: var(--steel); }
+.lm-tabs button:focus:not(:focus-visible) { outline: none; }
+.slides-page .slide-list { max-width: 1120px; }
+.page-header.slim { padding-bottom: 44px; }
+.page-header .header-actions .btn svg { margin-right: 2px; }
+html.lm-lock { overflow: hidden; }
+
+@media (max-width: 860px) {
+  .before-card { grid-template-columns: 1fr; padding: 22px; }
+  .lm-head { grid-template-columns: 1fr auto; padding: 12px 12px 12px 16px; }
+  .lm-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .lm-soon { grid-template-columns: 1fr; }
+  .lm-body { padding: 14px; }
+}
+@media (max-width: 640px) {
+  .course-items .item { grid-template-columns: 40px 1fr; }
+  .course-items .assets { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; }
+  .asset { min-width: 0; flex: 1 1 0; }
+  .lm { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+}
   </style>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://human-ai-systems.com/"}, {"@type": "ListItem", "position": 2, "name": "Training library", "item": "https://human-ai-systems.com/learn/"}]}</script>
@@ -339,7 +405,7 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
         </div>
     </header>
   <main id="main">
-<section class="page-header"><div class="container"><div class="eyebrow">Training library</div><h1>Learn to work with AI, a few minutes at a time</h1><p class="lead">Short, practical video courses from Human–AI Systems. Watch them in order, or go straight to the module you need.</p></div></section><section id="courses" aria-labelledby="courses-h"><div class="container"><div class="sec-head"><h2 id="courses-h">Courses</h2><p>Structured courses, a few minutes a module. Each one builds on the last.</p></div><div class="feature"><div><div class="eyebrow">1 · Start here</div><h2><a href="/learn/claude-foundations/">Claude foundations</a></h2><p class="lead">Six short modules that take you from never having used Claude to using it with confidence at work.</p><ul class="meta-row"><li>6 modules</li><li>For beginners</li></ul><div class="header-actions" style="margin-top:0"><a class="btn btn-secondary" href="/learn/claude-foundations/">See what is coming</a></div></div><span class="tile-link"><span class="tile k-course"><svg class="motif" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><line x1="80" y1="210" x2="210" y2="70" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="9" stroke-linecap="round"/><line x1="210" y1="70" x2="330" y2="230" stroke="#3EC1C9" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/><line x1="80" y1="210" x2="330" y2="230" stroke="#72D0D5" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/><circle cx="210" cy="70" r="34" fill="#FFFFFF" fill-opacity="0.2"/><circle cx="80" cy="210" r="42" fill="#72D0D5" fill-opacity="0.26"/><circle cx="330" cy="230" r="54" fill="#3EC1C9" fill-opacity="0.36"/></svg><span class="t-eyebrow">Course</span><span class="t-title">Claude foundations</span><span class="t-meta">6 modules · For beginners</span></span></span></div><div class="feature" style="margin-top:72px"><div><div class="eyebrow">2 · For Human–AI Systems AIOS clients</div><h2><a href="/learn/your-aios/">Your Claude AI Operating System</a></h2><p class="lead">For organisations where Human–AI Systems has set up an AI Operating System on Claude: getting started, what each part does, and how to keep it working. Anyone can watch to see what Claude can do with the right setup.</p><ul class="meta-row"><li>11 modules</li><li>For AIOS clients</li></ul><p class="more-link">Want to know more about having one built for you? <a href="/business-aios/">What is a Business AIOS?</a></p><div class="header-actions" style="margin-top:0"><a class="btn btn-secondary" href="/learn/your-aios/">See what is coming</a></div></div><span class="tile-link"><span class="tile k-course"><svg class="motif" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><line x1="80" y1="210" x2="210" y2="70" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="9" stroke-linecap="round"/><line x1="210" y1="70" x2="330" y2="230" stroke="#3EC1C9" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/><line x1="80" y1="210" x2="330" y2="230" stroke="#72D0D5" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/><circle cx="210" cy="70" r="34" fill="#FFFFFF" fill-opacity="0.2"/><circle cx="80" cy="210" r="42" fill="#72D0D5" fill-opacity="0.26"/><circle cx="330" cy="230" r="54" fill="#3EC1C9" fill-opacity="0.36"/></svg><span class="t-eyebrow">Course</span><span class="t-title">Your Claude AI Operating System</span><span class="t-meta">11 modules · For AIOS clients</span></span></span></div></div></section><section class="live-band" aria-labelledby="live-h"><div class="container live-inner"><div><h2 id="live-h">Prefer a live session?</h2><p>The same material works as a workshop for your team, online or in the room, tailored to your sector and the tools you use.</p></div><a class="btn btn-light" href="/training/">See the workshops<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></section>
+<section class="page-header"><div class="container"><div class="eyebrow">Training library</div><h1>Learn to work with AI, a few minutes at a time</h1><p class="lead">Short, practical video courses from Human–AI Systems. Watch them in order, or go straight to the module you need.</p></div></section><section id="courses" aria-labelledby="courses-h"><div class="container"><div class="sec-head"><h2 id="courses-h">Courses</h2><p>Structured courses, a few minutes a module. Each one builds on the last.</p></div><div class="feature"><div><div class="eyebrow">1 · Start here</div><h2><a href="/learn/claude-foundations/">Claude foundations</a></h2><p class="lead">Six short modules that take you from never having used Claude to using it with confidence at work.</p><ul class="meta-row"><li>6 modules</li><li>For beginners</li></ul><div class="header-actions" style="margin-top:0"><a class="btn btn-secondary" href="/learn/claude-foundations/">See the modules</a></div></div><span class="tile-link"><span class="tile k-course"><svg class="motif" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><line x1="80" y1="210" x2="210" y2="70" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="9" stroke-linecap="round"/><line x1="210" y1="70" x2="330" y2="230" stroke="#3EC1C9" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/><line x1="80" y1="210" x2="330" y2="230" stroke="#72D0D5" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/><circle cx="210" cy="70" r="34" fill="#FFFFFF" fill-opacity="0.2"/><circle cx="80" cy="210" r="42" fill="#72D0D5" fill-opacity="0.26"/><circle cx="330" cy="230" r="54" fill="#3EC1C9" fill-opacity="0.36"/></svg><span class="t-eyebrow">Course</span><span class="t-title">Claude foundations</span><span class="t-meta">6 modules · For beginners</span></span></span></div><div class="feature" style="margin-top:72px"><div><div class="eyebrow">2 · For Human–AI Systems AIOS clients</div><h2><a href="/learn/your-aios/">Your Claude AI Operating System</a></h2><p class="lead">For organisations where Human–AI Systems has set up an AI Operating System on Claude: getting started, what each part does, and how to keep it working. Anyone can watch to see what Claude can do with the right setup.</p><ul class="meta-row"><li>11 modules</li><li>For AIOS clients</li></ul><p class="more-link">Want to know more about having one built for you? <a href="/business-aios/">What is a Business AIOS?</a></p><div class="header-actions" style="margin-top:0"><a class="btn btn-secondary" href="/learn/your-aios/">See what is coming</a></div></div><span class="tile-link"><span class="tile k-course"><svg class="motif" viewBox="0 0 400 300" aria-hidden="true" focusable="false"><line x1="80" y1="210" x2="210" y2="70" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="9" stroke-linecap="round"/><line x1="210" y1="70" x2="330" y2="230" stroke="#3EC1C9" stroke-opacity="0.38" stroke-width="9" stroke-linecap="round"/><line x1="80" y1="210" x2="330" y2="230" stroke="#72D0D5" stroke-opacity="0.2" stroke-width="8" stroke-linecap="round"/><circle cx="210" cy="70" r="34" fill="#FFFFFF" fill-opacity="0.2"/><circle cx="80" cy="210" r="42" fill="#72D0D5" fill-opacity="0.26"/><circle cx="330" cy="230" r="54" fill="#3EC1C9" fill-opacity="0.36"/></svg><span class="t-eyebrow">Course</span><span class="t-title">Your Claude AI Operating System</span><span class="t-meta">11 modules · For AIOS clients</span></span></span></div></div></section><section class="live-band" aria-labelledby="live-h"><div class="container live-inner"><div><h2 id="live-h">Prefer a live session?</h2><p>The same material works as a workshop for your team, online or in the room, tailored to your sector and the tools you use.</p></div><a class="btn btn-light" href="/training/">See the workshops<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></section>
   </main>
   <footer class="site-footer">
         <div class="container">
@@ -395,6 +461,6 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
             </nav>
         </div>
     </footer>
-  <script src="/assets/learn/learn.js?v=c5c2351f4b" defer></script>
+  <script src="/assets/learn/learn.js?v=87f4a72ddf" defer></script>
 </body>
 </html>

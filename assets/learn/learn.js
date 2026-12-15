@@ -33,16 +33,15 @@
     Array.prototype.forEach.call(menu.querySelectorAll('a'), function (a) { a.addEventListener('click', closeMenu); });
   }
 
-  /* ── Player ── */
-  var box = document.querySelector('[data-lv]');
-  if (!box) return;
+  /* ── Player ── initPlayer runs once for a watch page, and again for each video opened in the pop-up */
+  function initPlayer(box, scope, autostart) {
   var video = box.querySelector('video');
-  if (!video) return;
+  if (!video) return null;
 
-  var bar = document.querySelector('[data-lv-bar]');
+  var bar = scope.querySelector('[data-lv-bar]');
   var endCard = box.querySelector('[data-lv-end]');
   var posterSrc = box.querySelector('template[data-lv-poster]');
-  var chapterList = document.querySelector('[data-lv-chapters]');
+  var chapterList = scope.querySelector('[data-lv-chapters]');
   var nextUrl = box.getAttribute('data-next-url') || '';
   var nextTitle = box.getAttribute('data-next-title') || '';
   var nextLabel = box.getAttribute('data-next-label') || 'Up next';
@@ -51,7 +50,7 @@
   var doneTitle = box.getAttribute('data-done-title') || 'That was the last one';
   var title = box.getAttribute('data-title') || 'Video';
 
-  var opts = readHash();
+  var opts = scope === document ? readHash() : { play: false, speed: 1, auto: true };
   var started = false, attached = false, hlsObj = null, timer = null, poster = null;
 
   function readHash() {
@@ -252,7 +251,7 @@
   video.addEventListener('play', hideEnd);
 
   /* Space and K play or pause when the page, not a control, has focus */
-  document.addEventListener('keydown', function (e) {
+  if (scope === document) document.addEventListener('keydown', function (e) {
     if (e.target !== document.body || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === ' ' || e.key === 'k') {
       e.preventDefault();
@@ -261,5 +260,101 @@
   });
 
   showPoster();
-  if (opts.play) start();
+  if (opts.play || autostart) start();
+  return {
+    video: video,
+    stop: function () {
+      hideEnd();
+      try { video.pause(); } catch (e) {}
+      if (hlsObj) { try { hlsObj.destroy(); } catch (e) {} hlsObj = null; }
+    }
+  };
+  }
+
+  var pageBox = document.querySelector('[data-lv]');
+  if (pageBox) initPlayer(pageBox, document, false);
+
+  /* ── Pop-up on a course page: a module's video and its slides, switched by tabs.
+     Without JavaScript (or <dialog>) the buttons are plain links to the watch and slides pages. ── */
+  (function () {
+    var dlg = document.querySelector('dialog[data-lm]');
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    var body = dlg.querySelector('[data-lm-body]');
+    var tEye = dlg.querySelector('[data-lm-eyebrow]');
+    var tTitle = dlg.querySelector('[data-lm-title]');
+    var tabs = dlg.querySelectorAll('[data-lm-tab]');
+    var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+    var current = null, player = null, opener = null;
+
+    function tpl(slug) {
+      if (!/^[a-z0-9-]+$/.test(slug)) return null;
+      return document.querySelector('template[data-lm-item="' + slug + '"]');
+    }
+    function setHash(h) {
+      try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
+    }
+    function stopPlayer() { if (player) { player.stop(); player = null; } }
+
+    function show(view) {
+      if (!current) return;
+      if (view === 'slides' && !current.slides) view = 'video';
+      each(body.querySelectorAll('[data-lm-pane]'), function (p) { p.hidden = p.getAttribute('data-lm-pane') !== view; });
+      each(tabs, function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-lm-tab') === view)); });
+      if (view === 'video') {
+        var pane = body.querySelector('[data-lm-pane="video"]');
+        var box = pane && pane.querySelector('[data-lv]');
+        if (box && !player) player = initPlayer(box, pane, true);
+      } else if (player) {
+        player.video.pause();
+      }
+      body.scrollTop = 0;
+      current.view = view;
+      setHash(current.slug + '/' + view);
+    }
+
+    function open(slug, view, trigger) {
+      var t = tpl(slug);
+      if (!t) return false;
+      stopPlayer();
+      body.textContent = '';
+      body.appendChild(t.content.cloneNode(true));
+      current = { slug: slug, slides: t.getAttribute('data-lm-has-slides') === 'true' };
+      tEye.textContent = t.getAttribute('data-lm-eyebrow') || '';
+      tTitle.textContent = t.getAttribute('data-lm-title') || '';
+      each(tabs, function (b) { b.disabled = b.getAttribute('data-lm-tab') === 'slides' && !current.slides; });
+      each(body.querySelectorAll('[data-lm-tab-go]'), function (b) {
+        b.addEventListener('click', function () { show(b.getAttribute('data-lm-tab-go')); });
+      });
+      opener = trigger || null;
+      document.documentElement.classList.add('lm-lock');
+      if (!dlg.open) dlg.showModal();
+      show(view);
+      /* Focus the tab that is showing, so the other one does not look chosen */
+      each(tabs, function (b) { if (b.getAttribute('aria-selected') === 'true') b.focus({ preventScroll: true }); });
+      return true;
+    }
+
+    /* Closing by the button, Escape or a click outside all end here */
+    dlg.addEventListener('close', function () {
+      stopPlayer();
+      body.textContent = '';
+      current = null;
+      document.documentElement.classList.remove('lm-lock');
+      setHash('');
+      if (opener && opener.focus) opener.focus();
+      opener = null;
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    each(dlg.querySelectorAll('[data-lm-close]'), function (b) { b.addEventListener('click', function () { dlg.close(); }); });
+    each(tabs, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-lm-tab')); }); });
+    each(document.querySelectorAll('[data-lm-open]'), function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+        if (open(a.getAttribute('data-lm-open'), a.getAttribute('data-lm-view'), a)) e.preventDefault();
+      });
+    });
+    /* A link such as /learn/claude-foundations/#meet-claude/slides opens the pop-up straight away */
+    var m = location.hash.match(/^#([a-z0-9-]+)\/(video|slides)$/);
+    if (m) open(m[1], m[2], null);
+  })();
 })();

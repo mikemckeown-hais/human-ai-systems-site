@@ -275,6 +275,72 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
 }
 .more-link { margin: -8px 0 28px; font-size: 1rem; color: var(--graphite); }
 .more-link a, .info-card p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Course page: "Before you start" across the top, modules full width (15 Dec 2026) ── */
+.btn-ghost-light { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.45); }
+.btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+section.before { padding: 36px 0 0; }
+.before-card { display: grid; grid-template-columns: 1.15fr 1.15fr 0.8fr; gap: 28px 40px; align-items: start; background: var(--soft); border: var(--border); border-radius: var(--radius); padding: 26px 30px; }
+.before-card h2 { font-size: 1.15rem; margin: 0 0 10px; color: var(--blue); }
+.before-card p, .before-card li { font-size: 1rem; color: var(--graphite); margin: 0 0 8px; }
+.before-card ul { margin: 0; padding-left: 20px; }
+.before-card .by { font-size: 0.95rem; color: var(--steel); margin: 0; padding-left: 22px; border-left: 3px solid var(--aqua); }
+section.modules { padding-top: 44px; }
+section.modules h2 { margin-bottom: 6px; }
+.items-intro { margin: 0 0 20px; color: var(--steel); }
+.course-items .item { grid-template-columns: 48px 1fr auto; }
+.course-items .item.soon { opacity: 0.86; }
+.assets { display: flex; gap: 10px; align-items: center; justify-content: flex-end; }
+.asset { display: inline-flex; align-items: center; gap: 10px; min-width: 132px; padding: 9px 16px 9px 12px; border-radius: 12px; border: 2px solid rgba(31, 58, 95, 0.16); background: var(--white); color: var(--blue); font-weight: 700; text-decoration: none; line-height: 1.15; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.asset svg { width: 26px; height: 26px; padding: 6px; box-sizing: border-box; border-radius: 50%; background: rgba(62, 193, 201, 0.18); color: var(--teal); flex: 0 0 auto; }
+.asset small { display: block; font-size: 0.82rem; font-weight: 600; color: var(--steel); }
+a.asset:hover, a.asset:focus-visible { border-color: var(--aqua); box-shadow: 0 6px 18px rgba(31, 58, 95, 0.12); transform: translateY(-1px); }
+.asset.off { color: var(--steel); border-style: dashed; background: transparent; cursor: default; }
+.asset.off svg { background: rgba(107, 124, 143, 0.12); color: var(--steel); }
+
+/* ── Pop-up for a module's video and slides ── */
+.lm { width: min(1120px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 18px; background: var(--white); color: var(--graphite); box-shadow: 0 30px 80px rgba(10, 20, 35, 0.35); overflow: hidden; }
+.lm[open] { display: flex; flex-direction: column; }
+.lm::backdrop { background: rgba(14, 24, 38, 0.72); }
+.lm-head { display: grid; grid-template-columns: 1fr auto auto; gap: 16px; align-items: center; padding: 16px 18px 16px 24px; border-bottom: var(--border); }
+.lm-eyebrow { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--teal); font-weight: 700; }
+.lm-head h2 { margin: 2px 0 0; font-size: 1.35rem; color: var(--blue); }
+.lm-tabs { display: inline-flex; gap: 4px; padding: 4px; background: var(--soft); border-radius: 999px; border: var(--border); }
+.lm-tabs button { display: inline-flex; align-items: center; gap: 7px; border: 0; background: transparent; padding: 8px 16px; border-radius: 999px; font: inherit; font-weight: 700; color: var(--steel); cursor: pointer; }
+.lm-tabs button svg { width: 18px; height: 18px; }
+.lm-tabs button[aria-selected="true"] { background: var(--white); color: var(--blue); box-shadow: 0 2px 8px rgba(31, 58, 95, 0.14); }
+.lm-tabs button[disabled] { opacity: 0.45; cursor: default; }
+.lm-close { width: 42px; height: 42px; border-radius: 50%; border: var(--border); background: var(--white); color: var(--blue); cursor: pointer; display: grid; place-items: center; }
+.lm-close svg { width: 20px; height: 20px; }
+.lm-body { overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px 24px; background: var(--soft); }
+.lm-pane[hidden] { display: none; }
+.lm-soon { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr; gap: 24px; align-items: center; }
+.lm-soon-text { display: grid; gap: 10px; justify-items: start; color: var(--graphite); }
+.lm-soon-text strong { font-size: 1.2rem; color: var(--blue); }
+.lm-none { margin: 40px 0; text-align: center; color: var(--steel); }
+.slide-list { list-style: none; margin: 0 auto; padding: 0; display: grid; gap: 18px; max-width: 1040px; }
+.slide-list li { position: relative; }
+.slide-list img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 22px rgba(31, 58, 95, 0.14); background: #fff; }
+.slide-list .sn { display: block; margin-top: 6px; text-align: right; font-size: 0.8rem; font-weight: 700; color: var(--steel); }
+.lm-tabs button:focus:not(:focus-visible) { outline: none; }
+.slides-page .slide-list { max-width: 1120px; }
+.page-header.slim { padding-bottom: 44px; }
+.page-header .header-actions .btn svg { margin-right: 2px; }
+html.lm-lock { overflow: hidden; }
+
+@media (max-width: 860px) {
+  .before-card { grid-template-columns: 1fr; padding: 22px; }
+  .lm-head { grid-template-columns: 1fr auto; padding: 12px 12px 12px 16px; }
+  .lm-tabs { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
+  .lm-soon { grid-template-columns: 1fr; }
+  .lm-body { padding: 14px; }
+}
+@media (max-width: 640px) {
+  .course-items .item { grid-template-columns: 40px 1fr; }
+  .course-items .assets { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; }
+  .asset { min-width: 0; flex: 1 1 0; }
+  .lm { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+}
   </style>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://human-ai-systems.com/"}, {"@type": "ListItem", "position": 2, "name": "Training library", "item": "https://human-ai-systems.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Your Claude AI Operating System", "item": "https://human-ai-systems.com/learn/your-aios/"}]}</script>
@@ -339,7 +405,7 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
         </div>
     </header>
   <main id="main">
-<section class="page-header"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Training library</a><span aria-hidden="true">/</span><span>Your Claude AI Operating System</span></nav><div class="eyebrow">Course</div><h1>Your Claude AI Operating System</h1><p class="lead">For organisations where Human–AI Systems has set up an AI Operating System on Claude: getting started, what each part does, and how to keep it working. Anyone can watch to see what Claude can do with the right setup.</p><ul class="chips"><li>11 modules</li><li>For AIOS clients</li></ul></div></section><section><div class="container two-col"><div><h2>Modules</h2><ol class="items"><li class="item soon"><span class="num" aria-hidden="true">1</span><div><h3>Your AIOS: the first-time setup</h3><p>From a blank Claude to your own AIOS, with one prompt: “Set me up”</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">2</span><div><h3>How your AIOS fits together</h3><p>The parts of your AIOS, what each one does and where it lives</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">3</span><div><h3>Your knowledge base</h3><p>What your AIOS knows and records, and how to add to it</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">4</span><div><h3>Skills</h3><p>The jobs your AIOS knows how to do, and how to ask for them</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">5</span><div><h3>Dashboards and the things Claude makes</h3><p>Your Command Centre, where its figures come from, and what to make where</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">6</span><div><h3>Connectors</h3><p>How your AIOS reaches your systems, with your one work account</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">7</span><div><h3>Autopilot</h3><p>The scheduled tasks that run for you, and how to check them</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">8</span><div><h3>The Meeting Assistant</h3><p>Briefs before a meeting, help during it, and a write-up after</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">9</span><div><h3>When something isn’t working</h3><p>Ask the AIOS assistant first, fix the common faults, know who to call</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">10</span><div><h3>Your Claude organisation</h3><p>For AIOS owners: how a Team or Enterprise organisation is run, and the settings that matter</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li><li class="item soon"><span class="num" aria-hidden="true">11</span><div><h3>Owning your AIOS</h3><p>For AIOS owners: your weekly routine, changes, joiners and leavers, and updates</p></div><div class="side"><span></span><span class="pill-soon">Coming soon</span></div></li></ol></div><div><aside class="info-card"><h3>Before you start</h3><p>Made for people in organisations where Human–AI Systems has implemented an AI Operating System. If that isn&#x27;t you, you may still find it useful to see what is possible with Claude when it is set up properly for an organisation.</p><p class="">Want to know more about having one built for you? <a href="/business-aios/">What is a Business AIOS?</a></p><ul><li>New to Claude? Watch Claude foundations first.</li><li>Start with the first-time setup, then the modules on each part of your AIOS.</li><li>The last two modules are for the AIOS owner and deputy.</li></ul><p class="by">Written by Mike McKeown, founder of Human–AI Systems. Presented by his AI twin, which is a small example of what the course is about.</p></aside><aside class="info-card"><h3>Prefer a live session?</h3><p>The same material works as a workshop for your team, online or in the room, tailored to your sector and the tools you use.</p><a class="btn btn-secondary" href="/training/">See the workshops</a></aside></div></div></section>
+<section class="page-header"><div class="container"><nav class="crumbs" aria-label="Breadcrumb"><a href="/learn/">Training library</a><span aria-hidden="true">/</span><span>Your Claude AI Operating System</span></nav><div class="eyebrow">Course</div><h1>Your Claude AI Operating System</h1><p class="lead">For organisations where Human–AI Systems has set up an AI Operating System on Claude: getting started, what each part does, and how to keep it working. Anyone can watch to see what Claude can do with the right setup.</p><ul class="chips"><li>11 modules</li><li>For AIOS clients</li></ul></div></section><section class="before" aria-labelledby="before-h"><div class="container"><div class="before-card"><div><h2 id="before-h">Before you start</h2><p>Made for people in organisations where Human–AI Systems has implemented an AI Operating System. If that isn&#x27;t you, you may still find it useful to see what is possible with Claude when it is set up properly for an organisation.</p><p class="">Want to know more about having one built for you? <a href="/business-aios/">What is a Business AIOS?</a></p></div><ul><li>New to Claude? Watch Claude foundations first.</li><li>Start with the first-time setup, then the modules on each part of your AIOS.</li><li>The last two modules are for the AIOS owner and deputy.</li></ul><p class="by">Written by Mike McKeown, founder of Human–AI Systems. Presented by his AI twin, which is a small example of what the course is about.</p></div></div></section><section class="modules"><div class="container"><h2>Modules</h2><ol class="items course-items"><li class="item soon" id="set-up-your-aios"><span class="num" aria-hidden="true">1</span><div><h3>Your AIOS: the first-time setup</h3><p>From a blank Claude to your own AIOS, with one prompt: “Set me up”</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="how-it-fits"><span class="num" aria-hidden="true">2</span><div><h3>How your AIOS fits together</h3><p>The parts of your AIOS, what each one does and where it lives</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="knowledge-base"><span class="num" aria-hidden="true">3</span><div><h3>Your knowledge base</h3><p>What your AIOS knows and records, and how to add to it</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="skills"><span class="num" aria-hidden="true">4</span><div><h3>Skills</h3><p>The jobs your AIOS knows how to do, and how to ask for them</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="dashboards"><span class="num" aria-hidden="true">5</span><div><h3>Dashboards and the things Claude makes</h3><p>Your Command Centre, where its figures come from, and what to make where</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="connectors"><span class="num" aria-hidden="true">6</span><div><h3>Connectors</h3><p>How your AIOS reaches your systems, with your one work account</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="autopilot"><span class="num" aria-hidden="true">7</span><div><h3>Autopilot</h3><p>The scheduled tasks that run for you, and how to check them</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="meeting-assistant"><span class="num" aria-hidden="true">8</span><div><h3>The Meeting Assistant</h3><p>Briefs before a meeting, help during it, and a write-up after</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="when-something-isnt-working"><span class="num" aria-hidden="true">9</span><div><h3>When something isn’t working</h3><p>Ask the AIOS assistant first, fix the common faults, know who to call</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="your-claude-organisation"><span class="num" aria-hidden="true">10</span><div><h3>Your Claude organisation</h3><p>For AIOS owners: how a Team or Enterprise organisation is run, and the settings that matter</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li><li class="item soon" id="owning-your-aios"><span class="num" aria-hidden="true">11</span><div><h3>Owning your AIOS</h3><p>For AIOS owners: your weekly routine, changes, joiners and leavers, and updates</p></div><div class="assets"><span class="pill-soon">Coming soon</span></div></li></ol></div></section><section class="live-band" aria-labelledby="live-h"><div class="container live-inner"><div><h2 id="live-h">Prefer a live session?</h2><p>The same material works as a workshop for your team, online or in the room, tailored to your sector and the tools you use.</p></div><a class="btn btn-light" href="/training/">See the workshops<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a></div></section>
   </main>
   <footer class="site-footer">
         <div class="container">
@@ -395,6 +461,6 @@ img.tile-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radi
             </nav>
         </div>
     </footer>
-  <script src="/assets/learn/learn.js?v=c5c2351f4b" defer></script>
+  <script src="/assets/learn/learn.js?v=87f4a72ddf" defer></script>
 </body>
 </html>
