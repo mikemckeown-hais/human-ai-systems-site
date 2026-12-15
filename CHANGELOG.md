@@ -6,6 +6,18 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-15
+
+- Training library at /learn/: Claude foundations course page, modules coming soon until the videos are published (R-002159)
+- Training library: second course, Your Claude AI Operating System (11 modules, first-time setup moved from Claude foundations); both courses featured on /learn/
+- Training library: Your Claude AI Operating System marked as for HAS AIOS clients, open to anyone curious, with a link to the Business AIOS page
+- Training library: module video and slides in a pop-up on the course page (Meet Claude slides first); Before you start at the top, live session band at the bottom
+- Training library: slides pop-up is now a slide show with Previous and Next, arrow keys and swipe
+- Training library: Claude foundations videos M1 to M5 (captions, chapters) and slides for all 17 modules
+- Training library: Claude foundations module 6 video (Scheduled tasks), with captions and chapters
+- Training library: Set up your AIOS slides relabelled as Your Claude AI Operating System, module 1
+- Training library release prep: Learn in the footer nav on every page, training library band on Training, /learn/ pages in sitemap.xml and llms.txt, assistant loader on the library pages, SITE_RULES inventory (R-002175)
+
 ## 2026-12-11
 
 - SITE_RULES: author card is the article standard
