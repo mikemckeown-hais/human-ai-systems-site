@@ -16,6 +16,9 @@ Sectors: local government, financial services, professional services, SaaS and t
 - [Approach](https://human-ai-systems.com/approach/): the full methodology
 - [Services](https://human-ai-systems.com/services/): Business AI Operating System builds, Radar diagnostics, pilot programmes, scale and operating model work, fractional AI leadership
 - [Training](https://human-ai-systems.com/training/): practical AI workshops for teams
+- [Training library](https://human-ai-systems.com/learn/): free short video courses with slides
+  - [Claude foundations](https://human-ai-systems.com/learn/claude-foundations/): six modules for people new to Claude, from the first conversation to scheduled tasks
+  - [Your Claude AI Operating System](https://human-ai-systems.com/learn/your-aios/): eleven modules for organisations where Human-AI Systems has set up an AI Operating System on Claude
 - [From Prompt to Autopilot](https://human-ai-systems.com/from-prompt-to-autopilot/): the Business AI Operating System programme, for a team, an individual or a whole company. Full detail and pricing at https://www.prompt-autopilot.com
 - [How Human-AI Systems runs](https://human-ai-systems.com/how-has-runs/): a real, one-person consultancy running on a Business AI Operating System, with a named AI team, around thirty scheduled routines, the dashboards, and written rules on what waits for a human
 - [Meet Lumen](https://human-ai-systems.com/from-prompt-to-autopilot/meet-lumen/): a synthetic reference company running entirely on a Business AI Operating System, with eleven role dashboards and a before-and-after working week for each leader
