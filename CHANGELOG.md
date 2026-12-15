@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-15
 
+- Learn: Your Claude AIOS module 2 How your AIOS fits together video, captions, chapters; slides re-captured with course numbering
+
+## 2026-12-15
+
 - Your Claude AI Operating System: module 1 video (The first-time setup, 7:04, captions and chapters) and new Before you start text (core AIOS foundation, client-specific training)
 
 ## 2026-12-15
