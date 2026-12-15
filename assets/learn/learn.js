@@ -295,6 +295,64 @@
     }
     function stopPlayer() { if (player) { player.stop(); player = null; } }
 
+    /* Slides: one at a time, with Previous and Next, the arrow keys, and a swipe on touch screens */
+    var deck = null;
+    function buildDeck() {
+      var list = body.querySelector('[data-lm-pane="slides"] .slide-list');
+      if (!list) return null;
+      var items = list.querySelectorAll('li');
+      if (!items.length) return null;
+      list.classList.add('is-show');
+      var bar = document.createElement('div');
+      bar.className = 'deck-bar';
+      var prev = document.createElement('button');
+      prev.type = 'button'; prev.className = 'deck-btn'; prev.setAttribute('aria-label', 'Previous slide');
+      prev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Previous</span>';
+      var next = document.createElement('button');
+      next.type = 'button'; next.className = 'deck-btn'; next.setAttribute('aria-label', 'Next slide');
+      next.innerHTML = '<span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+      var where = document.createElement('div');
+      where.className = 'deck-where'; where.setAttribute('aria-live', 'polite');
+      bar.appendChild(prev); bar.appendChild(where); bar.appendChild(next);
+      list.parentNode.insertBefore(bar, list.nextSibling);
+      var d = { list: list, items: items, at: 0, prev: prev, next: next, where: where };
+      prev.addEventListener('click', function () { go(d.at - 1); });
+      next.addEventListener('click', function () { go(d.at + 1); });
+      /* Click the right or left half of the slide to move on or back */
+      list.addEventListener('click', function (e) {
+        var r = list.getBoundingClientRect();
+        go(d.at + (e.clientX - r.left > r.width / 2 ? 1 : -1));
+      });
+      var x0 = null;
+      list.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      list.addEventListener('touchend', function (e) {
+        if (x0 === null) return;
+        var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) go(d.at + (dx < 0 ? 1 : -1));
+      });
+      return d;
+    }
+    function go(n) {
+      if (!deck) return;
+      var last = deck.items.length - 1;
+      n = Math.max(0, Math.min(last, n));
+      deck.at = n;
+      each(deck.items, function (li, i) {
+        li.hidden = i !== n;
+        /* Load this slide and the next now, so moving on never waits */
+        if (i === n || i === n + 1) { var img = li.querySelector('img'); if (img) img.loading = 'eager'; }
+      });
+      deck.prev.disabled = n === 0;
+      deck.next.disabled = n === last;
+      var img = deck.items[n].querySelector('img');
+      var title = img ? (img.getAttribute('alt') || '').replace(/^Slide \d+: /, '') : '';
+      deck.where.innerHTML = '';
+      var c = document.createElement('strong'); c.textContent = (n + 1) + ' / ' + deck.items.length;
+      var s = document.createElement('span'); s.textContent = title;
+      deck.where.appendChild(c); deck.where.appendChild(s);
+      if (current && current.view === 'slides') setHash(current.slug + '/slides/' + (n + 1));
+    }
+
     function show(view) {
       if (!current) return;
       if (view === 'slides' && !current.slides) view = 'video';
@@ -309,13 +367,20 @@
       }
       body.scrollTop = 0;
       current.view = view;
-      setHash(current.slug + '/' + view);
+      if (view === 'slides') {
+        if (!deck) deck = buildDeck();
+        go(deck ? deck.at : 0);
+        if (!deck) setHash(current.slug + '/slides');
+      } else {
+        setHash(current.slug + '/' + view);
+      }
     }
 
-    function open(slug, view, trigger) {
+    function open(slug, view, trigger, slideNo) {
       var t = tpl(slug);
       if (!t) return false;
       stopPlayer();
+      deck = null;
       body.textContent = '';
       body.appendChild(t.content.cloneNode(true));
       current = { slug: slug, slides: t.getAttribute('data-lm-has-slides') === 'true' };
@@ -328,6 +393,7 @@
       opener = trigger || null;
       document.documentElement.classList.add('lm-lock');
       if (!dlg.open) dlg.showModal();
+      if (view === 'slides' && slideNo) { deck = buildDeck(); if (deck) deck.at = slideNo - 1; }
       show(view);
       /* Focus the tab that is showing, so the other one does not look chosen */
       each(tabs, function (b) { if (b.getAttribute('aria-selected') === 'true') b.focus({ preventScroll: true }); });
@@ -337,6 +403,7 @@
     /* Closing by the button, Escape or a click outside all end here */
     dlg.addEventListener('close', function () {
       stopPlayer();
+      deck = null;
       body.textContent = '';
       current = null;
       document.documentElement.classList.remove('lm-lock');
@@ -345,6 +412,14 @@
       opener = null;
     });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (!deck || !current || current.view !== 'slides' || e.altKey || e.ctrlKey || e.metaKey) return;
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'PageDown' || (k === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); go(deck.at + 1); }
+      else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); go(deck.at - 1); }
+      else if (k === 'Home') { e.preventDefault(); go(0); }
+      else if (k === 'End') { e.preventDefault(); go(deck.items.length - 1); }
+    });
     each(dlg.querySelectorAll('[data-lm-close]'), function (b) { b.addEventListener('click', function () { dlg.close(); }); });
     each(tabs, function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-lm-tab')); }); });
     each(document.querySelectorAll('[data-lm-open]'), function (a) {
@@ -354,7 +429,7 @@
       });
     });
     /* A link such as /learn/claude-foundations/#meet-claude/slides opens the pop-up straight away */
-    var m = location.hash.match(/^#([a-z0-9-]+)\/(video|slides)$/);
-    if (m) open(m[1], m[2], null);
+    var m = location.hash.match(/^#([a-z0-9-]+)\/(video|slides)(?:\/(\d{1,3}))?$/);
+    if (m) open(m[1], m[2], null, m[3] ? parseInt(m[3], 10) : 0);
   })();
 })();
