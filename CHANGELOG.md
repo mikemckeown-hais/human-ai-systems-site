@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-15
 
+- Your Claude AI Operating System: module 1 video (The first-time setup, 7:04, captions and chapters) and new Before you start text (core AIOS foundation, client-specific training)
+
+## 2026-12-15
+
 - Training library at /learn/: Claude foundations course page, modules coming soon until the videos are published (R-002159)
 - Training library: second course, Your Claude AI Operating System (11 modules, first-time setup moved from Claude foundations); both courses featured on /learn/
 - Training library: Your Claude AI Operating System marked as for HAS AIOS clients, open to anyone curious, with a link to the Business AIOS page
