@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-15
 
+- Nav: Training menu in the primary nav (Workshops, From Prompt to Autopilot, Free video courses) replacing Approach (R-002193); Approach linked from About; Business AIOS links to the AIOS course; learn pages rebuilt
+
+## 2026-12-15
+
 - Learn: Your Claude AIOS module 2 How your AIOS fits together video, captions, chapters; slides re-captured with course numbering
 
 ## 2026-12-15
