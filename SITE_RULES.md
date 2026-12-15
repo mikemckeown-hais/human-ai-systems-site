@@ -90,7 +90,7 @@ Same as above, but nest the folder inside the hub folder. Example for a new sect
 
 ### Navigation
 
-Primary nav: **Business AIOS** (`/business-aios/`) · **Services** (`/services/`) · **Approach** (`/approach/`) · **Sectors** (`/sectors/`) · **Insights** (`/insights/`) · **About** (`/about/`) · **Start** (`/start/`, CTA button). Training and Learn (`/learn/`, the training library) sit in the footer nav, not the primary nav; Learn follows Training on every page.
+Primary nav: **Business AIOS** (`/business-aios/`) · **Services** (`/services/`) · **Training** (a menu: Workshops `/training/`, From Prompt to Autopilot `/from-prompt-to-autopilot/`, Free video courses `/learn/`; the word itself links to `/training/`) · **Sectors** (`/sectors/`) · **Insights** (`/insights/`) · **About** (`/about/`) · **Start** (`/start/`, CTA button). Approach (`/approach/`) left the primary nav on 15 Dec 2026 (R-002193); it is linked from About and the footer. The mobile menu lists Training with its three entries indented (`mobile-group`, `mobile-sub`). The menu is CSS only (hover and keyboard focus, no JavaScript); its styles are in `assets/site.css`, and pages that do not load site.css carry a copy in `<style id="nav-drop-css">`. Training and Learn also stay in the footer nav.
 
 The Start button keeps its visible label and carries a hidden suffix for screen readers and link-text checks: `Start<span class="sr-only"> a conversation</span>`. Keep that markup when copying the nav.
 

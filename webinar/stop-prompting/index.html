@@ -214,6 +214,21 @@
             .host-card { flex-direction: column; text-align: center; }
         }
     </style>
+<style id="nav-drop-css">
+/* Primary nav: Training menu (R-002193, 15 Dec 2026). Shared by every page; pages without site.css carry a copy in <style id="nav-drop-css">. */
+.site-header .nav-drop { position: relative; display: inline-flex; align-items: center; }
+.site-header .nav .nav-drop > a.nav-drop-top::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 4px 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0.8; }
+.site-header .nav-drop-menu { position: absolute; top: 100%; left: -16px; padding-top: 14px; display: none; z-index: 60; white-space: normal; }
+.site-header .nav-drop:hover .nav-drop-menu, .site-header .nav-drop:focus-within .nav-drop-menu { display: block; }
+.site-header .nav-drop-panel { display: grid; gap: 2px; min-width: 300px; padding: 8px; background: #ffffff; border-radius: 14px; box-shadow: 0 18px 44px rgba(15, 25, 40, 0.24); }
+.site-header .nav .nav-drop .nav-drop-panel a { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; border: 0; color: #1F3A5F !important; opacity: 1; white-space: normal; }
+.site-header .nav .nav-drop .nav-drop-panel a:hover, .site-header .nav .nav-drop .nav-drop-panel a:focus-visible { background: rgba(62, 193, 201, 0.14); }
+.site-header .nav-drop-panel strong { font-weight: 600; font-size: 1rem; }
+.site-header .nav-drop-panel span { font-weight: 400; font-size: 0.88rem; color: #51627A; }
+.site-header .mobile-menu .mobile-sub { padding: 6px 0 6px 16px !important; font-size: 0.95rem !important; opacity: 0.88; }
+.site-header .mobile-menu .mobile-group { padding-bottom: 2px !important; }
+@media (max-width: 860px) { .site-header .mobile-menu.is-open { max-height: 760px; } }
+</style>
 </head>
 <body>
   <div class="fpa-banner"><a href="/business-aios/" style="display:block;background:#2A6F74;color:#ffffff;text-align:center;padding:9px 18px;font-size:0.95rem;font-weight:600;line-height:1.4;">New: see a Business AI Operating System at work, in three short videos &rarr;</a></div>
@@ -242,7 +257,16 @@
                 <nav class="nav">
                     <a href="/business-aios/">Business AIOS</a>
                     <a href="/services/">Services</a>
-                    <a href="/approach/">Approach</a>
+                    <div class="nav-drop">
+                        <a href="/training/" class="nav-drop-top" aria-haspopup="true">Training</a>
+                        <div class="nav-drop-menu">
+                            <div class="nav-drop-panel">
+                                <a href="/training/"><strong>Workshops</strong><span>Practical AI training, shaped to your sector</span></a>
+                                <a href="/from-prompt-to-autopilot/"><strong>From Prompt to Autopilot</strong><span>Our programme: your own Business AI Operating System</span></a>
+                                <a href="/learn/"><strong>Free video courses</strong><span>Claude foundations and Your Claude AI Operating System</span></a>
+                            </div>
+                        </div>
+                    </div>
                     <a href="/sectors/">Sectors</a>
                     <a href="/insights/">Insights</a>
                     <a href="/about/">About</a>
@@ -258,7 +282,10 @@
                 <div class="mobile-menu-inner">
                     <a href="/business-aios/">Business AIOS</a>
                     <a href="/services/">Services</a>
-                    <a href="/approach/">Approach</a>
+                    <a href="/training/" class="mobile-group">Training</a>
+                    <a href="/training/" class="mobile-sub">Workshops</a>
+                    <a href="/from-prompt-to-autopilot/" class="mobile-sub">From Prompt to Autopilot</a>
+                    <a href="/learn/" class="mobile-sub">Free video courses</a>
                     <a href="/sectors/">Sectors</a>
                     <a href="/insights/">Insights</a>
                     <a href="/about/">About</a>
