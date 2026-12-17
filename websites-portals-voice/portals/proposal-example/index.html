@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proposal Portal Example | Human–AI Systems</title>
     <meta name="description" content="A working example of a proposal portal: a private, interactive proposal from Human–AI Systems to a made-up customer, with a narrated explorer built in.">
-    <!-- Preview: noindex until Mike approves release. At release: set robots to "index, follow", add to sitemap.xml and llms.txt, run the assistant loader injector. -->
-    <meta name="robots" content="noindex, follow">
+    <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://human-ai-systems.com/websites-portals-voice/portals/proposal-example/">
     <link rel="icon" type="image/svg+xml" href="/images/Logo%20Mark.svg">
     <meta property="og:type" content="website">
@@ -912,5 +911,6 @@
     (function () { var f = document.getElementById('pr-explorer'), b = document.getElementById('pr-tour'); if (!f || !b) return;
         b.addEventListener('click', function () { try { f.contentWindow.postMessage({ aios: 'play', lens: 'benefits', chain: true }, location.origin); } catch (e) {} }); })();
     </script>
-</body>
+
+<script src="/assets/assistant/assistant.js" async></script><!-- has-assistant --></body>
 </html>

@@ -11,6 +11,11 @@ Sectors: local government, financial services, professional services, SaaS and t
 - [Home](https://human-ai-systems.com/): what Human–AI Systems does
 - [Business AI Operating System](https://human-ai-systems.com/business-aios/): what a Business AI Operating System does, what it is and how to get one, with three short videos and an interactive 3D explorer
 - [Business AIOS Explorer](https://human-ai-systems.com/business-aios/explorer/): narrated interactive model of a Business AI Operating System
+- [Websites, Portals and Voice](https://human-ai-systems.com/websites-portals-voice/): websites, private portals and AI voice lines built from proven Human-AI Systems products, in the client's own accounts and run by their own AI; fixed-price packages from a few thousand pounds
+  - [Websites](https://human-ai-systems.com/websites-portals-voice/websites/): a website owned by the client and kept up to date by their own AI, hosted on Cloudflare by default
+  - [Portals](https://human-ai-systems.com/websites-portals-voice/portals/): customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin for the client's AI, with three clickable examples
+  - [Voice](https://human-ai-systems.com/websites-portals-voice/voice/): an AI receptionist and phone agent that answers, routes, books and gives first quotes from approved price rules
+  - [Control centre example](https://human-ai-systems.com/websites-portals-voice/control-centre-example/): an example control centre for a website and a customer portal
 - [What is a Business AI Operating System?](https://human-ai-systems.com/insights/what-is-a-business-ai-operating-system/): plain-English explainer
 - [Partners](https://human-ai-systems.com/partners/): how Human–AI Systems works with consultants, advisers and firms
 - [Approach](https://human-ai-systems.com/approach/): the full methodology
