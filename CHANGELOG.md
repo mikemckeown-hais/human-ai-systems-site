@@ -8,6 +8,12 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Websites, Portals & Voice: feedback round 1 (preview, noindex)
+- Websites, Portals & Voice overview: packages from a few thousand pounds, and the business benefits
+- Release Websites, Portals & Voice: index the pages, add to sitemap.xml and llms.txt, assistant loader, SITE_RULES
+
+## 2026-12-17
+
 - Add Websites, Portals & Voice section (preview, noindex)
 - Your Claude AIOS modules 5 to 7 live (Dashboards 3:48, Connectors 4:09, Autopilot 4:01): video, captions, chapters
 
