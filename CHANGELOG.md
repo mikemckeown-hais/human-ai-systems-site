@@ -8,6 +8,11 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Add Websites, Portals & Voice section (preview, noindex)
+- Your Claude AIOS modules 5 to 7 live (Dashboards 3:48, Connectors 4:09, Autopilot 4:01): video, captions, chapters
+
+## 2026-12-17
+
 - Your Claude AIOS modules 5 to 11: slides renumbered to match the course
 
 ## 2026-12-17
