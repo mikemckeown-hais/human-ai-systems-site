@@ -1028,6 +1028,14 @@
 .site-header .mobile-menu .mobile-sub { padding: 6px 0 6px 16px !important; font-size: 0.95rem !important; opacity: 0.88; }
 .site-header .mobile-menu .mobile-group { padding-bottom: 2px !important; }
 @media (max-width: 860px) { .site-header .mobile-menu.is-open { max-height: 760px; } }
+/* Primary nav at mid widths (861px to 1180px): room for "Websites, Portals & Voice" (Dec 2026). Pages without site.css carry a copy in <style id="nav-drop-css">. */
+@media (min-width: 861px) and (max-width: 1180px) {
+  .site-header .brand-mark { width: 160px; }
+  .site-header .header-inner { gap: 16px; }
+  .site-header .nav { gap: 11px; font-size: 0.95rem; }
+  .site-header .nav > a[href="/websites-portals-voice/"] { white-space: normal; max-width: 8.4em; line-height: 1.15; text-align: center; }
+  .site-header .nav-cta { padding: 10px 16px; margin-left: 2px; }
+}
 </style>
 </head>
 <body>
@@ -1056,6 +1064,7 @@
 
                 <nav class="nav">
                     <a href="/business-aios/">Business AIOS</a>
+                    <a href="/websites-portals-voice/">Websites, Portals &amp;&nbsp;Voice</a>
                     <a href="/services/">Services</a>
                     <div class="nav-drop">
                         <a href="/training/" class="nav-drop-top" aria-haspopup="true">Training</a>
@@ -1081,6 +1090,7 @@
             <nav id="mobile-menu" class="mobile-menu" aria-hidden="true">
                 <div class="mobile-menu-inner">
                     <a href="/business-aios/">Business AIOS</a>
+                    <a href="/websites-portals-voice/">Websites, Portals &amp;&nbsp;Voice</a>
                     <a href="/services/">Services</a>
                     <a href="/training/" class="mobile-group">Training</a>
                     <a href="/training/" class="mobile-sub">Workshops</a>
