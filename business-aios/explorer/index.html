@@ -2237,3 +2237,5 @@ requestAnimationFrame(frame);
 // repaint surface text once the brand font has loaded
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { screens.forEach(drawScreen); TEXTS.forEach(x => { x.ctx.clearRect(0, 0, x.w, x.h); x.draw(x.ctx, x.w, x.h); x.t.needsUpdate = true; }); });
 </script>
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba48e49bd1aa46fd8ad64700c508b081"}'></script>
+<script src="/assets/analytics/engage.js" defer></script>
