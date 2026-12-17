@@ -8,6 +8,16 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Training library: cookieless video play counting (plays, watch time, reach, speed, captions, slides opened)
+- Training library counting: slides opens use the video's name
+- Training library player: step over stream gaps that stall playback near the end; counting reach by share played
+- Privacy: training video play counting (for review)
+- Privacy: restore the Websites, Portals & Voice nav links dropped by 9a428a34
+- Training library: restore the Websites, Portals & Voice nav item on /learn/ pages (stale reference page)
+- Analytics: cookieless engagement on every page (active time, scroll, clicks, CTAs, AI referrers) and the Cloudflare beacon on the 49 pages missing it; privacy wording for review (R-002250)
+
+## 2026-12-17
+
 - Training library pop-up: video and slide show scale to fit short screens
 
 ## 2026-12-17
