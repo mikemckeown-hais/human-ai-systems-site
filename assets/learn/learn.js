@@ -134,7 +134,27 @@
   video.addEventListener('seeking', function () { lastT = null; });
   video.addEventListener('seeked', function () { lastT = video.currentTime; });
   video.addEventListener('pause', function () { if (play && !video.ended) sendPlay(); });
-  video.addEventListener('ended', function () { if (play) { play.e = 1; if (isFinite(video.duration)) play.f = video.duration; endPlay(); } });
+  video.addEventListener('ended', function () { if (play) { play.e = 1; endPlay(); } });
+
+  /* Gap jump. Some streams leave a split second between two segments, and a browser playing the stream
+     itself can stall there for good (seen 17 Dec 2026, a few seconds before the end). If playback has
+     not moved for two seconds and buffered video starts just ahead, step over the gap. */
+  var gapTimer = null, gapAt = -1, gapStill = 0;
+  video.addEventListener('playing', function () {
+    if (gapTimer) return;
+    gapTimer = setInterval(function () {
+      if (video.paused || video.ended || video.seeking) { gapStill = 0; gapAt = -1; return; }
+      var t = video.currentTime;
+      if (t !== gapAt) { gapAt = t; gapStill = 0; return; }
+      if (++gapStill < 2) return;
+      gapStill = 0;
+      var b = video.buffered;
+      for (var i = 0; i < b.length; i++) {
+        var s = b.start(i);
+        if (s > t && s - t < 1) { lastT = s; video.currentTime = s + 0.01; break; }
+      }
+    }, 1000);
+  });
   if (video.textTracks && video.textTracks.addEventListener) video.textTracks.addEventListener('change', function () { if (play && captionsOn()) play.cc = 1; });
 
   function readHash() {
@@ -349,6 +369,7 @@
     video: video,
     stop: function () {
       if (play) endPlay();
+      if (gapTimer) { clearInterval(gapTimer); gapTimer = null; }
       hideEnd();
       try { video.pause(); } catch (e) {}
       if (hlsObj) { try { hlsObj.destroy(); } catch (e) {} hlsObj = null; }
