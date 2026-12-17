@@ -453,7 +453,7 @@
       body.scrollTop = 0;
       current.view = view;
       if (view === 'slides') {
-        if (!current.slidesCounted) { current.slidesCounted = true; beacon({ k: 'slides', v: current.slug }); }
+        if (!current.slidesCounted) { current.slidesCounted = true; beacon({ k: 'slides', v: current.media || current.slug }); }
         if (!deck) deck = buildDeck();
         go(deck ? deck.at : 0);
         if (!deck) setHash(current.slug + '/slides');
@@ -470,6 +470,10 @@
       body.textContent = '';
       body.appendChild(t.content.cloneNode(true));
       current = { slug: slug, slides: t.getAttribute('data-lm-has-slides') === 'true' };
+      /* Count slides under the same name as the module's video, so the two can be read together */
+      var mv = body.querySelector('video[data-mp4], video[data-hls]');
+      var mm = mv && (mv.getAttribute('data-mp4') || mv.getAttribute('data-hls') || '').match(/\/videos\/([a-z0-9-]+)\//);
+      if (mm) current.media = mm[1];
       tEye.textContent = t.getAttribute('data-lm-eyebrow') || '';
       tTitle.textContent = t.getAttribute('data-lm-title') || '';
       each(tabs, function (b) { b.disabled = b.getAttribute('data-lm-tab') === 'slides' && !current.slides; });
