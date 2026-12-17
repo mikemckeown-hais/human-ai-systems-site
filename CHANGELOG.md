@@ -6,6 +6,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-17
+
+- Your Claude AIOS module 3 (Your knowledge base, 5:15) live: video, captions, chapters, renumbered slides; sitemap
+
 ## 2026-12-15
 
 - Nav: Training menu in the primary nav (Workshops, From Prompt to Autopilot, Free video courses) replacing Approach (R-002193); Approach linked from About; Business AIOS links to the AIOS course; learn pages rebuilt
