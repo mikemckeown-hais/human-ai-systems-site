@@ -1109,7 +1109,6 @@
     .chapters a.ch-start[aria-current="true"] { background: var(--teal); color: #fff; }
     .chapters-progress { height: 3px; }
     .chapters-progress i { display: block; height: 100%; background: linear-gradient(90deg, #2A6F74, #3EC1C9); transform-origin: 0 50%; transform: scaleX(0); }
-    section[id] { scroll-margin-top: calc(var(--hh) + 64px); }
 
     /* Shared building blocks */
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 52px; align-items: start; }
@@ -1250,6 +1249,14 @@
     @media (max-width: 560px) {
       .map-grid, .blocks, .tw-row { grid-template-columns: 1fr; }
       .map { margin-top: -110px; }
+      .map-grid { gap: 10px; }
+      .map-card { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; padding: 14px 16px; }
+      .map-card .map-ico { grid-row: 1 / span 3; width: 40px; height: 40px; }
+      .map-card h3 { font-size: 1.12rem; }
+      .map-card p { display: none; }
+      .map-go { padding-top: 0; font-size: 0.9rem; }
+      .tri { max-width: 300px; }
+      .hx { padding-bottom: 120px; }
       .chapters-label { display: none; }
       .steps3 span { display: none; }
     }
