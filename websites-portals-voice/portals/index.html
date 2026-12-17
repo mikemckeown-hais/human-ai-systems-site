@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Customer, Partner and Proposal Portals | Human–AI Systems</title>
-    <meta name="description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from Claude.">
+    <meta name="description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from your own AI.">
     <!-- Preview: noindex until Mike approves release. At release: set robots to "index, follow", add to sitemap.xml and llms.txt, run the assistant loader injector. -->
     <meta name="robots" content="noindex, follow">
     <link rel="canonical" href="https://human-ai-systems.com/websites-portals-voice/portals/">
@@ -13,12 +13,12 @@
     <meta property="og:locale" content="en_GB">
     <meta property="og:site_name" content="Human–AI Systems">
     <meta property="og:title" content="Customer, Partner and Proposal Portals | Human–AI Systems">
-    <meta property="og:description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from Claude.">
+    <meta property="og:description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from your own AI.">
     <meta property="og:url" content="https://human-ai-systems.com/websites-portals-voice/portals/">
     <meta property="og:image" content="https://human-ai-systems.com/images/og/og-default.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Customer, Partner and Proposal Portals | Human–AI Systems">
-    <meta name="twitter:description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from Claude.">
+    <meta name="twitter:description" content="Secure customer, partner and proposal portals with email-code sign-in, a usage dashboard and a plugin so your team runs them from your own AI.">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -322,6 +322,18 @@
         .call-line.caller { background: var(--soft); justify-self: end; }
         .call-line.caller b { color: var(--blue); }
 
+        .card-img { margin: -28px -28px 20px; height: 190px; overflow: hidden; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .photo { border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+        .photo img { width: 100%; height: auto; display: block; }
+        .photo-cap { font-size: 0.9rem; color: var(--steel); margin-top: 10px; }
+        .video-frame { border-radius: 18px; overflow: hidden; background: #0A0F1A; box-shadow: 0 18px 44px rgba(31,58,95,0.18); aspect-ratio: 16 / 9; }
+        .video-frame video { width: 100%; height: 100%; display: block; background: #0A0F1A; }
+        .case { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: start; }
+        .case-facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+        .case-facts li { background: var(--white); border: var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow); }
+        .case-facts b { display: block; color: var(--blue); }
+        .case-facts span { color: var(--steel); font-size: 0.95rem; }
         .price-note { margin-top: 28px; font-size: 1.05rem; color: var(--graphite); }
 
         @media (max-width: 960px) {
@@ -330,6 +342,7 @@
             .foundation-top { grid-template-columns: 1fr 1fr; }
         }
         @media (max-width: 860px) {
+            .case { grid-template-columns: 1fr; gap: 28px; }
             .split { grid-template-columns: 1fr; gap: 32px; }
             .ptable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
             .ptable, .ptable tbody, .ptable tr, .ptable th, .ptable td { display: block; width: 100%; }
@@ -353,6 +366,7 @@
             .dash-kpis { grid-template-columns: 1fr 1fr; }
             .lumen-tiles { grid-template-columns: 1fr; }
             .card { padding: 24px 22px 26px; }
+            .card-img { margin: -24px -22px 18px; height: 170px; }
         }
 
     </style>
@@ -495,7 +509,7 @@
                     <div class="card alt"><h3>Sign-in by email code</h3><p>People type their email address and get a one-time code. Nothing to install, and no guest accounts to manage.</p></div>
                     <div class="card"><h3>Admins on their side</h3><p>A named admin at each customer or partner, or the key contact on a proposal, adds and removes their own people.</p></div>
                     <div class="card alt"><h3>A usage dashboard</h3><p>Usage by page and by asset. Who has access and when they last visited, with adding and removing people built in.</p></div>
-                    <div class="card"><h3>A plugin for your Claude</h3><p>Your team runs the portal by asking: upload or change content, create a proposal, add or remove people.</p></div>
+                    <div class="card"><h3>A plugin for your AI</h3><p>Your team runs the portal by asking: upload or change content, create a proposal, add or remove people.</p></div>
                     <div class="card alt"><h3>Publish from where you work</h3><p>Content can be published from SharePoint or Google Drive, with an approval step. Authors keep working where they already do.</p></div>
                 </div>
             </div>
@@ -505,46 +519,33 @@
             <div class="container">
                 <div class="section-head">
                     <div class="eyebrow">Examples</div>
-                    <h2>What a portal can look like.</h2>
-                    <p class="lead">Two illustrations for Lumen, a made-up software company. They are drawings of the idea, not working sign-ins.</p>
+                    <h2>Open a working example.</h2>
+                    <p class="lead">Three example portals you can click through: tabs, expandable sections and a dashboard. The companies and people are made up, and none of the sign-ins work.</p>
                 </div>
-                <div class="grid-2">
-                    <figure class="example">
-                        <div class="frame" role="img" aria-label="Example: the home page of a partner portal for Lumen, a made-up company. It shows a welcome message, partner tier, new content, training progress, open deal registrations and an assistant box.">
-                            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">partners.lumen.example</span></div>
-                            <div aria-hidden="true">
-                                <div class="lumen-top"><span class="lumen-logo"><b></b>Lumen Partners</span><small>Silver partner</small></div>
-                                <div class="lumen-body">
-                                    <div class="lumen-hello">Welcome back, Sam<span>Three new items since your last visit</span></div>
-                                    <div class="lumen-tiles">
-                                        <div class="lumen-tile"><b>Content library</b><span>New: spring pricing guide</span></div>
-                                        <div class="lumen-tile"><b>Training</b><span>4 of 6 modules done</span></div>
-                                        <div class="lumen-tile"><b>Deal registration</b><span>2 open, 1 approved</span></div>
-                                    </div>
-                                    <div class="lumen-row">Partner playbook: field service <span>Updated this week</span></div>
-                                    <div class="lumen-ask"><b>Ask Lumen:</b> Which case study suits a utilities prospect?</div>
-                                </div>
-                            </div>
-                        </div>
-                        <figcaption><span class="example-badge">Example</span>A partner portal home for Lumen, a made-up company.</figcaption>
-                    </figure>
-                    <figure class="example">
-                        <div class="frame" role="img" aria-label="Example: a private proposal page from Lumen, a made-up company. It shows a video summary, the proposal sections and who has viewed it.">
-                            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame-url">proposals.lumen.example</span></div>
-                            <div aria-hidden="true">
-                                <div class="lumen-top"><span class="lumen-logo"><b></b>Lumen</span><small>Private proposal</small></div>
-                                <div class="lumen-body">
-                                    <div class="lumen-hero"><small>Proposal</small><b>Field service scheduling for your regional teams</b><span class="lumen-play">Watch the 3-minute summary</span></div>
-                                    <div class="lumen-row">Your situation <span>2 min read</span></div>
-                                    <div class="lumen-row">How it would work for you <span>Interactive</span></div>
-                                    <div class="lumen-row">Plan and next steps <span>1 min read</span></div>
-                                    <div class="lumen-viewers">Shared with 5 people from 3 organisations</div>
-                                </div>
-                            </div>
-                        </div>
-                        <figcaption><span class="example-badge">Example</span>A proposal page for Lumen, a made-up company.</figcaption>
-                    </figure>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-img"><picture class="ph"><source type="image/webp" srcset="/images/photo/pe-site-visit-640.webp 640w, /images/photo/pe-site-visit-1024.webp 1024w, /images/photo/pe-site-visit-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 400px"><img src="/images/photo/pe-site-visit-1024.jpg" alt="Two investors being shown around a manufacturing floor by the managing director" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+                        <div class="label">Customer portal</div>
+                        <h3>Lumen customer portal</h3>
+                        <p>A shared portal for all of Lumen&#8217;s customers, with a dedicated space for one key account: projects, reports, guides and support.</p>
+                        <a href="/websites-portals-voice/portals/customer-portal-example/" class="sector-link">Open the example</a>
+                    </div>
+                    <div class="card alt">
+                        <div class="card-img"><picture class="ph"><source type="image/webp" srcset="/images/photo/sales-team-pipeline-review-640.webp 640w, /images/photo/sales-team-pipeline-review-1024.webp 1024w, /images/photo/sales-team-pipeline-review-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 400px"><img src="/images/photo/sales-team-pipeline-review-1024.jpg" alt="A sales manager leading a pipeline review with a small team around a table, with a printed deal list" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+                        <div class="label">Partner portal</div>
+                        <h3>Lumen partner portal</h3>
+                        <p>Content library, training, deal registration and a joint plan for a strategic partner, with an assistant that cites its sources.</p>
+                        <a href="/websites-portals-voice/portals/partner-portal-example/" class="sector-link">Open the example</a>
+                    </div>
+                    <div class="card">
+                        <div class="card-img"><picture class="ph"><source type="image/webp" srcset="/images/photo/ps-client-meeting-640.webp 640w, /images/photo/ps-client-meeting-1024.webp 1024w, /images/photo/ps-client-meeting-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 400px"><img src="/images/photo/ps-client-meeting-1024.jpg" alt="An accountant meeting two business owners across a table with papers between them" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
+                        <div class="label">Proposal portal</div>
+                        <h3>A Human&ndash;AI Systems proposal</h3>
+                        <p>A private proposal for a made-up customer, covering a Business AIOS and a partner portal, with our narrated explorer built in.</p>
+                        <a href="/websites-portals-voice/portals/proposal-example/" class="sector-link">Open the example</a>
+                    </div>
                 </div>
+                <div class="note"><p>Every portal comes with a control centre for your team: usage, people, approvals and versions in one place. <a class="text-link" href="/websites-portals-voice/control-centre-example/">See an example control centre</a></p></div>
             </div>
         </section>
 
@@ -555,9 +556,6 @@
                     <h2>A partner portal needs a programme behind it.</h2>
                     <p>A portal gives partners somewhere to go. The programme gives them a reason to. We help you design partner programmes and tiers, onboarding, content, playbooks and guides.</p>
                     <p>This draws on Mike McKeown&#8217;s experience building and running partner programmes and partner portals in senior roles at Verimatrix, Kaltura and Cisco.</p>
-                </div>
-                <div class="card alt">
-                    <h3>What we help with</h3>
                     <ul class="ticks">
                         <li>Programme design and partner tiers</li>
                         <li>Onboarding for new partners</li>
@@ -566,6 +564,7 @@
                         <li>A partner assistant that answers from your approved content</li>
                     </ul>
                 </div>
+                <div class="photo"><picture class="ph"><source type="image/webp" srcset="/images/photo/training-pair-learning-640.webp 640w, /images/photo/training-pair-learning-1024.webp 1024w, /images/photo/training-pair-learning-1536.webp 1536w" sizes="(max-width: 860px) 100vw, 600px"><img src="/images/photo/training-pair-learning-1024.jpg" alt="Two colleagues of different generations working through an exercise together at one laptop" width="1536" height="1024" loading="lazy" decoding="async"></picture></div>
             </div>
         </section>
 
@@ -591,7 +590,7 @@
                     </div>
                     <div class="card alt">
                         <h3>Business AIOS</h3>
-                        <p>The inside of the business, on the same foundation. Your team&#8217;s knowledge, skills and routines, run from your own Claude. <a class="text-link" href="/business-aios/">See the Business AIOS</a>.</p>
+                        <p>The inside of the business, on the same foundation. Your team&#8217;s knowledge, skills and routines, run from your own AI. <a class="text-link" href="/business-aios/">See the Business AIOS</a>.</p>
                     </div>
                 </div>
                 <p class="price-note">Packages are fixed price. <a class="text-link" href="mailto:mike.mckeown@human-ai-systems.com?subject=Websites%2C%20Portals%20and%20Voice%3A%20quote">Ask us for a quote</a> and we will send one for your situation.</p>
@@ -602,7 +601,7 @@
                 <div class="cta-inner">
                     <div class="eyebrow" style="color:var(--aqua);">See it working</div>
                     <h2>Book a demo</h2>
-                    <p class="lead">We will walk you through a working partner portal and a proposal page, including the dashboard and the Claude plugin.</p>
+                    <p class="lead">We will walk you through a working partner portal and a proposal page, including the dashboard and the AI plugin.</p>
                     <div class="actions">
                         <a href="/start/" class="btn btn-primary">Book a demo</a>
                         <a href="mailto:mike.mckeown@human-ai-systems.com?subject=Websites%2C%20Portals%20and%20Voice%3A%20quote" class="btn btn-secondary">Ask for a quote</a>
