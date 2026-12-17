@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Your Claude AIOS modules 8 to 11 live (Meeting Assistant 7:55, When something isn't working 4:24, Your Claude organisation 6:11, Owning your AIOS 4:49): course complete
+
+## 2026-12-17
+
 - Websites, Portals & Voice: feedback round 1 (preview, noindex)
 - Websites, Portals & Voice overview: packages from a few thousand pounds, and the business benefits
 - Release Websites, Portals & Voice: index the pages, add to sitemap.xml and llms.txt, assistant loader, SITE_RULES
