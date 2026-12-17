@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Your Claude AIOS modules 5 to 11: slides renumbered to match the course
+
+## 2026-12-17
+
 - Your Claude AIOS module 4 (Skills, 4:14) live: video, captions, chapters, renumbered slides
 
 ## 2026-12-17
