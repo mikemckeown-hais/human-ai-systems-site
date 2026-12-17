@@ -8,6 +8,12 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-17
 
+- Video counting on every page with a video: shared assets/analytics/video.js (self-hosted and YouTube players, cookieless), webinar embeds and the talk iframes get the YouTube API switch
+- Nav: relabel Websites, Portals & Voice as Front Office on every page; Home: rewrite as one story (Advise, Build, Train) with section overview and sticky On this page bar, for review
+- Home: fix section jump offset; compact overview cards on phones
+
+## 2026-12-17
+
 - Training library: cookieless video play counting (plays, watch time, reach, speed, captions, slides opened)
 - Training library counting: slides opens use the video's name
 - Training library player: step over stream gaps that stall playback near the end; counting reach by share played
