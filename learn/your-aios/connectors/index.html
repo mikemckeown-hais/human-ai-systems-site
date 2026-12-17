@@ -363,6 +363,15 @@ html.lm-lock { overflow: hidden; }
   .lm-body:has(.slide-list.is-show:not([hidden])) { display: flex; flex-direction: column; justify-content: center; }
   [data-lm-pane="slides"]:not([hidden]) { width: 100%; }
 }
+
+/* Fit the pop-up to short screens (17 Dec 2026): the 16:9 video and the slide show are capped so that their
+   full height, with the control bar under them, always fits in the window. --lm-room is the height taken by
+   the pop-up's margin, header, padding and the bar below the picture; the width follows from 16:9. */
+.lm { --lm-room: 232px; --lm-room-slides: 244px; }
+.lm [data-lm-pane="video"] { width: min(100%, calc((100vh - var(--lm-room)) * 16 / 9)); width: min(100%, calc((100dvh - var(--lm-room)) * 16 / 9)); min-width: min(100%, 280px); margin-inline: auto; }
+.lm .slide-list.is-show, .lm .deck-bar { max-width: min(1040px, calc((100vh - var(--lm-room-slides)) * 16 / 9)); max-width: min(1040px, calc((100dvh - var(--lm-room-slides)) * 16 / 9)); }
+@media (max-width: 860px) { .lm { --lm-room: 286px; --lm-room-slides: 300px; } }
+@media (max-width: 640px) { .lm { --lm-room: 250px; --lm-room-slides: 260px; } }
   </style>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://human-ai-systems.com/"}, {"@type": "ListItem", "position": 2, "name": "Training library", "item": "https://human-ai-systems.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Your Claude AI Operating System", "item": "https://human-ai-systems.com/learn/your-aios/"}, {"@type": "ListItem", "position": 4, "name": "Connectors", "item": "https://human-ai-systems.com/learn/your-aios/connectors/"}]}</script>
