@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Three stages of AI capability: Tool, where you do the work; Assistant, where you and AI do it together; Worker, where AI does it and you check" font-family="'Source Sans 3','Source Sans Pro',Arial,sans-serif">
+  <rect width="1600" height="900" fill="#F3F5F7"/>
+  <text x="800" y="150" text-anchor="middle" font-size="46" font-weight="700" letter-spacing="4" fill="#6B7C8F">WHO DOES THE WORK?</text>
+
+  <rect x="90" y="250" width="400" height="400" rx="28" fill="#FFFFFF" stroke="#C9D3DE" stroke-width="4"/>
+  <text x="290" y="440" text-anchor="middle" font-size="92" font-weight="700" fill="#1F3A5F">Tool</text>
+  <text x="290" y="520" text-anchor="middle" font-size="44" fill="#4F5F70">You do it</text>
+
+  <rect x="600" y="250" width="400" height="400" rx="28" fill="#2A6F74"/>
+  <text x="800" y="440" text-anchor="middle" font-size="92" font-weight="700" fill="#FFFFFF">Assistant</text>
+  <text x="800" y="520" text-anchor="middle" font-size="44" fill="#E3F1F2">You and AI</text>
+
+  <rect x="1110" y="250" width="400" height="400" rx="28" fill="#1F3A5F"/>
+  <text x="1310" y="440" text-anchor="middle" font-size="92" font-weight="700" fill="#FFFFFF">Worker</text>
+  <text x="1310" y="520" text-anchor="middle" font-size="44" fill="#DCE6F0">AI, you check</text>
+
+  <g stroke="#3EC1C9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="510" y1="450" x2="578" y2="450"/>
+    <polyline points="552,424 580,450 552,476"/>
+    <line x1="1020" y1="450" x2="1088" y2="450"/>
+    <polyline points="1062,424 1090,450 1062,476"/>
+  </g>
+
+  <text x="800" y="770" text-anchor="middle" font-size="40" fill="#4F5F70">Most organisations are at Tool. Very few have reached Worker.</text>
+</svg>
