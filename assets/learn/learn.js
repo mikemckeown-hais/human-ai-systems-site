@@ -3,13 +3,41 @@
    <video controls> that the browser plays itself. This script adds the poster with its play button,
    playback speed, chapters, adaptive streaming where the browser needs help, and "up next".
    Nothing is stored on the visitor's device (SITE_RULES: no localStorage). Speed and autoplay carry
-   from one module to the next in the link itself. */
+   from one module to the next in the link itself.
+   Plays are counted without cookies (17 Dec 2026): each play gets a random id held in memory only, and
+   beacons to the website assistant's Worker (/v1/vv) carry running totals: seconds played, furthest point,
+   speed, captions, how the play started. The Worker adds country and phone or computer; no IP is kept. */
 (function () {
   'use strict';
 
   var HLS_JS = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js';
   var HLS_SRI = 'sha384-9v3HcdYrO3D+OPDTjZ40RXocgE4GtXVCd3/mCS62JsM93JXgI1afJVuwjFvsu6ni';
   var COUNTDOWN = 8;
+
+  /* ── Counting (cookieless). Only on the site's own addresses; the Worker refuses other origins too. ── */
+  var HOST = location.hostname;
+  var COUNTABLE = /(^|\.)human-ai-systems\.com$|(^|\.)has-site\.pages\.dev$/.test(HOST);
+  var COUNT_API = /(^|\.)human-ai-systems\.com$/.test(HOST) ? 'https://assistant.human-ai-systems.com' : 'https://assistant-dev.human-ai-systems.com';
+  function qs(name) {
+    var m = location.search.match(new RegExp('[?&]' + name + '=([^&#]*)'));
+    try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; }
+  }
+  function beacon(o) {
+    if (!COUNTABLE || !navigator.sendBeacon) return;
+    o.p = location.pathname; o.r = document.referrer || ''; o.u = qs('utm_source'); o.c = qs('utm_campaign');
+    try { navigator.sendBeacon(COUNT_API + '/v1/vv', new Blob([JSON.stringify(o)], { type: 'text/plain' })); } catch (e) {}
+  }
+  function newId() {
+    var a = [], c = window.crypto;
+    if (c && c.getRandomValues) { var u = new Uint8Array(8); c.getRandomValues(u); a = Array.prototype.slice.call(u); }
+    else { for (var i = 0; i < 8; i++) a.push(Math.floor(Math.random() * 256)); }
+    return a.map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  /* Players with a play in progress, so leaving the page sends their last totals */
+  var flushers = [];
+  function flushAll() { flushers.slice().forEach(function (f) { f(); }); }
+  window.addEventListener('pagehide', flushAll);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flushAll(); });
 
   /* ── Mobile menu (same behaviour as the rest of the site) ── */
   var toggle = document.querySelector('.menu-toggle');
@@ -52,6 +80,62 @@
 
   var opts = scope === document ? readHash() : { play: false, speed: 1, auto: true };
   var started = false, attached = false, hlsObj = null, timer = null, poster = null;
+
+  /* Counting state for this player. A new play starts with each press of play after the end or a close. */
+  var slug = ((video.getAttribute('data-mp4') || video.getAttribute('data-hls') || '').match(/\/videos\/([a-z0-9-]+)\//) || [])[1] || '';
+  var ctx = scope === document ? 'watch' : 'popup';
+  var nextVia = autostart ? 'popup' : (opts.play ? 'upnext' : 'click');
+  var play = null, lastT = null, beat = null, sent = '';
+  var r1 = function (n) { return Math.round(n * 10) / 10; };
+  function captionsOn() {
+    var t = video.textTracks;
+    if (!t) return false;
+    for (var i = 0; i < t.length; i++) if (t[i].mode === 'showing') return true;
+    return false;
+  }
+  function sendPlay() {
+    if (!play || !slug) return;
+    if (captionsOn()) play.cc = 1;
+    var o = { k: 'play', id: play.id, v: slug, x: ctx, via: play.via,
+      d: isFinite(video.duration) ? r1(video.duration) : 0, w: r1(play.w), wl: r1(play.wl), f: r1(play.f),
+      s: video.playbackRate || 1, cc: play.cc, e: play.e };
+    var key = JSON.stringify(o);
+    if (key === sent) return;
+    sent = key;
+    beacon(o);
+  }
+  function endPlay() {
+    sendPlay();
+    if (beat) { clearInterval(beat); beat = null; }
+    var i = flushers.indexOf(sendPlay);
+    if (i >= 0) flushers.splice(i, 1);
+    play = null; lastT = null; sent = '';
+  }
+  video.addEventListener('play', function () {
+    if (!play) {
+      play = { id: newId(), via: nextVia, w: 0, wl: 0, f: video.currentTime || 0, cc: 0, e: 0 };
+      nextVia = 'click';
+      flushers.push(sendPlay);
+      sendPlay();
+    }
+    lastT = video.currentTime;
+    if (!beat) beat = setInterval(function () { if (!video.paused) sendPlay(); }, 15000);
+  });
+  video.addEventListener('timeupdate', function () {
+    if (!play) return;
+    var t = video.currentTime, rate = video.playbackRate || 1;
+    if (lastT !== null && !video.paused && !video.seeking) {
+      var dt = t - lastT;
+      /* Normal playback moves a fraction of a second between updates; a bigger jump is a seek */
+      if (dt > 0 && dt < 1.5 * Math.max(1, rate)) { play.w += dt; play.wl += dt / rate; if (t > play.f) play.f = t; }
+    }
+    lastT = t;
+  });
+  video.addEventListener('seeking', function () { lastT = null; });
+  video.addEventListener('seeked', function () { lastT = video.currentTime; });
+  video.addEventListener('pause', function () { if (play && !video.ended) sendPlay(); });
+  video.addEventListener('ended', function () { if (play) { play.e = 1; if (isFinite(video.duration)) play.f = video.duration; endPlay(); } });
+  if (video.textTracks && video.textTracks.addEventListener) video.textTracks.addEventListener('change', function () { if (play && captionsOn()) play.cc = 1; });
 
   function readHash() {
     var o = { play: false, speed: 1, auto: true };
@@ -174,7 +258,7 @@
       var b = li.querySelector('button');
       if (b) b.addEventListener('click', function () {
         var t = parseFloat(li.getAttribute('data-t')) || 0;
-        if (!started) start(t); else { video.currentTime = t; tryPlay(); }
+        if (!started) { nextVia = 'chapter'; start(t); } else { video.currentTime = t; tryPlay(); }
         box.scrollIntoView({ block: 'nearest' });
       });
     });
@@ -264,6 +348,7 @@
   return {
     video: video,
     stop: function () {
+      if (play) endPlay();
       hideEnd();
       try { video.pause(); } catch (e) {}
       if (hlsObj) { try { hlsObj.destroy(); } catch (e) {} hlsObj = null; }
@@ -368,6 +453,7 @@
       body.scrollTop = 0;
       current.view = view;
       if (view === 'slides') {
+        if (!current.slidesCounted) { current.slidesCounted = true; beacon({ k: 'slides', v: current.slug }); }
         if (!deck) deck = buildDeck();
         go(deck ? deck.at : 0);
         if (!deck) setHash(current.slug + '/slides');
