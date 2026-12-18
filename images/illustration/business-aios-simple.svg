@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A Business AI Operating System: you and your team, working through four parts (knowledge base, skills and agents, dashboards, connectors) on the AI platform you already use" font-family="'Source Sans 3','Source Sans Pro',Helvetica,Arial,sans-serif">
+  <rect width="1600" height="900" fill="#F3F5F7"/>
+
+  <rect x="60" y="80" width="1480" height="130" rx="22" fill="#1F3A5F"/>
+  <text x="800" y="164" text-anchor="middle" font-size="54" font-weight="700" fill="#FFFFFF">You and your team</text>
+
+  <g font-size="48" font-weight="700" text-anchor="middle">
+    <rect x="60" y="270" width="340" height="360" rx="22" fill="#FFFFFF" stroke="#C9D3DE" stroke-width="4"/>
+    <text x="230" y="425" fill="#1F3A5F">Knowledge</text>
+    <text x="230" y="485" fill="#1F3A5F">base</text>
+
+    <rect x="440" y="270" width="340" height="360" rx="22" fill="#FFFFFF" stroke="#C9D3DE" stroke-width="4"/>
+    <text x="610" y="425" fill="#1F3A5F">Skills</text>
+    <text x="610" y="485" fill="#1F3A5F">and agents</text>
+
+    <rect x="820" y="270" width="340" height="360" rx="22" fill="#FFFFFF" stroke="#C9D3DE" stroke-width="4"/>
+    <text x="990" y="455" fill="#1F3A5F">Dashboards</text>
+
+    <rect x="1200" y="270" width="340" height="360" rx="22" fill="#FFFFFF" stroke="#C9D3DE" stroke-width="4"/>
+    <text x="1370" y="455" fill="#1F3A5F">Connectors</text>
+  </g>
+  <g fill="#3EC1C9">
+    <rect x="60" y="270" width="340" height="16" rx="8"/>
+    <rect x="440" y="270" width="340" height="16" rx="8"/>
+    <rect x="820" y="270" width="340" height="16" rx="8"/>
+    <rect x="1200" y="270" width="340" height="16" rx="8"/>
+  </g>
+
+  <rect x="60" y="690" width="1480" height="130" rx="22" fill="#2A6F74"/>
+  <text x="800" y="774" text-anchor="middle" font-size="48" font-weight="700" fill="#FFFFFF">On the AI platform you already use</text>
+</svg>
