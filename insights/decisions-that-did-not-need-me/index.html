@@ -467,7 +467,7 @@
           <form class="nl-form" style="display:flex;gap:10px;flex-wrap:wrap;" novalidate>
             <input type="email" name="email" required placeholder="you@company.com" aria-label="Email address" style="flex:1 1 240px;padding:12px 14px;border:1px solid rgba(31,58,95,0.4);border-radius:10px;font-family:inherit;font-size:1rem;color:#2B2B2B;">
             <button type="submit" style="font-family:inherit;font-size:1rem;font-weight:600;padding:12px 26px;border-radius:999px;cursor:pointer;border:none;background:#1F3A5F;color:#fff;">Subscribe</button>
-          </form>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAG2rngW6KR5fxdCl"></div></form>
           <p class="nl-status" role="status" style="display:none;margin:14px 0 0;font-size:0.98rem;"></p>
           <noscript><p style="color:#5A6B7E;margin:14px 0 0;font-size:0.95rem;">JavaScript is off in your browser. Email <a href="mailto:mike.mckeown@human-ai-systems.com" style="color:#2A6F74;font-weight:600;">Mike</a> with the subject "field notes" and we will add you.</p></noscript>
         </div>
@@ -533,6 +533,7 @@
   window.addEventListener('resize',()=>{if(window.innerWidth>860)closeMM()});
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ba48e49bd1aa46fd8ad64700c508b081"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
     document.querySelectorAll('.nl-form').forEach(function (f) {
       f.addEventListener('submit', async function (e) {
@@ -547,12 +548,13 @@
         var btn = f.querySelector('button'); btn.disabled = true; btn.textContent = 'Subscribing\u2026';
         try {
           var res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: 'newsletter', email: email, page: location.pathname, submitted_at: new Date().toISOString() }) });
+            body: JSON.stringify({ form: 'newsletter', email: email, page: location.pathname, submitted_at: new Date().toISOString(), turnstile: (f.querySelector('[name="cf-turnstile-response"]') || {}).value || '' }) });
           if (!res.ok) throw new Error('bad response');
           f.style.display = 'none';
           status.style.display = 'block'; status.style.color = '#2A6F74'; status.style.fontWeight = '600';
           status.textContent = 'Done. You are on the list.';
         } catch (err) {
+          if (window.turnstile) { try { turnstile.reset(f.querySelector('.cf-turnstile')); } catch (x) {} }
           btn.disabled = false; btn.textContent = 'Subscribe';
           status.style.display = 'block'; status.style.color = '#B3261E';
           status.textContent = 'Sorry, that did not send. Please try again, or email mike.mckeown@human-ai-systems.com.';
