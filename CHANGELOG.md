@@ -8,6 +8,11 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-18
 
+- Forms: Turnstile on the newsletter sign-up, field whitelist, formula guard and same-site check in /api/submit (security review R-002252)
+- CSP report-only: allow HLS video fetches and blob media from media.human-ai-systems.com
+
+## 2026-12-18
+
 - Security: hide internal repo files, add HSTS and CSP, lock /api/analytics behind Cloudflare Access (security review R-002252)
 
 ## 2026-12-18
