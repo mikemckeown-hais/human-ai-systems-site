@@ -8,6 +8,10 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-18
 
+- Security: hide internal repo files, add HSTS and CSP, lock /api/analytics behind Cloudflare Access (security review R-002252)
+
+## 2026-12-18
+
 - Privacy: video play counting covers every video on the site, not only the training videos (R-002257)
 
 ## 2026-12-17
