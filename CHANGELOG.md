@@ -8,7 +8,7 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ## 2026-12-18
 
-- Insights: photos and diagrams replace the generated network illustrations on the hub, every article page and the home page Field notes cards. Field notes and the founder story show Mike; insights, guides and the sector piece show the Lumen cast; the explainer and framework cards show simplified diagrams. Article captions rewritten to match
+- Privacy: video play counting covers every video on the site, not only the training videos (R-002257)
 
 ## 2026-12-17
 
