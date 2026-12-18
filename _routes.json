@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "description": "Functions run only here. The internal files are listed so functions/_middleware.js can return 404 for them (security review, 18 Dec 2026). A new Function folder must be added to include.",
+  "include": [
+    "/api/*",
+    "/r/*",
+    "/s/*",
+    "/.gitignore",
+    "/AI_OPERATING_MODEL.md",
+    "/CHANGELOG.md",
+    "/README.md",
+    "/SITE_RULES.md",
+    "/team/image-prompts.md"
+  ],
+  "exclude": []
+}
