@@ -4,7 +4,7 @@
 // existing Functions), so ordinary pages never invoke a Function.
 // Added 18 Dec 2026, security review (08 Operations/AI Setup/security-review-2026-12-17.md).
 
-const BLOCKED = /(^|\/)\.[^/]+$|\.md$/i; // dotfiles and markdown; llms.txt stays public
+const BLOCKED = /(^|\/)\.[^/]+$|\.md$|^\/_shell\//i; // dotfiles, markdown and the page shell masters (_shell/, R-002331); llms.txt stays public
 
 export async function onRequest(context) {
   const path = new URL(context.request.url).pathname;

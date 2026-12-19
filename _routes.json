@@ -10,7 +10,8 @@
     "/CHANGELOG.md",
     "/README.md",
     "/SITE_RULES.md",
-    "/team/image-prompts.md"
+    "/team/image-prompts.md",
+    "/_shell/*"
   ],
   "exclude": []
 }

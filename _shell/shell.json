@@ -1,0 +1,75 @@
+{
+ "_about": "Settings for site_shell.py (06 Marketing/Website/site_shell.py). See _shell/README.md.",
+ "skip": {
+  "_why": "No site header or footer by design: full-screen explorers, the persona preview, the FPA register form and the webinar redirect. They still get end.html.",
+  "paths": [
+   "accountancy-aios/explorer/",
+   "business-aios/explorer/",
+   "care-home-aios/explorer/",
+   "dental-aios/explorer/",
+   "estate-agent-aios/explorer/",
+   "law-firm-aios/explorer/",
+   "fpa-persona-preview/",
+   "from-prompt-to-autopilot/register/",
+   "webinar/index.html"
+  ]
+ },
+ "end_only": {
+  "_why": "Personal pages with their own header and footer (Mike's NED pages, WAC). They get end.html only.",
+  "paths": [
+   "ned-mike/",
+   "wac/"
+  ]
+ },
+ "active": [
+  [
+   "/business-aios/",
+   "/business-aios/",
+   "exact"
+  ],
+  [
+   "/websites-portals-voice/",
+   "/websites-portals-voice/",
+   "prefix"
+  ],
+  [
+   "/services/",
+   "/services/",
+   "prefix"
+  ],
+  [
+   "/training/",
+   "/training/",
+   "prefix"
+  ],
+  [
+   "/learn/",
+   "/training/",
+   "prefix"
+  ],
+  [
+   "/from-prompt-to-autopilot/",
+   "/training/",
+   "prefix"
+  ],
+  [
+   "/sectors/",
+   "/sectors/",
+   "prefix"
+  ],
+  [
+   "/insights/",
+   "/insights/",
+   "prefix"
+  ],
+  [
+   "/about/",
+   "/about/",
+   "prefix"
+  ]
+ ],
+ "exclude_paths": [
+  "Archive/",
+  "media-test/"
+ ]
+}
