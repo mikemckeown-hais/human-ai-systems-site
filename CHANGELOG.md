@@ -6,6 +6,11 @@ Format: date-stamped entries on merge from `dev` → `main`.
 
 ---
 
+## 2026-12-19
+
+- SITE_RULES: refresh Alan's knowledge pack after any release that changes page text (Mike, 18 Dec 2026)
+- Training library: restore the engagement script and Cloudflare beacon on all 37 /learn/ pages, dropped by the template rebuild; build_learn.py now writes both (R-002250)
+
 ## 2026-12-18
 
 - Forms: Turnstile on the newsletter sign-up, field whitelist, formula guard and same-site check in /api/submit (security review R-002252)
