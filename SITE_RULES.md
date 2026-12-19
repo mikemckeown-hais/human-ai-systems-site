@@ -45,10 +45,10 @@ The site uses **directory-based routing**. Every page lives in its own folder wi
 
 1. Create a new folder with a descriptive, lowercase, hyphenated name
 2. Create `index.html` inside that folder
-3. Copy nav and footer HTML from an existing page for consistency
+3. Leave the header, footer and end-of-page scripts to the shell: write the page with a plain `<header class="site-header"></header>` and `<footer class="site-footer"></footer>` placeholder (or none, if the page is listed in `_shell/shell.json`), then run `python3 site_shell.py apply <folder>/index.html` from `06 Marketing/Website/`. Never copy them from another page (see **Site shell** below)
 4. Use root-relative paths for all internal links (see Link Conventions below)
 5. Set correct `<title>`, `<meta name="description">`, `<link rel="canonical">`, and `og:url` — all using the new clean URL (e.g. `https://human-ai-systems.com/about/`)
-6. Add the page to the nav on all other pages if it is a primary nav item
+6. If it is a primary nav item: edit `_shell/header.html` (and the `active` list in `_shell/shell.json`), then run `site_shell.py apply` for every page
 
 ### Adding a sub-page under a hub — checklist
 
@@ -93,7 +93,19 @@ Same as above, but nest the folder inside the hub folder. Example for a new sect
 
 Primary nav: **Business AIOS** (`/business-aios/`) · **Front Office** (`/websites-portals-voice/`, added 17 Dec 2026 as Websites, Portals & Voice and relabelled Front Office the same day at Mike's request because the long label wrapped; the page keeps the full name as its heading and the URL is unchanged) · **Services** (`/services/`) · **Training** (a menu: Workshops `/training/`, From Prompt to Autopilot `/from-prompt-to-autopilot/`, Free video courses `/learn/`; the word itself links to `/training/`) · **Sectors** (`/sectors/`) · **Insights** (`/insights/`) · **About** (`/about/`) · **Start** (`/start/`, CTA button). Approach (`/approach/`) left the primary nav on 15 Dec 2026 (R-002193); it is linked from About and the footer. The mobile menu lists Training with its three entries indented (`mobile-group`, `mobile-sub`). The menu is CSS only (hover and keyboard focus, no JavaScript); its styles are in `assets/site.css`, and pages that do not load site.css carry a copy in `<style id="nav-drop-css">`. Between 861px and 1180px a mid-width rule in the same places makes the logo smaller, tightens the gaps and keeps the nav on one line (the rule still lets the Front Office link wrap, which it no longer needs to); check the header at 880px and 1024px after any nav change. Training and Learn also stay in the footer nav.
 
-The Start button keeps its visible label and carries a hidden suffix for screen readers and link-text checks: `Start<span class="sr-only"> a conversation</span>`. Keep that markup when copying the nav.
+The Start button keeps its visible label and carries a hidden suffix for screen readers and link-text checks: `Start<span class="sr-only"> a conversation</span>`. It is in `_shell/header.html`.
+
+### Site shell (19 Dec 2026, R-002331)
+
+The header (logo, primary nav, mobile menu), the footer, the shell stylesheet link and the end-of-page scripts (Cloudflare Web Analytics beacon, the engagement script, and `assets/shell.js`, which runs the mobile menu on any page that has no menu script of its own) have **one master each**, in `_shell/` in the repo, with their styles in `assets/shell.css`. Every page still carries a copy, because the site has no build step, but the copies are written only by `06 Marketing/Website/site_shell.py`, between marker comments (`<!-- shell:header -->` … `<!-- /shell:header -->`, and likewise `head`, `footer`, `end`).
+
+- **To change the nav, footer or shared scripts:** edit the file in `_shell/` (styles in `assets/shell.css`), run `python3 site_shell.py apply` (all pages), check a few pages on dev at desktop and phone width with the menu open, then push the changed files. Never edit those parts inside a page, and never copy them from a page: a page's copy is overwritten on the next `apply` and refused by `git_push.py` if it differs.
+- **Current section:** `apply` marks the nav link for the page's section `active`, from the `active` list in `_shell/shell.json`.
+- **Pages without the shell:** `_shell/shell.json` lists the pages with no site header by design (`skip`: the explorers, the persona preview, the FPA register form, the webinar redirect) and the personal pages that keep their own header and footer (`end_only`: `/ned-mike/`, `/wac/`). Both still get the end scripts. Add a page there only for a real reason, and say it in `_why`.
+- **Generators** call `site_shell.Shell(site).apply_text(path, html)` on every page they write (`training-library/build_learn.py` does). Nothing reads its header or footer from a "reference page" any more.
+- **Checks:** `python3 site_shell.py check` lists pages that differ. It also notes, without enforcing, full pages missing `site.css`, the skip link or `<main id="main">` (the sector AIOS pages, `/mike/` and the webinar pages, 19 Dec 2026).
+- The Alan loader is not part of the shell: `inject-loader.mjs` still adds it after the end block.
+- `_shell/` is not served (the middleware returns 404 for it).
 
 The home page no longer has an `#approach` anchor (removed in the 17 Dec 2026 rewrite; Approach has its own page). `/from-prompt-to-autopilot/` is deliberately not in the primary nav: it is surfaced by the site-wide announcement bar (the `fpa-banner` div at the top of `<body>` on every public page except the FPA page, `/mike/` and `/dashboard/`), a homepage spotlight section, callouts on Services and Training, and the footer nav. Remove the announcement bar when the founding cohort closes. Footer nav includes From Prompt to Autopilot on all pages.
 
@@ -308,7 +320,9 @@ Alan, the site-wide AI assistant (plan and status: `06 Marketing/Website/website
 - **Always keep branches in sync.** Dev should always be at least as far ahead as main. Use `git_push.py sync-to-main` to fast-forward main to dev.
 - **Use the git helper script** for all git operations — never raw `git` commands. Script: `06 Marketing/Website/git_push.py`.
 - **How the script works:** Uses the **GitHub REST API directly**, no local git subprocess calls. This bypasses all EPERM/index.lock issues on the Google Drive mounted filesystem. The token comes from `GITHUB_TOKEN` or `08 Operations/AI Setup/_credentials/github-token.txt`, never from `.git/config` (the remote URL carries no token since 9 Nov 2026; a repo-local credential helper reads the same file for plain `git`). After each push and `sync-to-main` the script updates the local git history (`fetch`, then `reset --mixed`, files untouched) so `git status` stays meaningful; where the folder will not let git remove its lock files it skips that step and prints the command to run later.
-- **Available commands:** `status`, `add`, `commit`, `push`, `full` (atomic add+commit+push), `sync-to-main`, `log [branch] [n]`
+- **Available commands:** `status`, `add`, `commit`, `push`, `full` (atomic add+commit+push), `sync-to-main`, `sync-local [branch]`, `log [branch] [n]`
+- **Start every website session with `python3 git_push.py sync-local`** (19 Dec 2026, R-002331). The folder on the Mac is only updated by this command: pushes go through the GitHub API, and other sessions push to `dev` all the time. It writes every file that is missing or out of date, keeps any local edit that is not on GitHub (and lists it as a conflict), never deletes, and records what it synced in `.has-sync.json` (never pushed).
+- **Push guards** (19 Dec 2026, R-002331): `full` and `push` refuse a file that changed on GitHub since this folder last synced (it would overwrite someone's newer work) and any page that differs from the site shell. `sync-to-main` refuses if any page on dev differs from the shell. Each refusal says what to run. `HAS_PUSH_UNGUARDED=1` bypasses the guards: only with Mike's say-so, and say so in the commit message.
 - **Always pass an explicit file list to `full`** (`python3 git_push.py full "<message>" origin dev path/one path/two`). Without a list it pushes every locally changed file, including anything left dirty by another session. On 11 Nov 2026 a stale local copy of `functions/api/analytics.js` containing a token was caught only by GitHub's push protection.
 - **Preferred command is `full`**: it detects all locally-changed files automatically (including deletions, which are removed from GitHub), uploads them as blobs, creates a single commit, and updates the branch ref atomically. No risk of partial state.
 - **Zero-byte guard:** `full`/`commit` skip zero-byte files with a warning, protecting against Google Drive virtual-filesystem placeholders being pushed as empty files. To push a genuinely empty file, check it on disk first and use explicit `add` + `commit`.
