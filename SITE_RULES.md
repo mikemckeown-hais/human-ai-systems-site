@@ -279,6 +279,10 @@ Framework icons (`svg.fw-ico`) are inline SVG built from the node motif: blue fo
 ## Website assistant
 **Live since 23 Nov 2026** (gate G4). The production Worker `assistant.human-ai-systems.com` is enabled; the loader on indexable pages now draws Alan on the live site. Turning him off needs no deploy: admin, settings, kill switch (`https://assistant.human-ai-systems.com/admin/`). Do not remove the loader line from pages, and run the loader injector (`08 Operations/AI Setup/Website Assistant/scripts/inject-loader.mjs`) after adding a new indexable page. The privacy page's "Website assistant" section describes this processing: change it only with Mike's approval.
 
+**Alan's knowledge follows the site (18 Dec 2026, Mike's instruction).** Alan answers from a knowledge pack built from the live pages, and it does not update itself. After any release to `main` that adds, removes or changes page text, run in the same session, once the release is live:
+`bash "$HOME/mnt/Human-AI Systems/08 Operations/AI Setup/Website Assistant/scripts/refresh-knowledge.sh"`
+It rebuilds the pack from the live site, tests it and deploys it to dev; production follows its guardrail check (see the Website Assistant README). A new offer or section also needs a hand-written line in `src/knowledge/curated/services.md`, or Alan will find the pages but not place them among the services. The weekly `website-health-check` catches anything missed.
+
 Alan, the site-wide AI assistant (plan and status: `06 Marketing/Website/website-assistant/`; Worker: `08 Operations/AI Setup/Website Assistant/`). Added 20 Nov 2026.
 
 - **Files:** `assets/assistant/assistant.js` and `assistant.css`, and one loader line before `</body>` on every indexable page: `<script src="/assets/assistant/assistant.js" async></script><!-- has-assistant -->`.
